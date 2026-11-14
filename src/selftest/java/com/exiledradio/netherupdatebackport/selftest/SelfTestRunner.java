@@ -64,6 +64,8 @@ public final class SelfTestRunner {
             new WaterlogSelfTest(),
             new LookFeelSelfTest(),
             new LocateSelfTest(),
+            new GenHashSelfTest(),
+            new GenBenchSelfTest(),
     };
 
     private final List<String> wanted;
