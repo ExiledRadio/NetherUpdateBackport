@@ -1,5 +1,7 @@
 package com.exiledradio.netherupdatebackport.strider;
 
+import com.exiledradio.backportcore.presentation.GameVersion;
+import com.exiledradio.backportcore.presentation.Presentation;
 import com.exiledradio.netherupdatebackport.common.Content;
 import com.exiledradio.netherupdatebackport.common.Owners;
 import com.exiledradio.netherupdatebackport.common.Triggers;
@@ -44,6 +46,7 @@ import net.minecraft.world.DimensionType;
 import net.minecraft.world.World;
 
 import javax.annotation.Nullable;
+import java.util.Random;
 
 /**
  * The strider: 1.16.5's {@code StriderEntity}.
@@ -60,7 +63,7 @@ import javax.annotation.Nullable;
  * it shivers, turns purple and moves at 2/3 speed (ridden, 0.23 of its speed instead of 0.55). Panics (1.65) when
  * hurt, follows warped fungus or a warped fungus on a stick (1.4), heads for lava within 8 blocks (1.5), breeds with
  * warped fungus, babies ride or follow adults. Saddled, a player holding a warped fungus on a stick steers it, and
- * the stick boosts it as a carrot on a stick boosts a pig. One spawn in 30 comes saddled with a zombified piglin
+ * the stick boosts it as a carrot on a stick boosts a pig (140-980 ticks, 26.4's 140-700 with a 26.4 backport). One spawn in 30 comes saddled with a zombified piglin
  * riding it, one in 10 carries a baby. Drops 2-5 string, and its saddle.
  */
 public class EntityStrider extends EntityAnimal {
@@ -68,6 +71,13 @@ public class EntityStrider extends EntityAnimal {
     private static final DataParameter<Boolean> SADDLED = EntityDataManager.createKey(EntityStrider.class, DataSerializers.BOOLEAN);
     private static final DataParameter<Boolean> COLD = EntityDataManager.createKey(EntityStrider.class, DataSerializers.BOOLEAN);
     private static final DataParameter<Integer> BOOST_TIME = EntityDataManager.createKey(EntityStrider.class, DataSerializers.VARINT);
+    /** 26.4 ({@code ItemBasedSteering}): a boost lasts 140-700 ticks, 140-980 before. */
+    private static final GameVersion DEEP_FREEZE = GameVersion.parse("26.4");
+    public static final int BOOST_MIN = 140;
+    public static final int BOOST_MAX = 980;
+    public static final int BOOST_MAX_26_4 = 700;
+    @Nullable
+    private static Boolean deepFreezeOverride;
 
     public static final ResourceLocation LOOT = Content.id("entities/strider");
 
@@ -330,9 +340,27 @@ public class EntityStrider extends EntityAnimal {
         }
         this.boosting = true;
         this.boostTime = 0;
-        this.totalBoostTime = this.rand.nextInt(841) + 140;
+        this.totalBoostTime = boostTicks(this.rand);
         this.dataManager.set(BOOST_TIME, this.totalBoostTime);
         return true;
+    }
+
+    /**
+     * @return a boost's length: 140-980 ticks ({@code ItemBasedSteering} up to 26.3), 140-700 when the newest installed
+     *         backport is 26.4 or later
+     */
+    public static int boostTicks(Random random) {
+        return deepFreeze() ? random.nextInt(BOOST_MAX_26_4 - BOOST_MIN + 1) + BOOST_MIN : random.nextInt(BOOST_MAX - BOOST_MIN + 1) + BOOST_MIN;
+    }
+
+    /** @return true when 26.4's 140-700 tick boost applies */
+    public static boolean deepFreeze() {
+        return deepFreezeOverride != null ? deepFreezeOverride : Presentation.installedNewest().isAtLeast(DEEP_FREEZE);
+    }
+
+    /** Test only: forces 26.4's boost on or off; null goes back to the installed versions. */
+    public static void overrideDeepFreeze(@Nullable Boolean on) {
+        deepFreezeOverride = on;
     }
 
     @Override

@@ -1,3 +1,9 @@
+# 1.1.4
+
+*   **With a 26.4 backport (Game Drops Backport 1.1.0), a warped fungus on a stick boosts a strider for 7 to 35 seconds**, as in 26.4. Otherwise it is still 7 to 49.
+
+Needs Backport Core 1.4.7 or newer.
+
 # 1.1.3
 
 *   **Lanterns and soul lanterns stand on furniture tables**: MrCrayfish's Furniture Mod and other furniture mods' tables, desks and counters hold them, as any block with a full top does. A lantern goes by the shape of the block's top, as current Java does.

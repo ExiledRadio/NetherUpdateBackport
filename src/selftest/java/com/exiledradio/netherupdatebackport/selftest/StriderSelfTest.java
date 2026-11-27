@@ -103,6 +103,7 @@ public final class StriderSelfTest implements SelfTest {
         StriderContent.stick.onItemRightClick(world, player, EnumHand.MAIN_HAND);
         c.eq(1, stick.getItemDamage(), "a boost costs one use");
         c.ok(!strider.boost(), "and a second boost waits for the first to end");
+        boostLengths(c);
         player.dismountRidingEntity();
         if (Owners.ours("warped_fungus") != null) {
             c.ok(strider.isBreedingItem(new ItemStack(Owners.ours("warped_fungus"))), "bred with warped fungus");
@@ -157,6 +158,29 @@ public final class StriderSelfTest implements SelfTest {
             c.ok(world.getAdvancementManager().getAdvancement(new ResourceLocation("netherupdatebackport", a)) != null, "advancement " + a + " loaded");
         }
         strider.setDead();
+    }
+
+    /** A boost lasts 140-980 ticks up to 26.3 (as in the dev environment, no 26.4 backport), 140-700 from 26.4. */
+    private static void boostLengths(Check c) {
+        c.ok(!EntityStrider.deepFreeze(), "no 26.4 backport here: 1.16's boost");
+        try {
+            for (boolean on : new boolean[] {false, true}) {
+                EntityStrider.overrideDeepFreeze(on);
+                int max = on ? 700 : 980;
+                int lo = Integer.MAX_VALUE;
+                int hi = Integer.MIN_VALUE;
+                Random random = new Random(4);
+                for (int i = 0; i < 20000; i++) {
+                    int t = EntityStrider.boostTicks(random);
+                    lo = Math.min(lo, t);
+                    hi = Math.max(hi, t);
+                }
+                c.eq(140, lo, "shortest boost (" + (on ? "26.4" : "1.16") + ")");
+                c.eq(max, hi, "longest boost (" + (on ? "26.4" : "1.16") + ")");
+            }
+        } finally {
+            EntityStrider.overrideDeepFreeze(null);
+        }
     }
 
     private static EntityStrider spawn(WorldServer world, double x, double y, double z) {
