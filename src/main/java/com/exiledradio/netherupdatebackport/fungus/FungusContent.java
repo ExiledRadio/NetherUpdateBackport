@@ -21,6 +21,7 @@ import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemDoor;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.crafting.FurnaceRecipes;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.EnumParticleTypes;
 import net.minecraft.util.SoundCategory;
@@ -42,6 +43,7 @@ import net.minecraftforge.registries.IForgeRegistry;
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -226,6 +228,9 @@ public final class FungusContent {
 
     private static void registerOres() {
         for (NetherWood w : NetherWood.values()) {
+            for (Block log : logs(w)) {
+                OreDictionary.registerOre("logWood", log);
+            }
             OreDictionary.registerOre("plankWood", BLOCKS.get(w.name + "_planks"));
             OreDictionary.registerOre("slabWood", BLOCKS.get(w.name + "_slab"));
             OreDictionary.registerOre("stairWood", BLOCKS.get(w.name + "_stairs"));
@@ -319,6 +324,39 @@ public final class FungusContent {
     public static void fuel(FurnaceFuelBurnTimeEvent event) {
         if (NOT_FUEL.contains(event.getItemStack().getItem())) {
             event.setBurnTime(0);
+        }
+    }
+
+    /** A wood's stems and hyphae, stripped and not: 1.16's {@code #crimson_stems} or {@code #warped_stems}. */
+    public static List<Block> logs(NetherWood w) {
+        List<Block> logs = new ArrayList<Block>();
+        for (String s : new String[] {w.name + "_stem", "stripped_" + w.name + "_stem", w.name + "_hyphae", "stripped_" + w.name + "_hyphae"}) {
+            logs.add(BLOCKS.get(s));
+        }
+        return logs;
+    }
+
+    /**
+     * Stems and hyphae are {@code logWood}, so they make campfires, soul campfires and smokers as 1.16's
+     * {@code #logs} does. They are not in 1.16's {@code #logs_that_burn}, so they never smelt into charcoal:
+     * once every mod has loaded, any furnace recipe another mod gave them through {@code logWood} is taken out.
+     */
+    public static void noCharcoal() {
+        if (!enabled()) {
+            return;
+        }
+        Set<Item> logs = new HashSet<Item>();
+        for (NetherWood w : NetherWood.values()) {
+            for (Block log : logs(w)) {
+                logs.add(Item.getItemFromBlock(log));
+            }
+        }
+        Iterator<ItemStack> it = FurnaceRecipes.instance().getSmeltingList().keySet().iterator();
+        while (it.hasNext()) {
+            ItemStack in = it.next();
+            if (!in.isEmpty() && logs.contains(in.getItem())) {
+                it.remove();
+            }
         }
     }
 

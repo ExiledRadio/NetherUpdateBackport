@@ -7,6 +7,7 @@ import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPostInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLServerStartedEvent;
+import net.minecraftforge.fml.common.event.FMLLoadCompleteEvent;
 import net.minecraftforge.fml.common.event.FMLServerStartingEvent;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -101,6 +102,11 @@ public final class NetherUpdateBackport {
         com.exiledradio.netherupdatebackport.strider.StriderContent.postInit();
         com.exiledradio.netherupdatebackport.biome.BiomeContent.postInit();
         com.exiledradio.netherupdatebackport.common.FutureMcPairs.postInit();
+    }
+
+    @Mod.EventHandler
+    public void loadComplete(FMLLoadCompleteEvent event) {
+        com.exiledradio.netherupdatebackport.fungus.FungusContent.noCharcoal();
     }
 
     @Mod.EventHandler

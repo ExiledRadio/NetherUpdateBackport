@@ -9,6 +9,8 @@ import com.exiledradio.netherupdatebackport.common.Owners;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockDispenser;
+import net.minecraft.block.BlockPistonBase;
+import net.minecraft.block.state.BlockPistonStructureHelper;
 import net.minecraft.block.BlockRotatedPillar;
 import net.minecraft.block.state.BlockFaceShape;
 import net.minecraft.block.state.IBlockState;
@@ -67,6 +69,9 @@ public final class BlocksSelfTest implements SelfTest {
         EntityPlayerMP player = Players.real(world, "blocks");
         player.interactionManager.setGameType(GameType.SURVIVAL);
         BlockPos area = c.area();
+
+        // Pistons -------------------------------------------------------------------------------------
+        pistons(c, world, c.area());
 
         // Chain ---------------------------------------------------------------------------------------------
         world.setBlockState(area, Blocks.STONE.getDefaultState());
@@ -198,6 +203,25 @@ public final class BlocksSelfTest implements SelfTest {
             }
         }
         c.ok(ore > 20, "four new nether chunks have nether gold ore: " + ore);
+    }
+
+    /** 1.16: obsidian, crying obsidian and the respawn anchor are immovable ({@code PushReaction.BLOCK}). */
+    private static void pistons(Check c, WorldServer world, BlockPos at) {
+        Block[] blocks = {Blocks.STONE, Blocks.OBSIDIAN, BlocksContent.cryingObsidian, BlocksContent.respawnAnchor};
+        boolean[] movable = {true, false, false, false};
+        for (int i = 0; i < blocks.length; i++) {
+            BlockPos piston = at.add(0, 0, i * 2);
+            world.setBlockState(piston, Blocks.PISTON.getDefaultState().withProperty(BlockPistonBase.FACING, EnumFacing.EAST), 2);
+            world.setBlockState(piston.east(), blocks[i].getDefaultState(), 2);
+            world.setBlockToAir(piston.east(2));
+            IBlockState state = world.getBlockState(piston.east());
+            c.eq(movable[i], BlockPistonBase.canPush(state, world, piston.east(), EnumFacing.EAST, false, EnumFacing.EAST),
+                    blocks[i].getRegistryName() + (movable[i] ? " can" : " cannot") + " be pushed");
+            c.eq(movable[i], new BlockPistonStructureHelper(world, piston, EnumFacing.EAST, true).canMove(),
+                    "a piston " + (movable[i] ? "moves " : "does not move ") + blocks[i].getRegistryName());
+            c.eq(movable[i], BlockPistonBase.canPush(state, world, piston.east(), EnumFacing.WEST, false, EnumFacing.WEST),
+                    blocks[i].getRegistryName() + (movable[i] ? " can" : " cannot") + " be pulled");
+        }
     }
 
     private static void respawnAnchor(Check c, WorldServer world, EntityPlayerMP player, BlockPos at) {

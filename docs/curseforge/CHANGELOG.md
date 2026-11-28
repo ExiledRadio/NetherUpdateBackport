@@ -1,3 +1,8 @@
+# 1.1.4
+
+*   **Nether stems and hyphae are logs**: crimson and warped stems and hyphae, stripped too, make campfires, soul campfires and smokers, as 1.16's logs do. As in 1.16, they still don't smelt into charcoal and aren't furnace fuel.
+*   **Pistons can't move crying obsidian or respawn anchors**, as with obsidian.
+
 # 1.1.3
 
 *   **Lanterns and soul lanterns stand on furniture tables**: MrCrayfish's Furniture Mod and other furniture mods' tables, desks and counters hold them, as any block with a full top does. A lantern goes by the shape of the block's top, as current Java does.

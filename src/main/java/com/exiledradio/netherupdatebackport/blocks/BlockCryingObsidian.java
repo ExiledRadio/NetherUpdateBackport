@@ -3,6 +3,7 @@ package com.exiledradio.netherupdatebackport.blocks;
 import com.exiledradio.netherupdatebackport.common.shape.Shapes;
 
 import net.minecraft.block.SoundType;
+import net.minecraft.block.material.EnumPushReaction;
 import net.minecraft.block.material.MapColor;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
@@ -25,6 +26,13 @@ public final class BlockCryingObsidian extends Shapes.Plain {
     BlockCryingObsidian() {
         super(Material.ROCK, MapColor.BLACK, 50.0F, 1200.0F, SoundType.STONE);
         setLightLevel(10 / 15.0F);
+    }
+
+    /** Pistons cannot move it, as obsidian (1.16's {@code PushReaction.BLOCK}). */
+    @Override
+    @SuppressWarnings("deprecation")
+    public EnumPushReaction getPushReaction(IBlockState state) {
+        return EnumPushReaction.BLOCK;
     }
 
     @Override

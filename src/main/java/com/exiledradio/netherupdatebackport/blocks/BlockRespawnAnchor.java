@@ -4,6 +4,7 @@ import com.exiledradio.netherupdatebackport.common.Triggers;
 import com.exiledradio.netherupdatebackport.common.shape.Shapes;
 
 import net.minecraft.block.SoundType;
+import net.minecraft.block.material.EnumPushReaction;
 import net.minecraft.block.material.MapColor;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.properties.PropertyInteger;
@@ -45,6 +46,13 @@ public final class BlockRespawnAnchor extends Shapes.Plain {
     BlockRespawnAnchor() {
         super(Material.ROCK, MapColor.BLACK, 50.0F, 1200.0F, SoundType.STONE);
         setDefaultState(this.blockState.getBaseState().withProperty(CHARGE, 0));
+    }
+
+    /** Pistons cannot move it, as obsidian (1.16's {@code PushReaction.BLOCK}). */
+    @Override
+    @SuppressWarnings("deprecation")
+    public EnumPushReaction getPushReaction(IBlockState state) {
+        return EnumPushReaction.BLOCK;
     }
 
     /** 1.16's {@code getScaledChargeLevel(state, 15)}. */

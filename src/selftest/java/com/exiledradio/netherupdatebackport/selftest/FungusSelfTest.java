@@ -19,6 +19,7 @@ import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemDye;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.crafting.FurnaceRecipes;
 import net.minecraft.tileentity.TileEntityFurnace;
 import net.minecraft.tileentity.TileEntitySign;
 import net.minecraft.util.EnumFacing;
@@ -160,6 +161,8 @@ public final class FungusSelfTest implements SelfTest {
         }
         c.ok(ore, "warped planks are plankWood");
 
+        netherLogs(c);
+
         BlockPos fenceAt = c.area();
         world.setBlockState(fenceAt, Owners.ourBlock("crimson_fence").getDefaultState());
         world.setBlockState(fenceAt.east(), Blocks.OAK_FENCE.getDefaultState());
@@ -203,6 +206,31 @@ public final class FungusSelfTest implements SelfTest {
         ItemStack oakPlanks = new ItemStack(Blocks.PLANKS);
         Crafting.expect(c, Crafting.grid(3, 3, oakPlanks, oakPlanks, oakPlanks, oakPlanks, oakPlanks, oakPlanks, none, stick, none),
                 new ItemStack(Items.SIGN, 3), "oak planks still make oak signs");
+    }
+
+    /** Stems and hyphae are logs: 1.16's {@code #logs}, but not {@code #logs_that_burn}. */
+    private static void netherLogs(Check c) {
+        for (NetherWood w : NetherWood.values()) {
+            for (Block log : FungusContent.logs(w)) {
+                ItemStack stack = new ItemStack(log);
+                c.ok(Crafting.containsItem(OreDictionary.getOres("logWood"), stack), log.getRegistryName() + " is logWood");
+                c.ok(FurnaceRecipes.instance().getSmeltingResult(stack).isEmpty(), log.getRegistryName() + " does not smelt into charcoal");
+                c.eq(0, TileEntityFurnace.getItemBurnTime(stack), log.getRegistryName() + " is not fuel");
+            }
+        }
+        c.eq(Items.COAL, FurnaceRecipes.instance().getSmeltingResult(new ItemStack(Blocks.LOG)).getItem(), "an oak log still smelts into charcoal");
+        ItemStack stick = new ItemStack(Items.STICK);
+        ItemStack none = ItemStack.EMPTY;
+        ItemStack stem = new ItemStack(FungusContent.stem(NetherWood.CRIMSON));
+        ItemStack hyphae = new ItemStack(Owners.ours("stripped_warped_hyphae"));
+        Crafting.expect(c, Crafting.grid(3, 3, none, stick, none, stick, new ItemStack(Owners.ours("soul_soil")), stick, stem, hyphae, stem),
+                new ItemStack(Owners.ours("soul_campfire")), "a soul campfire from crimson stems and warped hyphae");
+        // A furnace recipe another mod gives logWood is taken off nether logs once every mod has loaded.
+        FurnaceRecipes.instance().addSmeltingRecipe(stem, new ItemStack(Items.COAL, 1, 1), 0.15F);
+        FurnaceRecipes.instance().addSmeltingRecipe(new ItemStack(Blocks.LOG, 1, 2), new ItemStack(Items.COAL, 1, 1), 0.15F);
+        FungusContent.noCharcoal();
+        c.ok(FurnaceRecipes.instance().getSmeltingResult(stem).isEmpty(), "a stem's charcoal recipe from another mod is removed");
+        c.eq(Items.COAL, FurnaceRecipes.instance().getSmeltingResult(new ItemStack(Blocks.LOG, 1, 2)).getItem(), "but not a birch log's");
     }
 
     private static void vines(Check c, WorldServer world, EntityPlayerMP player) {
