@@ -45,6 +45,13 @@ public final class Content {
         return new ResourceLocation(NetherUpdateBackport.MOD_ID, name);
     }
 
+    /** 1.16.5's {@code PlayerList.respawn}: the yaw that faces the bottom center of a block from a spot. */
+    public static float yawToward(net.minecraft.util.math.Vec3d from, net.minecraft.util.math.BlockPos block) {
+        double dx = block.getX() + 0.5D - from.x;
+        double dz = block.getZ() + 0.5D - from.z;
+        return (float) net.minecraft.util.math.MathHelper.wrapDegrees(net.minecraft.util.math.MathHelper.atan2(dz, dx) * (180.0D / Math.PI) - 90.0D);
+    }
+
     /** 1.16.5's {@code MobEntity.convertTo}: the converted mob takes the old one's seat (1.16.2). */
     public static void keepVehicle(net.minecraft.entity.Entity old, net.minecraft.entity.Entity converted) {
         net.minecraft.entity.Entity vehicle = old.getRidingEntity();

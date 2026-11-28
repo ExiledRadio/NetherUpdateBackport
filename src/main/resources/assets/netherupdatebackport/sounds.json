@@ -3771,5 +3771,55 @@
       "netherupdatebackport:block/vine/climb5"
     ],
     "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "entity.parrot.imitate.hoglin": {
+    "sounds": [
+      {
+        "name": "netherupdatebackport:entity.hoglin.ambient",
+        "pitch": 1.9,
+        "type": "event",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.netherupdatebackport.entity.parrot.imitate.hoglin"
+  },
+  "entity.parrot.imitate.piglin": {
+    "sounds": [
+      {
+        "name": "netherupdatebackport:entity.piglin.ambient",
+        "pitch": 1.8,
+        "type": "event",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.netherupdatebackport.entity.parrot.imitate.piglin"
+  },
+  "entity.parrot.imitate.piglin_brute": {
+    "sounds": [
+      {
+        "name": "netherupdatebackport:entity.piglin_brute.ambient",
+        "pitch": 1.8,
+        "type": "event",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.netherupdatebackport.entity.parrot.imitate.piglin_brute"
+  },
+  "entity.parrot.imitate.zoglin": {
+    "sounds": [
+      {
+        "name": "netherupdatebackport:entity.zoglin.ambient",
+        "pitch": 1.9,
+        "type": "event",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.netherupdatebackport.entity.parrot.imitate.zoglin"
+  },
+  "entity.snow_golem.shear": {
+    "sounds": [
+      "minecraft:mob/sheep/shear"
+    ],
+    "subtitle": "subtitles.item.shears.shear"
   }
 }

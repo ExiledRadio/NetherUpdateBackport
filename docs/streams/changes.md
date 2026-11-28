@@ -6,9 +6,10 @@ Package `changes` (client part in `changes/client`). Config `changes` (`enabled`
 `hoeEnchanting`, `compassVanishing`, `spawnCosts`, `caveMood`, `parrotImitation`, `snowGolemWater`, `undeadHorseLeash`,
 `pistonHardness`, `wallsPanes`, `furnaceXp`, `vineClimbing`, `burningProjectilesTnt`, `armorStandPlacement`,
 `endPlatform`, `suffocation`, `ghastSoundRange`, `campfireDropsFood`, `witherRoseSoulSoil`, and 1.1.4's small fixes:
-`levitationElytra`, `sneakMounting`, `throwablesPassPlants`, `blackstoneRepair`, `mushroomMapColors`,
-`stoneAgeBlackstone`). One block
-(`redstone_dot`, no item); no entities or packets. Patches P5 to P25 (`docs/PATCHES.md`).
+`levitationElytra`, `sneakMounting`, `throwablesPassPlants`, `blackstoneRepair`, `thornsWear`, `attachToPower`,
+`mushroomMapColors`, `advancements`, `curseRepair`, `creativeBuckets`, `respawnFacing`, `snowGolemShearing`,
+`parrotNetherMobs`). One block
+(`redstone_dot`, no item); no entities or packets. Patches P5 to P27 (`docs/PATCHES.md`).
 
 ## Changelog section
 
@@ -198,7 +199,25 @@ From the xisumavoid audit (`research/xisumavoid/reports/NetherUpdate.md`), every
 *   Blackstone repairs stone tools on the anvil (20w22a, `#stone_tool_materials`): `AnvilUpdateEvent`, with
     `ContainerRepair`'s arithmetic for the material and a rename.
 *   Mushrooms are `BROWN` and `RED` on maps (20w07a): `Block.blockMapColor` set at init.
-*   Blackstone earns Stone Age (20w20a): once a second, a player holding blackstone gets the criterion.
+*   Vanilla advancements (`VanillaAdvancements`, as Trails & Tales Backport's camel in Two by Two): after each load
+    of the advancements the loaded objects get 1.16's criteria by reflection and players' progress is reloaded.
+    Two by Two adds `minecraft:donkey`, `minecraft:mule` (the child), `minecraft:hoglin` and `minecraft:strider`;
+    Stone Age takes blackstone as an alternative in its one requirement; 1.12.2's diamond-hoe Serious Dedication is
+    taken out of the list (1.16 replaced it with the netherite hoe's). Monster Hunter is Backport Core's.
+
+1.1.4's medium fixes (`MoreFixes`, patches P26 and P27):
+
+*   Thorns wears its armor by 2 on a hit and not at all on a miss (1.16.2), patch P26.
+*   Ladders and tripwire hooks go on power sources (20w10a), patch P27.
+*   Grid repair keeps both items' curses at the higher level (20w06a): `minecraft:repairitem` is replaced by
+    `MoreFixes.CurseRepair`, 1.12.2's recipe with 1.16.5's `assemble`.
+*   Creative buckets (1.16-pre1): an empty bucket on a water or lava source, or on a cow, keeps the empty bucket and
+    adds the filled one when the player has none (`ItemUtils.createFilledResult`).
+*   Respawning at a bed or a respawn anchor turns the player to face it (20w30a, `PlayerList.respawn`'s yaw).
+*   Shearing a snow golem drops the carved pumpkin (Update Aquatic Backport's, else 1.12.2's pumpkin, which has the
+    face) 1.7 blocks up, with `entity.snow_golem.shear` (20w07a), by hand and from a dispenser.
+*   Parrots imitate hoglins, piglins, piglin brutes and zoglins (20w21a): four `entity.parrot.imitate.*` events
+    added to `EntityParrot`'s mimic map.
 
 Our own content in the same pass: the target burns (15/20), striders are water-sensitive (splash water hurts them),
 hoglins and zoglins have no swim task (they sink, as 1.16.5's brains), leashed hoglins and zoglins never despawn
@@ -206,13 +225,32 @@ hoglins and zoglins have no swim task (they sink, as 1.16.5's brains), leashed h
 `building.port_advancement`), and the 1.21.5 iron lodestone recipe when Tricky Trials Backport is installed. The
 enderman and pig rules are stream Z's (`docs/streams/mobs.md`).
 
-Left, with the reason: Thorns' armor wear (3 and 1 to 1.16.2's 2 and 0 needs a patch of
-`EnchantmentThorns.onUserHurt`), ladders and tripwire hooks on power sources (`BlockLadder.canAttachTo`, a patch),
-the sneak-down-step edge, the y 255 top face, pistons at the world limit, grass under water, the chorus zero-tick,
-wander bias and zombie reinforcements (all movement or block code, patches), renamed books on the enchanting
-table (no event), the curse kept on grid repair and creative buckets (doable but not a few lines), parrots
-imitating the new mobs (new sound events and subtitles), and the Village & Pillage, Update Aquatic and Buzzy Bees
-rows (their owners' code).
+Left after 1.1.4, one line each (rows of `research/xisumavoid/reports/NetherUpdate.md`):
+
+*   C40 sneaking down a step off an edge: `EntityPlayer` movement code, a patch in the hottest path.
+*   C24 the top face at y 255: `NetHandlerPlayServer.processTryUseItemOnBlock`, a network-handler patch.
+*   C43 pistons pushing into the world limit: `BlockPistonStructureHelper`, a patch.
+*   C4 pistons not popping blocks on retract, rails turning flat: piston movement code, patches.
+*   C31 grass and mycelium dying under water: `BlockGrass.updateTick`, no random-tick event.
+*   C7 chorus flower zero-tick: scheduled-tick code, a patch.
+*   C10 fire's hitbox and burning only when touching lava: entity fire and collision code, patches.
+*   Z17 the north wander bias: `RandomPositionGenerator`, a patch.
+*   Z19 zombie reinforcements above glass: `EntityZombie.attackEntityFrom`, a patch.
+*   Z23 attacking a still player beside the mob, Z25 duplicate enchantments on mob gear, Z24 charged creeper heads:
+    the videos do not say what changed clearly enough to match code.
+*   U5b bed respawn order and danger checks: `BlockBed.getSafeExitLocation` is called inside `EntityPlayer`; a patch.
+*   C30 a renamed book keeping its name at the enchanting table: `ContainerEnchantment.enchantItem`, no event.
+*   C34 the swap key on a hovered slot: needs a new packet (1.12.2's swap click takes hotbar slots only).
+*   C35 the glint over a shield's banner, C3 the dust underside, UI14 banner brightness: client rendering.
+*   C27 armor stands on fence posts: `ItemArmorStand.onItemUse` placement maths, a patch.
+*   L5b Soul Speed treasure only: `EnchantRandomly` and the librarian (the table in `docs/PATCHES.md`).
+*   AD2 Not Today, Thank You and Ice Bucket Challenge: 1.16 only reworded them; the words are Backport Core's
+    `look/1.16/vanilla_text`, which lacks the two descriptions.
+*   UI12 "Enchanted Golden Apple": vanilla wording, Backport Core's `vanilla_text`.
+*   C17 the bed setting spawn with monsters near: Buzzy Bees Backport's bed rule (1.15) already sets it first.
+*   UI8, UI10, T3-T10: statistics screen, recipe book and commands, not built (PLAN excludes new commands).
+*   Village & Pillage, Update Aquatic, Buzzy Bees and Caves & Cliffs rows (O1-O13, M7, Z12-Z15, Z21-Z22, H4
+    villagers fleeing zoglins, C12 bells): their owners' code.
 
 ## For the integrator
 

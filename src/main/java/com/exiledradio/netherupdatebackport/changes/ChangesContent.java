@@ -53,6 +53,9 @@ public final class ChangesContent {
         SmallChanges.preInit();
         MinecraftForge.EVENT_BUS.register(new SmallChanges());
         MinecraftForge.EVENT_BUS.register(new SmallFixes());
+        MoreFixes.preInit();
+        MinecraftForge.EVENT_BUS.register(new MoreFixes());
+        MinecraftForge.EVENT_BUS.register(new VanillaAdvancements());
         spawnCosts = new SpawnCosts();
         MinecraftForge.EVENT_BUS.register(spawnCosts);
     }
@@ -83,6 +86,7 @@ public final class ChangesContent {
         }
         SmallChanges.init();
         SmallFixes.init();
+        MoreFixes.init();
         if (!ModConfig.changes.hoes) {
             return;
         }

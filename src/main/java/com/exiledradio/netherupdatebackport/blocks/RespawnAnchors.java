@@ -152,7 +152,7 @@ public final class RespawnAnchors {
             player.sendStatusMessage(new TextComponentTranslation("block.minecraft.spawn.not_valid"), false);
             return;
         }
-        send(player, world, spot);
+        send(player, world, spot, pos);
     }
 
     /**
@@ -206,17 +206,19 @@ public final class RespawnAnchors {
                 || state.getBlock() == net.minecraft.init.Blocks.MAGMA || state.getBlock() == net.minecraft.init.Blocks.CACTUS;
     }
 
-    private static void send(EntityPlayerMP player, WorldServer world, final Vec3d spot) {
+    private static void send(EntityPlayerMP player, WorldServer world, final Vec3d spot, BlockPos anchor) {
+        // 20w30a: 1.16.5's PlayerList.respawn turns the player to face the anchor.
+        final float yaw = com.exiledradio.netherupdatebackport.common.Content.yawToward(spot, anchor);
         if (player.dimension != world.provider.getDimension()) {
             player.getServer().getPlayerList().transferPlayerToDimension(player, world.provider.getDimension(), new ITeleporter() {
                 @Override
                 public void placeEntity(World w, Entity entity, float yaw) {
-                    entity.setLocationAndAngles(spot.x, spot.y, spot.z, entity.rotationYaw, entity.rotationPitch);
+                    entity.setLocationAndAngles(spot.x, spot.y, spot.z, yaw, 0.0F);
                     entity.motionX = entity.motionY = entity.motionZ = 0;
                 }
             });
         }
-        player.connection.setPlayerLocation(spot.x, spot.y, spot.z, player.rotationYaw, player.rotationPitch);
+        player.connection.setPlayerLocation(spot.x, spot.y, spot.z, yaw, 0.0F);
         player.connection.sendPacket(new SPacketSoundEffect(BlocksContent.ANCHOR_DEPLETE, SoundCategory.BLOCKS,
                 spot.x, spot.y, spot.z, 1.0F, 1.0F));
     }

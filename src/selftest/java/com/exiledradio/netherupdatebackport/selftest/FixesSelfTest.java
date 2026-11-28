@@ -2,7 +2,10 @@ package com.exiledradio.netherupdatebackport.selftest;
 
 import com.exiledradio.netherupdatebackport.ModConfig;
 import com.exiledradio.netherupdatebackport.blocks.BlocksContent;
+import com.exiledradio.netherupdatebackport.asm.SmallChangesTransformer;
 import com.exiledradio.netherupdatebackport.changes.ChangeHooks;
+import com.exiledradio.netherupdatebackport.changes.MoreFixes;
+import com.exiledradio.netherupdatebackport.changes.VanillaAdvancements;
 import com.exiledradio.netherupdatebackport.changes.SmallFixes;
 import com.exiledradio.netherupdatebackport.changes.SmallHooks;
 import com.exiledradio.netherupdatebackport.common.Content;
@@ -27,7 +30,9 @@ import net.minecraft.entity.item.EntityBoat;
 import net.minecraft.entity.item.EntityItemFrame;
 import net.minecraft.entity.monster.EntityEnderman;
 import net.minecraft.entity.monster.EntityPigZombie;
+import net.minecraft.entity.monster.EntitySnowman;
 import net.minecraft.entity.monster.EntityZombie;
+import net.minecraft.entity.passive.EntityCow;
 import net.minecraft.entity.passive.EntityPig;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.entity.projectile.EntityPotion;
@@ -41,6 +46,7 @@ import net.minecraft.inventory.EntityEquipmentSlot;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.CraftingManager;
+import net.minecraft.item.crafting.IRecipe;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.EnumFacing;
@@ -88,7 +94,14 @@ public final class FixesSelfTest implements SelfTest {
         throwables(c);
         anvil(c);
         mushrooms(c);
-        stoneAge(c);
+        advancementEdits(c);
+        thorns(c);
+        attaching(c);
+        curseRepair(c);
+        buckets(c);
+        respawnFacing(c);
+        snowGolem(c);
+        parrots(c);
     }
 
     // Endermen -------------------------------------------------------------------------------------------------------
@@ -432,15 +445,164 @@ public final class FixesSelfTest implements SelfTest {
         c.eq(MapColor.RED, Blocks.RED_MUSHROOM.getMapColor(Blocks.RED_MUSHROOM.getDefaultState(), c.world, BlockPos.ORIGIN), "red mushrooms red");
     }
 
-    private static void stoneAge(Check c) {
-        EntityPlayerMP player = Players.real(c.world, "stoneage");
-        Advancement adv = c.world.getMinecraftServer().getAdvancementManager().getAdvancement(new ResourceLocation("minecraft", "story/mine_stone"));
-        if (!c.ok(adv != null, "Stone Age exists")) {
-            return;
+    // Round 3: vanilla advancements ----------------------------------------------------------------------------------
+
+    private static Advancement advancement(Check c, ResourceLocation id) {
+        return c.world.getMinecraftServer().getAdvancementManager().getAdvancement(id);
+    }
+
+    private static void advancementEdits(Check c) {
+        Advancement two = advancement(c, VanillaAdvancements.TWO_BY_TWO);
+        if (c.ok(two != null, "Two by Two exists")) {
+            for (String mob : new String[] {"donkey", "mule", "hoglin", "strider"}) {
+                c.ok(two.getCriteria().containsKey("minecraft:" + mob), "Two by Two asks for the " + mob + " (1.16)");
+            }
+            c.ok(two.getCriteria().containsKey("bred_horse") && two.getCriteria().containsKey("bred_llama"), "and still 1.12.2's ten");
+            c.eq(two.getCriteria().size(), two.getRequirements().length, "each criterion is a requirement of its own");
+            BlockPos a = c.area();
+            EntityPlayerMP player = Players.real(c.world, "twobytwo");
+            Entity s1 = EntityList.createEntityByIDFromName(Content.id("strider"), c.world);
+            Entity s2 = EntityList.createEntityByIDFromName(Content.id("strider"), c.world);
+            Entity baby = EntityList.createEntityByIDFromName(Content.id("strider"), c.world);
+            if (s1 instanceof net.minecraft.entity.passive.EntityAnimal) {
+                net.minecraft.advancements.CriteriaTriggers.BRED_ANIMALS.trigger(player, (net.minecraft.entity.passive.EntityAnimal) s1,
+                        (net.minecraft.entity.passive.EntityAnimal) s2, (net.minecraft.entity.EntityAgeable) baby);
+                net.minecraft.advancements.CriterionProgress got = player.getAdvancements().getProgress(two).getCriterionProgress("minecraft:strider");
+                c.ok(got != null && got.isObtained(), "breeding striders counts for Two by Two");
+            }
         }
-        c.ok(!SmallFixes.stoneAge(player), "no blackstone, no Stone Age");
-        player.inventory.addItemStackToInventory(new ItemStack(Owners.ourBlock("blackstone")));
-        c.ok(SmallFixes.stoneAge(player), "blackstone earns Stone Age (20w20a)");
-        c.ok(player.getAdvancements().getProgress(adv).isDone(), "which is done");
+        Advancement stone = advancement(c, VanillaAdvancements.STONE_AGE);
+        if (c.ok(stone != null, "Stone Age exists")) {
+            c.ok(stone.getCriteria().containsKey(VanillaAdvancements.BLACKSTONE), "Stone Age takes blackstone (20w20a)");
+            c.eq(1, stone.getRequirements().length, "as an alternative to cobblestone, not a second requirement");
+            EntityPlayerMP player = Players.real(c.world, "stoneage");
+            c.ok(!player.getAdvancements().getProgress(stone).isDone(), "a new player has no Stone Age");
+            player.inventory.addItemStackToInventory(new ItemStack(Owners.ourBlock("blackstone")));
+            net.minecraft.advancements.CriteriaTriggers.INVENTORY_CHANGED.trigger(player, player.inventory);
+            c.ok(player.getAdvancements().getProgress(stone).isDone(), "picking up blackstone earns it");
+        }
+        c.ok(advancement(c, VanillaAdvancements.DIAMOND_HOE) == null, "1.12.2's diamond-hoe Serious Dedication is gone (20w20a)");
+        c.ok(advancement(c, Content.id("husbandry/obtain_netherite_hoe")) != null, "the netherite hoe's is there");
+    }
+
+    // Round 3: patches P26 and P27 ----------------------------------------------------------------------------------
+
+    private static void thorns(Check c) {
+        c.ok(SmallChangesTransformer.appliedP26, "P26 Thorns wear is applied");
+        EntityZombie user = new EntityZombie(c.world);
+        EntityZombie attacker = new EntityZombie(c.world);
+        ItemStack chest = new ItemStack(Items.IRON_CHESTPLATE);
+        chest.addEnchantment(net.minecraft.init.Enchantments.THORNS, 7);
+        user.setItemStackToSlot(EntityEquipmentSlot.CHEST, chest);
+        net.minecraft.enchantment.EnchantmentHelper.applyThornEnchantments(user, attacker);
+        c.eq(2, user.getItemStackFromSlot(EntityEquipmentSlot.CHEST).getItemDamage(), "a Thorns hit wears the armor by 2 (1.16.2)");
+        c.ok(attacker.getHealth() < attacker.getMaxHealth(), "and hurts the attacker");
+        ModConfig.changes.thornsWear = false;
+        try {
+            EntityZombie other = new EntityZombie(c.world);
+            net.minecraft.enchantment.EnchantmentHelper.applyThornEnchantments(user, other);
+            // Forge's EnchantmentThorns.damageArmor wears armor that is not ISpecialArmor by 1, whatever vanilla asks.
+            c.eq(3, user.getItemStackFromSlot(EntityEquipmentSlot.CHEST).getItemDamage(), "with the setting off, Forge 1.12.2's 1");
+        } finally {
+            ModConfig.changes.thornsWear = true;
+        }
+    }
+
+    private static void attaching(Check c) {
+        c.eq(2, SmallChangesTransformer.appliedP27, "P27 is applied to ladders and tripwire hooks");
+        BlockPos a = c.area();
+        for (Block power : new Block[] {Blocks.REDSTONE_BLOCK, Blocks.OBSERVER, BlocksContent.target}) {
+            BlockPos at = a.add(4, 0, 4);
+            c.world.setBlockState(at, power.getDefaultState());
+            c.ok(Blocks.LADDER.canPlaceBlockOnSide(c.world, at.north(), EnumFacing.NORTH), "a ladder goes on " + power.getRegistryName() + " (20w10a)");
+            c.ok(Blocks.TRIPWIRE_HOOK.canPlaceBlockOnSide(c.world, at.north(), EnumFacing.NORTH), "and a tripwire hook");
+        }
+        ModConfig.changes.attachToPower = false;
+        try {
+            c.ok(!Blocks.LADDER.canPlaceBlockOnSide(c.world, a.add(4, 0, 4).north(), EnumFacing.NORTH), "with the setting off, not on a target");
+        } finally {
+            ModConfig.changes.attachToPower = true;
+        }
+    }
+
+    // Round 3: events ----------------------------------------------------------------------------------------------
+
+    private static void curseRepair(Check c) {
+        IRecipe recipe = CraftingManager.getRecipe(new ResourceLocation("minecraft", "repairitem"));
+        c.ok(recipe instanceof MoreFixes.CurseRepair, "the grid repair recipe is 1.16's");
+        ItemStack a = new ItemStack(Items.IRON_PICKAXE);
+        a.setItemDamage(200);
+        a.addEnchantment(net.minecraft.init.Enchantments.VANISHING_CURSE, 1);
+        a.addEnchantment(net.minecraft.init.Enchantments.EFFICIENCY, 3);
+        ItemStack b = new ItemStack(Items.IRON_PICKAXE);
+        b.setItemDamage(200);
+        ItemStack out = CraftingManager.findMatchingResult(Crafting.grid(2, 1, a, b), c.world);
+        c.eq(Items.IRON_PICKAXE, out.getItem(), "two iron pickaxes repair into one");
+        c.eq(1, net.minecraft.enchantment.EnchantmentHelper.getEnchantmentLevel(net.minecraft.init.Enchantments.VANISHING_CURSE, out), "keeping Curse of Vanishing (20w06a)");
+        c.eq(0, net.minecraft.enchantment.EnchantmentHelper.getEnchantmentLevel(net.minecraft.init.Enchantments.EFFICIENCY, out), "but not Efficiency");
+    }
+
+    private static void buckets(Check c) {
+        BlockPos a = c.area();
+        EntityPlayerMP player = Players.real(c.world, "buckets");
+        player.setPosition(a.getX() + 2.5, a.getY(), a.getZ() + 2.5);
+        player.setGameType(net.minecraft.world.GameType.CREATIVE);
+        BlockPos water = a.add(4, 0, 4);
+        c.world.setBlockState(water, Blocks.WATER.getDefaultState());
+        ItemStack bucket = new ItemStack(Items.BUCKET);
+        player.setHeldItem(net.minecraft.util.EnumHand.MAIN_HAND, bucket);
+        RayTraceResult hit = new RayTraceResult(new Vec3d(water.getX() + 0.5, water.getY() + 1, water.getZ() + 0.5), EnumFacing.UP, water);
+        MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.player.FillBucketEvent(player, bucket, c.world, hit));
+        c.ok(player.inventory.hasItemStack(new ItemStack(Items.WATER_BUCKET)), "in Creative an empty bucket on water adds a water bucket (1.16-pre1)");
+        c.eq(Items.BUCKET, player.getHeldItemMainhand().getItem(), "and keeps the empty one");
+        EntityCow cow = new EntityCow(c.world);
+        cow.setPosition(a.getX() + 3.5, a.getY(), a.getZ() + 2.5);
+        c.world.spawnEntity(cow);
+        MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.player.PlayerInteractEvent.EntityInteract(player, net.minecraft.util.EnumHand.MAIN_HAND, cow));
+        c.ok(player.inventory.hasItemStack(new ItemStack(Items.MILK_BUCKET)), "and milking a cow adds a milk bucket");
+        cow.setDead();
+    }
+
+    private static void respawnFacing(Check c) {
+        BlockPos a = c.area();
+        BlockPos bed = a.add(4, 0, 4);
+        c.world.setBlockState(bed, Blocks.BED.getDefaultState().withProperty(net.minecraft.block.BlockBed.PART, net.minecraft.block.BlockBed.EnumPartType.HEAD));
+        EntityPlayerMP player = Players.real(c.world, "facing");
+        player.setSpawnPoint(bed, false);
+        player.setPositionAndRotation(bed.getX() + 2.0, bed.getY(), bed.getZ() + 0.5, 0.0F, 30.0F);
+        c.ok(MoreFixes.face(player), "a player respawning beside the bed is turned");
+        c.eq(90.0F, player.rotationYaw, "to face it, west here (20w30a)");
+        c.eq(0.0F, player.rotationPitch, "looking level");
+    }
+
+    private static void snowGolem(Check c) {
+        BlockPos a = c.area();
+        EntityPlayerMP player = Players.real(c.world, "shears");
+        player.setPosition(a.getX() + 2.5, a.getY(), a.getZ() + 2.5);
+        ItemStack shears = new ItemStack(Items.SHEARS);
+        player.setHeldItem(net.minecraft.util.EnumHand.MAIN_HAND, shears);
+        EntitySnowman golem = new EntitySnowman(c.world);
+        golem.setPosition(a.getX() + 4.5, a.getY(), a.getZ() + 4.5);
+        c.world.spawnEntity(golem);
+        boolean cancelled = MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.player.PlayerInteractEvent.EntityInteract(player,
+                net.minecraft.util.EnumHand.MAIN_HAND, golem));
+        c.ok(cancelled && !golem.isPumpkinEquipped(), "shears take the snow golem's pumpkin");
+        boolean dropped = false;
+        for (net.minecraft.entity.item.EntityItem item : c.world.getEntitiesWithinAABB(net.minecraft.entity.item.EntityItem.class, golem.getEntityBoundingBox().grow(2.0D))) {
+            dropped |= item.getItem().getItem() == Item.getItemFromBlock(Blocks.PUMPKIN);
+            item.setDead();
+        }
+        c.ok(dropped, "and drop it as a carved pumpkin (20w07a)");
+        c.eq(1, shears.getItemDamage(), "wearing the shears");
+        golem.setDead();
+    }
+
+    private static void parrots(Check c) throws Exception {
+        java.util.Map<Class<? extends Entity>, net.minecraft.util.SoundEvent> map = MoreFixes.mimicSounds();
+        for (String mob : new String[] {"hoglin", "piglin", "piglin_brute", "zoglin"}) {
+            net.minecraftforge.fml.common.registry.EntityEntry entry = net.minecraftforge.fml.common.registry.ForgeRegistries.ENTITIES.getValue(Content.id(mob));
+            net.minecraft.util.SoundEvent sound = entry == null ? null : map.get(entry.getEntityClass());
+            c.ok(sound != null && Content.id("entity.parrot.imitate." + mob).equals(sound.getRegistryName()), "parrots imitate the " + mob + " (20w21a)");
+        }
     }
 }

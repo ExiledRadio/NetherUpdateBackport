@@ -439,14 +439,45 @@ public final class ModConfig {
         @Config.LangKey("config.netherupdatebackport.changes.blackstoneRepair")
         public boolean blackstoneRepair = true;
 
+        @Config.Comment("Thorns wears its armor by 2 when it hurts the attacker and not at all otherwise, as since 1.16.2.")
+        @Config.LangKey("config.netherupdatebackport.changes.thornsWear")
+        public boolean thornsWear = true;
+
+        @Config.Comment("Ladders and tripwire hooks go on targets, observers, redstone blocks and other power sources.")
+        @Config.LangKey("config.netherupdatebackport.changes.attachToPower")
+        public boolean attachToPower = true;
+
         @Config.RequiresMcRestart
         @Config.Comment("Mushrooms show brown and red on maps, not plant green.")
         @Config.LangKey("config.netherupdatebackport.changes.mushroomMapColors")
         public boolean mushroomMapColors = true;
 
-        @Config.Comment("Picking up blackstone earns Stone Age, as cobblestone does.")
-        @Config.LangKey("config.netherupdatebackport.changes.stoneAgeBlackstone")
-        public boolean stoneAgeBlackstone = true;
+        @Config.Comment({"Vanilla advancements as 1.16 changed them: Two by Two adds donkeys, mules, hoglins and striders,",
+                "Stone Age takes blackstone, and Serious Dedication is the netherite hoe's alone."})
+        @Config.LangKey("config.netherupdatebackport.changes.advancements")
+        public boolean advancements = true;
+
+        @Config.Comment("Repairing two items in the crafting grid keeps their curses.")
+        @Config.LangKey("config.netherupdatebackport.changes.curseRepair")
+        public boolean curseRepair = true;
+
+        @Config.Comment({"In Creative, filling an empty bucket (or milking a cow) keeps the empty bucket and adds the filled one if",
+                "you don't have it yet."})
+        @Config.LangKey("config.netherupdatebackport.changes.creativeBuckets")
+        public boolean creativeBuckets = true;
+
+        @Config.Comment("After respawning at a bed you face it.")
+        @Config.LangKey("config.netherupdatebackport.changes.respawnFacing")
+        public boolean respawnFacing = true;
+
+        @Config.Comment("Shearing a snow golem drops its carved pumpkin, with the shearing sound.")
+        @Config.LangKey("config.netherupdatebackport.changes.snowGolemShearing")
+        public boolean snowGolemShearing = true;
+
+        @Config.RequiresMcRestart
+        @Config.Comment("Parrots imitate hoglins, piglins, piglin brutes and zoglins.")
+        @Config.LangKey("config.netherupdatebackport.changes.parrotNetherMobs")
+        public boolean parrotNetherMobs = true;
     }
 
     public static final class Biomes {

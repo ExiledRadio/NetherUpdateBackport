@@ -261,6 +261,57 @@ public final class SmallHooks {
 
     private static final ResourceLocation STRIDER = com.exiledradio.netherupdatebackport.common.Content.id("strider");
 
+    // P26: Thorns' armor wear ---------------------------------------------------------------------------------------
+
+    public static boolean thornsActive() {
+        return on() && ModConfig.changes.thornsWear;
+    }
+
+    /**
+     * 1.16.2's {@code ThornsEnchantment.doPostHurt}: a Thorns hit wears the piece by 2 and a miss not at all
+     * (vanilla 1.12.2: 3 and 1; Forge wears armor that is not {@code ISpecialArmor} by 1 either way).
+     */
+    public static void thorns(EntityLivingBase user, Entity attacker, int level) {
+        Random random = user.getRNG();
+        ItemStack stack = net.minecraft.enchantment.EnchantmentHelper.getEnchantedItem(Enchantments.THORNS, user);
+        if (!net.minecraft.enchantment.EnchantmentThorns.shouldHit(level, random)) {
+            return;
+        }
+        if (attacker != null) {
+            attacker.attackEntityFrom(net.minecraft.util.DamageSource.causeThornsDamage(user),
+                    (float) net.minecraft.enchantment.EnchantmentThorns.getDamage(level, random));
+        }
+        if (stack.isEmpty()) {
+            return;
+        }
+        // 1.12.2's EnchantmentThorns.damageArmor, with Forge's ISpecialArmor.
+        int slot = -1;
+        int x = 0;
+        for (ItemStack i : user.getArmorInventoryList()) {
+            if (i == stack) {
+                slot = x;
+                break;
+            }
+            x++;
+        }
+        if (slot == -1 || !(stack.getItem() instanceof net.minecraftforge.common.ISpecialArmor)) {
+            stack.damageItem(2, user);
+        } else {
+            ((net.minecraftforge.common.ISpecialArmor) stack.getItem()).damageArmor(user, stack,
+                    net.minecraft.util.DamageSource.causeThornsDamage(user), 2, slot);
+        }
+    }
+
+    // P27: ladders and tripwire hooks on power sources ---------------------------------------------------------------
+
+    /**
+     * 20w10a: 1.16's ladders and tripwire hooks go on any sturdy face, power source or not (targets, observers,
+     * redstone blocks). Stands in for {@code canProvidePower} in their attach checks.
+     */
+    public static boolean attachRefusesPower(IBlockState state) {
+        return !(on() && ModConfig.changes.attachToPower) && state.canProvidePower();
+    }
+
     // P18: undead horses on a lead ---------------------------------------------------------------------------------
 
     public static boolean leashActive() {

@@ -113,7 +113,7 @@ entry points (`knockBack`, `onCollideWithPlayer`, `placeInExistingPortal`, `onEn
     exists only while unconnected (`changes/RedstoneDot`). While any wire works out its own power, no wire of either
     block gives power, as vanilla's single instance does. Lines, line ends, lone dust and lamps behave as in 1.12.2.
 
-### P12 to P25. The audit's low-impact behavior changes
+### P12 to P27. The audit's low-impact behavior changes
 
 A second transformer, `asm/SmallChangesTransformer`; every hook in `changes/SmallHooks`, each reading its own
 `changes.*` setting (P24: the `universalAnger` game rule) on every call. Each patch is skipped with a warning when
@@ -167,6 +167,15 @@ its method is not of the expected shape; `-Pselftest=smallchanges` checks each i
     `SmallHooks.climbable(block, LADDER)` (`ifne`): vines, weeping and twisting vines and Village & Pillage's
     scaffolding count their vertical movement as steps, so climbing them plays their step sound. *Vanilla 1.16.5*:
     `BlockTags.CLIMBABLE`. Vines get 1.16's `SoundType.VINE` (their own climbing step) in `changes.SmallChanges`.
+*   **P26. Thorns' armor wear** (1.1.4). `EnchantmentThorns.onUserHurt` (`func_151367_b`): head guard calling
+    `SmallHooks.thorns`: 1.16.2's `doPostHurt`, a hit wearing the piece by 2 and a miss not at all. Vanilla 1.12.2
+    asks 3 and 1; Forge's `damageArmor` wears armor that is not `ISpecialArmor` by 1 either way. `ISpecialArmor`
+    gets 2 through its own `damageArmor`, as Forge passes the amount there.
+*   **P27. Ladders and tripwire hooks on power sources** (1.1.4). `BlockLadder.canAttachTo` (`func_193392_c`) and
+    `BlockTripWireHook.canPlaceBlockOnSide` (`func_176198_a`): their one `IBlockState.canProvidePower()` call
+    becomes `SmallHooks.attachRefusesPower`, false while `changes.attachToPower` is on. *Vanilla 1.16.5*:
+    `LadderBlock.canAttachTo` and `TripWireHookBlock.canSurvive` ask only `isFaceSturdy` (20w10a: they go on
+    targets, observers and redstone blocks).
 
 ## Candidates: approximations made without patches that a patch would make vanilla
 

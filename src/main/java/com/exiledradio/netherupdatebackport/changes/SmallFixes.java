@@ -3,8 +3,6 @@ package com.exiledradio.netherupdatebackport.changes;
 import com.exiledradio.netherupdatebackport.ModConfig;
 import com.exiledradio.netherupdatebackport.common.Owners;
 
-import net.minecraft.advancements.Advancement;
-import net.minecraft.advancements.AdvancementProgress;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.MapColor;
 import net.minecraft.block.state.IBlockState;
@@ -15,7 +13,6 @@ import net.minecraft.init.Blocks;
 import net.minecraft.init.MobEffects;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.RayTraceResult;
 import net.minecraft.util.math.Vec3d;
 import net.minecraftforge.event.AnvilUpdateEvent;
@@ -25,7 +22,6 @@ import net.minecraftforge.event.entity.ProjectileImpactEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
-import net.minecraftforge.fml.common.gameevent.TickEvent;
 import net.minecraftforge.fml.relauncher.ReflectionHelper;
 import org.apache.commons.lang3.StringUtils;
 
@@ -34,13 +30,12 @@ import java.lang.reflect.Method;
 
 /**
  * 1.16's small fixes to 1.12.2 things that events reach: Levitation and the elytra, sneaking and mounting,
- * throwables and plants, blackstone on the anvil, mushrooms on maps, and blackstone for Stone Age.
+ * throwables and plants, blackstone on the anvil, and mushrooms on maps.
  */
 public final class SmallFixes {
 
     private static final Field MAP_COLOR = ReflectionHelper.findField(Block.class, "blockMapColor", "field_181083_K");
     private static final Method ON_IMPACT = ReflectionHelper.findMethod(EntityThrowable.class, "onImpact", "func_70184_a", RayTraceResult.class);
-    private static final ResourceLocation STONE_AGE = new ResourceLocation("minecraft", "story/mine_stone");
 
     private static boolean on() {
         return ModConfig.changes.enabled;
@@ -186,40 +181,5 @@ public final class SmallFixes {
         costs[0] = used;
         costs[1] = total;
         return out;
-    }
-
-    // Stone Age -----------------------------------------------------------------------------------------------------
-
-    /** 20w20a: 1.16's Stone Age takes any {@code #stone_tool_materials}: blackstone counts as cobblestone. */
-    @SubscribeEvent
-    public void stoneAge(TickEvent.PlayerTickEvent event) {
-        if (event.phase != TickEvent.Phase.END || !(event.player instanceof EntityPlayerMP) || event.player.ticksExisted % 20 != 0 || !on()
-                || !ModConfig.changes.stoneAgeBlackstone) {
-            return;
-        }
-        stoneAge((EntityPlayerMP) event.player);
-    }
-
-    /** @return true if the player now has Stone Age through blackstone */
-    public static boolean stoneAge(EntityPlayerMP player) {
-        Advancement advancement = player.getServer() == null ? null : player.getServer().getAdvancementManager().getAdvancement(STONE_AGE);
-        Block blackstone = Owners.ourBlock("blackstone");
-        if (advancement == null || blackstone == null) {
-            return false;
-        }
-        AdvancementProgress progress = player.getAdvancements().getProgress(advancement);
-        if (progress.isDone()) {
-            return false;
-        }
-        Item item = Item.getItemFromBlock(blackstone);
-        for (ItemStack stack : player.inventory.mainInventory) {
-            if (stack.getItem() == item) {
-                for (String criterion : progress.getRemaningCriteria()) {
-                    player.getAdvancements().grantCriterion(advancement, criterion);
-                }
-                return true;
-            }
-        }
-        return false;
     }
 }

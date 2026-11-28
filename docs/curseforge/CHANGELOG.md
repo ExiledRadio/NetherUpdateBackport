@@ -13,9 +13,16 @@
 *   **Snowballs, eggs, ender pearls and potions fly through** grass, flowers, string, cobwebs and open gates.
 *   **Blackstone repairs stone tools** on an anvil.
 *   **Mushrooms are brown and red on maps.**
-*   **Blackstone counts for Stone Age.**
+*   **1.16's advancement changes**: Two by Two asks for donkeys, mules, hoglins and striders too, blackstone counts for Stone Age, and Serious Dedication is the netherite hoe's alone.
 *   **XP for advancements**: Cover Me in Debris and Serious Dedication give 100, Hot Tourist Destinations 500, Bullseye 50.
 *   **With Tricky Trials Backport, the lodestone takes an iron ingot** instead of a netherite ingot, as in 1.21.5.
+*   **Thorns wears its armor by 2** when it hurts the attacker, and not at all when it doesn't.
+*   **Ladders and tripwire hooks go on power sources**: targets, observers and redstone blocks.
+*   **Repairing items in the crafting grid keeps their curses.**
+*   **Creative buckets**: filling an empty bucket or milking a cow keeps the empty bucket and adds the filled one.
+*   **You face your bed or respawn anchor** after respawning at it.
+*   **Shearing a snow golem drops its carved pumpkin**, with the shearing sound, by hand or from a dispenser.
+*   **Parrots imitate hoglins, piglins, piglin brutes and zoglins.**
 
 # 1.1.3
 

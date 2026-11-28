@@ -40,6 +40,9 @@ import java.util.List;
  *   <li><b>P24</b>, {@code EntityAIHurtByTarget.shouldExecute}: with {@code universalAnger}, a player's hit is
  *       left to the anger reset.</li>
  *   <li><b>P25</b>, {@code Entity.move}: climbing counts as steps on every climbable block, not ladders only.</li>
+ *   <li><b>P26</b>, {@code EnchantmentThorns.onUserHurt}: 1.16.2's armor wear (2 on a hit, none on a miss).</li>
+ *   <li><b>P27</b>, {@code BlockLadder.canAttachTo} and {@code BlockTripWireHook.canPlaceBlockOnSide}: power
+ *       sources are no longer refused.</li>
  * </ul>
  */
 public final class SmallChangesTransformer implements IClassTransformer {
@@ -73,6 +76,9 @@ public final class SmallChangesTransformer implements IClassTransformer {
     public static volatile boolean appliedP23;
     public static volatile boolean appliedP24;
     public static volatile boolean appliedP25;
+    public static volatile boolean appliedP26;
+    /** P27 has two classes; one count per class patched. */
+    public static volatile int appliedP27;
 
     @Override
     public byte[] transform(String name, String transformedName, byte[] basicClass) {
@@ -109,6 +115,12 @@ public final class SmallChangesTransformer implements IClassTransformer {
                 return entity(basicClass);
             case "net.minecraft.item.ItemHoe":
                 return hoe(basicClass);
+            case "net.minecraft.enchantment.EnchantmentThorns":
+                return thorns(basicClass);
+            case "net.minecraft.block.BlockLadder":
+                return attach(basicClass, "BlockLadder", "canAttachTo", "func_193392_c", "(" + D_WORLD + D_POS + D_FACING + ")Z");
+            case "net.minecraft.block.BlockTripWireHook":
+                return attach(basicClass, "BlockTripWireHook", "canPlaceBlockOnSide", "func_176198_a", "(" + D_WORLD + D_POS + D_FACING + ")Z");
             default:
                 if (transformedName.startsWith("net.minecraft.enchantment.EnumEnchantmentType$")) {
                     return enchantmentType(transformedName, basicClass);
@@ -464,6 +476,49 @@ public final class SmallChangesTransformer implements IClassTransformer {
         }
         appliedP24 = true;
         Asm.LOG.info("P24 universal anger: patched EntityAIHurtByTarget.shouldExecute.");
+        return Asm.write(node);
+    }
+
+    // P26 ---------------------------------------------------------------------------------------------------
+
+    private static byte[] thorns(byte[] bytes) {
+        ClassNode node = Asm.read(bytes);
+        MethodNode m = Asm.method(node, "onUserHurt", "func_151367_b", "(Lnet/minecraft/entity/EntityLivingBase;" + D_ENTITY + "I)V");
+        InsnList body = new InsnList();
+        body.add(new VarInsnNode(Opcodes.ALOAD, 1));
+        body.add(new VarInsnNode(Opcodes.ALOAD, 2));
+        body.add(new VarInsnNode(Opcodes.ILOAD, 3));
+        body.add(new MethodInsnNode(Opcodes.INVOKESTATIC, HOOKS, "thorns", "(Lnet/minecraft/entity/EntityLivingBase;" + D_ENTITY + "I)V", false));
+        body.add(new InsnNode(Opcodes.RETURN));
+        if (m == null || !Asm.guardAtHead(node, m, HOOKS, "thornsActive", body)) {
+            Asm.LOG.warn("P26 Thorns wear: EnchantmentThorns.onUserHurt not of the expected shape; patch skipped.");
+            return bytes;
+        }
+        appliedP26 = true;
+        Asm.LOG.info("P26 Thorns wear: patched EnchantmentThorns.onUserHurt.");
+        return Asm.write(node);
+    }
+
+    // P27 ---------------------------------------------------------------------------------------------------
+
+    /** The one {@code IBlockState.canProvidePower()} call of the attach check becomes {@code SmallHooks.attachRefusesPower}. */
+    private static byte[] attach(byte[] bytes, String cls, String mcp, String srg, String desc) {
+        ClassNode node = Asm.read(bytes);
+        MethodNode m = Asm.method(node, mcp, srg, desc);
+        List<MethodInsnNode> power = m == null ? new ArrayList<MethodInsnNode>()
+                : calls(m, "net/minecraft/block/state/IBlockState", "canProvidePower", "func_185897_m", "()Z");
+        if (power.size() != 1) {
+            Asm.LOG.warn("P27 attaching to power sources: {}.{} not of the expected shape; patch skipped.", cls, mcp);
+            return bytes;
+        }
+        MethodInsnNode call = power.get(0);
+        call.setOpcode(Opcodes.INVOKESTATIC);
+        call.owner = HOOKS;
+        call.name = "attachRefusesPower";
+        call.desc = "(" + D_STATE + ")Z";
+        call.itf = false;
+        appliedP27++;
+        Asm.LOG.info("P27 attaching to power sources: patched {}.{}.", cls, mcp);
         return Asm.write(node);
     }
 

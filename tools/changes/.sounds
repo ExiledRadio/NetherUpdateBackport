@@ -20,4 +20,9 @@ block.soul_sand.hit
 block.soul_sand.place
 block.soul_sand.step
 block.vine.step
+entity.parrot.imitate.hoglin
+entity.parrot.imitate.piglin
+entity.parrot.imitate.piglin_brute
+entity.parrot.imitate.zoglin
+entity.snow_golem.shear
 item.nether_wart.plant

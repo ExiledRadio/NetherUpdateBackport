@@ -284,6 +284,9 @@ public final class SmallChanges {
                 continue;
             }
             List<ItemStack> drops = target.onSheared(stack, world, pos, 0);
+            if (e instanceof EntitySnowman && MoreFixes.shearingOn()) {
+                MoreFixes.sheared((EntitySnowman) e);
+            }
             for (ItemStack drop : drops) {
                 EntityItem item = e.entityDropItem(drop, 1.0F);
                 if (item != null) {
