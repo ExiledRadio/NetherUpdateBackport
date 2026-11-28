@@ -40,7 +40,8 @@ import java.util.Map;
  *   <li><i>Serious Dedication</i>: 1.16 took {@code husbandry/break_diamond_hoe} out for the netherite hoe's
  *       ({@code netherupdatebackport:husbandry/obtain_netherite_hoe}), so the old one is removed.</li>
  * </ul>
- * Monster Hunter and Monsters Hunted are Backport Core's (it counts every backport's monsters).
+ * Monster Hunter and Monsters Hunted are Backport Core's ({@code advancement.MonsterHunter}, Core 1.5.0): this mod
+ * gives it 1.16.5's four new hostile mobs ({@link #monsterHunter}).
  */
 public final class VanillaAdvancements {
 
@@ -114,6 +115,21 @@ public final class VanillaAdvancements {
         } else {
             ((java.util.Set<Advancement>) NON_ROOTS.get(list)).remove(advancement);
             ((java.util.Set<Advancement>) CHILDREN.get(advancement.getParent())).remove(advancement);
+        }
+    }
+
+    /** 1.16.5's {@code kill_a_mob} and {@code kill_all_mobs} add the hoglin, piglin, piglin brute and zoglin (20w07a). */
+    public static final String[] MONSTERS = {"hoglin", "piglin", "piglin_brute", "zoglin"};
+
+    /** From init: the registered ones join Core's Monster Hunter and Monsters Hunted. */
+    static void monsterHunter() {
+        if (!ModConfig.changes.enabled || !ModConfig.changes.advancements) {
+            return;
+        }
+        for (String mob : MONSTERS) {
+            if (net.minecraftforge.fml.common.registry.ForgeRegistries.ENTITIES.containsKey(Content.id(mob))) {
+                com.exiledradio.backportcore.advancement.MonsterHunter.add(Content.id(mob));
+            }
         }
     }
 

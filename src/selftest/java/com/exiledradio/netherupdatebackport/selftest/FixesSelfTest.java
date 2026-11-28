@@ -481,6 +481,11 @@ public final class FixesSelfTest implements SelfTest {
             net.minecraft.advancements.CriteriaTriggers.INVENTORY_CHANGED.trigger(player, player.inventory);
             c.ok(player.getAdvancements().getProgress(stone).isDone(), "picking up blackstone earns it");
         }
+        Advancement hunted = advancement(c, com.exiledradio.backportcore.advancement.MonsterHunter.KILL_ALL_MOBS);
+        for (String mob : VanillaAdvancements.MONSTERS) {
+            c.ok(com.exiledradio.backportcore.advancement.MonsterHunter.mobs().contains(Content.id(mob)), "the " + mob + " is one of Core's Monster Hunter mobs");
+            c.ok(hunted != null && hunted.getCriteria().containsKey(Content.id(mob).toString()), "Monsters Hunted asks for the " + mob + " (20w07a)");
+        }
         c.ok(advancement(c, VanillaAdvancements.DIAMOND_HOE) == null, "1.12.2's diamond-hoe Serious Dedication is gone (20w20a)");
         c.ok(advancement(c, Content.id("husbandry/obtain_netherite_hoe")) != null, "the netherite hoe's is there");
     }

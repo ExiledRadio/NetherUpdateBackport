@@ -203,7 +203,8 @@ From the xisumavoid audit (`research/xisumavoid/reports/NetherUpdate.md`), every
     of the advancements the loaded objects get 1.16's criteria by reflection and players' progress is reloaded.
     Two by Two adds `minecraft:donkey`, `minecraft:mule` (the child), `minecraft:hoglin` and `minecraft:strider`;
     Stone Age takes blackstone as an alternative in its one requirement; 1.12.2's diamond-hoe Serious Dedication is
-    taken out of the list (1.16 replaced it with the netherite hoe's). Monster Hunter is Backport Core's.
+    taken out of the list (1.16 replaced it with the netherite hoe's). Monster Hunter and Monsters Hunted are Backport
+    Core 1.5.0's `MonsterHunter`; this mod adds the hoglin, piglin, piglin brute and zoglin to it at init.
 
 1.1.4's medium fixes (`MoreFixes`, patches P26 and P27):
 

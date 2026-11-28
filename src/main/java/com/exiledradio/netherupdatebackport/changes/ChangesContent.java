@@ -87,6 +87,7 @@ public final class ChangesContent {
         SmallChanges.init();
         SmallFixes.init();
         MoreFixes.init();
+        VanillaAdvancements.monsterHunter();
         if (!ModConfig.changes.hoes) {
             return;
         }

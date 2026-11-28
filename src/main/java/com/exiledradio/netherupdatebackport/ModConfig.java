@@ -453,7 +453,8 @@ public final class ModConfig {
         public boolean mushroomMapColors = true;
 
         @Config.Comment({"Vanilla advancements as 1.16 changed them: Two by Two adds donkeys, mules, hoglins and striders,",
-                "Stone Age takes blackstone, and Serious Dedication is the netherite hoe's alone."})
+                "Monster Hunter adds hoglins, piglins, piglin brutes and zoglins, Stone Age takes blackstone, and Serious",
+                "Dedication is the netherite hoe's alone."})
         @Config.LangKey("config.netherupdatebackport.changes.advancements")
         public boolean advancements = true;
 
