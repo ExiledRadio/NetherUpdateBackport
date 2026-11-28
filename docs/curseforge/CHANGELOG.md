@@ -23,6 +23,8 @@
 *   **You face your bed or respawn anchor** after respawning at it.
 *   **Shearing a snow golem drops its carved pumpkin**, with the shearing sound, by hand or from a dispenser.
 *   **Parrots imitate hoglins, piglins, piglin brutes and zoglins.**
+*   **With a 26.4 backport (Game Drops Backport 1.1.0), a warped fungus on a stick boosts a strider for 7 to 35 seconds**, as in 26.4. Otherwise it is still 7 to 49.
+*   With a 26.4 backport, blocks and heads worn by baby piglins and zombified piglins are drawn smaller, as in 26.4.
 
 Needs Backport Core 1.5.0 or newer.
 

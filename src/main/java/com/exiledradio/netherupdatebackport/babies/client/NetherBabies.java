@@ -122,7 +122,7 @@ public final class NetherBabies {
     /** {@code HumanoidMobRenderer}'s layers: armor, the head item (piglin transforms), held items. */
     private static void humanoidLayers(BabyRender<?> render, BabyHumanoidModel model, BabyHumanoidModel.Kind kind) {
         render.addLayer(new BabyArmorLayer(render, kind));
-        render.addLayer(new BabyHeadLayer(model, 0.0F, 0.0F, PIGLIN_HEAD_SCALE));
+        render.addLayer(new BabyHeadLayer(model, 0.0F, 0.0F, PIGLIN_HEAD_SCALE, 0.9F));
         render.addLayer(new BabyHeldItemLayer(model));
     }
 }
