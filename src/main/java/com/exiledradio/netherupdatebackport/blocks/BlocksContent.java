@@ -112,6 +112,8 @@ public final class BlocksContent {
         if (!enabled()) {
             return;
         }
+        // 1.16.5's FireBlock.bootStrap: the target burns as hay does.
+        Blocks.FIRE.setFireInfo(target, 15, 20);
         Item glowstone = Item.getItemFromBlock(Blocks.GLOWSTONE);
         final IBehaviorDispenseItem previous = BlockDispenser.DISPENSE_BEHAVIOR_REGISTRY.getObject(glowstone);
         BlockDispenser.DISPENSE_BEHAVIOR_REGISTRY.putObject(glowstone, new BehaviorDefaultDispenseItem() {

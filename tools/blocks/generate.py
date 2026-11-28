@@ -61,6 +61,16 @@ for recipe, kind in building.recipes_making(OURS - {"netherite_ingot"}):
 smelting.append(building.smelting_from("gold_ingot_from_smelting_nether_gold_ore", OURS))
 building.merge_smelting("blocks", smelting)
 
+# 1.21.5 makes the lodestone from an iron ingot. With Tricky Trials Backport (1.21) installed, that recipe replaces
+# 1.16's netherite one.
+TT = {"type": "forge:mod_loaded", "modid": "trickytrialsbackport"}
+lodestone = assets.read_json("recipes/lodestone.json")
+lodestone["conditions"].append({"type": "forge:not", "value": TT})
+assets.write_json("recipes/lodestone.json", lodestone)
+lodestone["key"]["#"] = {"item": "minecraft:iron_ingot"}
+lodestone["conditions"] = [{"type": "%s:items" % building.MODID, "items": ["%s:lodestone" % building.MODID]}, TT]
+assets.write_json("recipes/lodestone_from_iron.json", lodestone)
+
 # Advancements
 lines = []
 lines += building.port_advancement("nether/obtain_crying_obsidian", OURS, {"crying_obsidian": building.obtain("crying_obsidian")})

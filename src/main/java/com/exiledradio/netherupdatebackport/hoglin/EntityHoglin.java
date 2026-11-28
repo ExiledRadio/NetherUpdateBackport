@@ -16,7 +16,6 @@ import net.minecraft.entity.ai.EntityAIFollowParent;
 import net.minecraft.entity.ai.EntityAILookIdle;
 import net.minecraft.entity.ai.EntityAIMate;
 import net.minecraft.entity.ai.EntityAINearestAttackableTarget;
-import net.minecraft.entity.ai.EntityAISwimming;
 import net.minecraft.entity.ai.EntityAIWanderAvoidWater;
 import net.minecraft.entity.ai.EntityAIWatchClosest;
 import net.minecraft.entity.ai.RandomPositionGenerator;
@@ -102,7 +101,7 @@ public class EntityHoglin extends EntityAnimal implements IMob {
 
     @Override
     protected void initEntityAI() {
-        this.tasks.addTask(0, new EntityAISwimming(this));
+        // No swimming: 1.16.5's hoglin and zoglin brains have no swim task, so they sink in water (20w14a).
         this.tasks.addTask(1, new AvoidRepellent(this));
         this.tasks.addTask(2, new Retreat(this));
         this.tasks.addTask(3, new Attack(this));
@@ -310,6 +309,7 @@ public class EntityHoglin extends EntityAnimal implements IMob {
         zoglin.setInvisible(isInvisible());
         zoglin.addPotionEffect(new PotionEffect(MobEffects.NAUSEA, 200, 0));
         this.world.spawnEntity(zoglin);
+        com.exiledradio.netherupdatebackport.common.Content.keepVehicle(this, zoglin);
         setDead();
         return zoglin;
     }
@@ -391,9 +391,10 @@ public class EntityHoglin extends EntityAnimal implements IMob {
                 && this.world.getCollisionBoxes(this, getEntityBoundingBox()).isEmpty() && !this.world.containsAnyLiquid(getEntityBoundingBox());
     }
 
+    /** 26.1-pre2 fixed leashed mobs despawning: a hoglin on a lead stays. */
     @Override
     protected boolean canDespawn() {
-        return true;
+        return !getLeashed();
     }
 
     @Override

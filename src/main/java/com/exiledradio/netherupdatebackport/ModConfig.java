@@ -238,6 +238,16 @@ public final class ModConfig {
         @Config.Comment("Wither skeletons attack piglins and piglin brutes.")
         @Config.LangKey("config.netherupdatebackport.mobs.witherSkeletonsTargetPiglins")
         public boolean witherSkeletonsTargetPiglins = true;
+
+        @Config.Comment({"Endermen as in 1.16: one holding a block never despawns, they dodge wither skulls, harm no mob caused",
+                "(magma blocks, fire, cactus) teleports them away, and they never place blocks on bedrock or where an entity is."})
+        @Config.LangKey("config.netherupdatebackport.mobs.endermen")
+        public boolean endermen = true;
+
+        @Config.Comment({"A pig struck by lightning becomes a zombified piglin of its own age that never despawns; on Peaceful it",
+                "is only hurt."})
+        @Config.LangKey("config.netherupdatebackport.mobs.pigLightning")
+        public boolean pigLightning = true;
     }
 
     public static final class Music {
@@ -412,6 +422,31 @@ public final class ModConfig {
         @Config.Comment("Wither roses can be planted on soul soil, and a wither's kill can grow one there.")
         @Config.LangKey("config.netherupdatebackport.changes.witherRoseSoulSoil")
         public boolean witherRoseSoulSoil = true;
+
+        @Config.Comment("Levitation stops elytra gliding, and gliding can't start under it.")
+        @Config.LangKey("config.netherupdatebackport.changes.levitationElytra")
+        public boolean levitationElytra = true;
+
+        @Config.Comment("A sneaking player can't get on a pig, horse, llama or any other mount.")
+        @Config.LangKey("config.netherupdatebackport.changes.sneakMounting")
+        public boolean sneakMounting = true;
+
+        @Config.Comment("Snowballs, eggs, ender pearls and potions fly through grass, flowers, string, cobwebs and open gates.")
+        @Config.LangKey("config.netherupdatebackport.changes.throwablesPassPlants")
+        public boolean throwablesPassPlants = true;
+
+        @Config.Comment("Blackstone repairs stone tools and swords on an anvil, as cobblestone does.")
+        @Config.LangKey("config.netherupdatebackport.changes.blackstoneRepair")
+        public boolean blackstoneRepair = true;
+
+        @Config.RequiresMcRestart
+        @Config.Comment("Mushrooms show brown and red on maps, not plant green.")
+        @Config.LangKey("config.netherupdatebackport.changes.mushroomMapColors")
+        public boolean mushroomMapColors = true;
+
+        @Config.Comment("Picking up blackstone earns Stone Age, as cobblestone does.")
+        @Config.LangKey("config.netherupdatebackport.changes.stoneAgeBlackstone")
+        public boolean stoneAgeBlackstone = true;
     }
 
     public static final class Biomes {

@@ -58,6 +58,7 @@ public final class SelfTestRunner {
             new ChangesSelfTest(),
             new MechanicsSelfTest(),
             new SmallChangesSelfTest(),
+            new FixesSelfTest(),
             new MobsSelfTest(),
             new BiomeSelfTest(),
             new PiglinSelfTest(),

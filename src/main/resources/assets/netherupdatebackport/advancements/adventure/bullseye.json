@@ -22,5 +22,8 @@
       }
     }
   },
+  "rewards": {
+    "experience": 50
+  },
   "parent": "minecraft:adventure/shoot_arrow"
 }

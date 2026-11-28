@@ -1,7 +1,6 @@
 package com.exiledradio.netherupdatebackport.selftest;
 
 import com.exiledradio.netherupdatebackport.NetherUpdateBackport;
-import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -59,11 +58,7 @@ final class Recipes {
                     JsonObject json = new JsonParser().parse(r).getAsJsonObject();
                     if (json.has("conditions")) {
                         for (JsonElement cond : json.getAsJsonArray("conditions")) {
-                            JsonArray items = cond.getAsJsonObject().getAsJsonArray("items");
-                            for (JsonElement e : items) {
-                                Item item = ForgeRegistries.ITEMS.getValue(new ResourceLocation(e.getAsString()));
-                                wanted &= item != null && new ResourceLocation(e.getAsString()).equals(item.getRegistryName());
-                            }
+                            wanted &= holds(cond.getAsJsonObject());
                         }
                     }
                 }
@@ -81,5 +76,22 @@ final class Recipes {
             }
         }
         NetherUpdateBackport.LOGGER.info("SELFTEST recipes: {} files, {} active", files, active);
+    }
+
+    /** Our {@code items} condition, and Forge's {@code mod_loaded} and {@code not}. */
+    private static boolean holds(JsonObject cond) {
+        String type = cond.get("type").getAsString();
+        if ("forge:mod_loaded".equals(type)) {
+            return net.minecraftforge.fml.common.Loader.isModLoaded(cond.get("modid").getAsString());
+        }
+        if ("forge:not".equals(type)) {
+            return !holds(cond.getAsJsonObject("value"));
+        }
+        boolean all = true;
+        for (JsonElement e : cond.getAsJsonArray("items")) {
+            Item item = ForgeRegistries.ITEMS.getValue(new ResourceLocation(e.getAsString()));
+            all &= item != null && new ResourceLocation(e.getAsString()).equals(item.getRegistryName());
+        }
+        return all;
     }
 }

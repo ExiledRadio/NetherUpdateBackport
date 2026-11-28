@@ -207,11 +207,13 @@ public final class ChangeHooks {
     // P10: riders stay ------------------------------------------------------------------------------------------
 
     /**
-     * 1.16's {@code requiresCustomPersistence}: {@code isPassenger()}. True skips {@code despawnEntity}, as 1.16
-     * skips {@code checkDespawn}, and keeps the idle timer at 0 there too.
+     * 1.16's {@code requiresCustomPersistence}: {@code isPassenger()}, and the enderman's held block
+     * ({@link com.exiledradio.netherupdatebackport.mobs.Endermen#keepsHeldBlock}). True skips {@code despawnEntity},
+     * as 1.16 skips {@code checkDespawn}, and keeps the idle timer at 0 there too.
      */
     public static boolean keepRider(EntityLiving mob) {
-        if (!ModConfig.mobs.enabled || !ModConfig.mobs.ridersStay || !mob.isRiding()) {
+        boolean rider = ModConfig.mobs.enabled && ModConfig.mobs.ridersStay && mob.isRiding();
+        if (!rider && !com.exiledradio.netherupdatebackport.mobs.Endermen.keepsHeldBlock(mob)) {
             return false;
         }
         try {

@@ -5,7 +5,9 @@ Package `changes` (client part in `changes/client`). Config `changes` (`enabled`
 `blockSounds`, and the audit's low-impact set: `witherSoulSoil`, `magmaPathing`, `dispensers`, `endermanBlocks`,
 `hoeEnchanting`, `compassVanishing`, `spawnCosts`, `caveMood`, `parrotImitation`, `snowGolemWater`, `undeadHorseLeash`,
 `pistonHardness`, `wallsPanes`, `furnaceXp`, `vineClimbing`, `burningProjectilesTnt`, `armorStandPlacement`,
-`endPlatform`, `suffocation`, `ghastSoundRange`, `campfireDropsFood`, `witherRoseSoulSoil`). One block
+`endPlatform`, `suffocation`, `ghastSoundRange`, `campfireDropsFood`, `witherRoseSoulSoil`, and 1.1.4's small fixes:
+`levitationElytra`, `sneakMounting`, `throwablesPassPlants`, `blackstoneRepair`, `mushroomMapColors`,
+`stoneAgeBlackstone`). One block
 (`redstone_dot`, no item); no entities or packets. Patches P5 to P25 (`docs/PATCHES.md`).
 
 ## Changelog section
@@ -183,6 +185,34 @@ change is read live.
 Not tested: the cave mood in a client (only its arithmetic), sounds heard, real pathfinding around magma (the node
 type is tested), a player's own arrival in the End (the 1.16.2 centering), and the wither rose with Village &
 Pillage Backport installed.
+
+## 1.1.4's small fixes (`-Pselftest=fixes`)
+
+From the xisumavoid audit (`research/xisumavoid/reports/NetherUpdate.md`), everything through events in
+`SmallFixes`, no patch:
+
+*   Levitation stops elytra gliding (20w19a): `LivingUpdateEvent`, `EntityPlayerMP.clearElytraFlying`.
+*   A sneaking player mounts nothing (20w22a, 1.16.5's `Entity.canRide`): `EntityMountEvent` cancelled.
+*   Throwables pass blocks with no collision box (1.16.2): the impact on one is cancelled and the same tick's path
+    re-traced ignoring such blocks; a hit on a solid block behind goes to `onImpact`. Arrows already passed.
+*   Blackstone repairs stone tools on the anvil (20w22a, `#stone_tool_materials`): `AnvilUpdateEvent`, with
+    `ContainerRepair`'s arithmetic for the material and a rename.
+*   Mushrooms are `BROWN` and `RED` on maps (20w07a): `Block.blockMapColor` set at init.
+*   Blackstone earns Stone Age (20w20a): once a second, a player holding blackstone gets the criterion.
+
+Our own content in the same pass: the target burns (15/20), striders are water-sensitive (splash water hurts them),
+hoglins and zoglins have no swim task (they sink, as 1.16.5's brains), leashed hoglins and zoglins never despawn
+(26.1-pre2), conversions keep the vehicle (1.16.2's `convertTo`), the nether advancements' XP rewards (now kept by
+`building.port_advancement`), and the 1.21.5 iron lodestone recipe when Tricky Trials Backport is installed. The
+enderman and pig rules are stream Z's (`docs/streams/mobs.md`).
+
+Left, with the reason: Thorns' armor wear (3 and 1 to 1.16.2's 2 and 0 needs a patch of
+`EnchantmentThorns.onUserHurt`), ladders and tripwire hooks on power sources (`BlockLadder.canAttachTo`, a patch),
+the sneak-down-step edge, the y 255 top face, pistons at the world limit, grass under water, the chorus zero-tick,
+wander bias and zombie reinforcements (all movement or block code, patches), renamed books on the enchanting
+table (no event), the curse kept on grid repair and creative buckets (doable but not a few lines), parrots
+imitating the new mobs (new sound events and subtitles), and the Village & Pillage, Update Aquatic and Buzzy Bees
+rows (their owners' code).
 
 ## For the integrator
 

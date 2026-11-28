@@ -11,7 +11,6 @@ import net.minecraft.entity.ai.EntityAIAttackMelee;
 import net.minecraft.entity.ai.EntityAIHurtByTarget;
 import net.minecraft.entity.ai.EntityAILookIdle;
 import net.minecraft.entity.ai.EntityAINearestAttackableTarget;
-import net.minecraft.entity.ai.EntityAISwimming;
 import net.minecraft.entity.ai.EntityAIWanderAvoidWater;
 import net.minecraft.entity.ai.EntityAIWatchClosest;
 import net.minecraft.entity.monster.EntityCreeper;
@@ -69,7 +68,7 @@ public class EntityZoglin extends EntityMob {
 
     @Override
     protected void initEntityAI() {
-        this.tasks.addTask(0, new EntityAISwimming(this));
+        // No swimming: 1.16.5's hoglin and zoglin brains have no swim task, so they sink in water (20w14a).
         this.tasks.addTask(2, new EntityAIAttackMelee(this, 1.0, true) {
             @Override
             protected void checkAndPerformAttack(EntityLivingBase target, double distance) {
@@ -167,6 +166,12 @@ public class EntityZoglin extends EntityMob {
 
     @Override
     public boolean canBeLeashedTo(EntityPlayer player) {
+        return !getLeashed();
+    }
+
+    /** 26.1-pre2 fixed leashed mobs despawning: a zoglin on a lead stays. */
+    @Override
+    protected boolean canDespawn() {
         return !getLeashed();
     }
 

@@ -36,6 +36,16 @@ left to the reset), and the piglins' universal paths (`maybeRetaliate`, `angerNe
 `findNearestValidAttackTarget`). Wither skeletons: `WitherSkeletons` adds 1.16's target goal (priority 3) on joining,
 finding the piglin class through the entity registry. Tested in `-Pselftest=smallchanges`.
 
+Endermen (1.1.4, `mobs.endermen`, `Endermen`, tested in `-Pselftest=fixes`): kept from despawning while holding a
+block through patch P10's guard (`ChangeHooks.keepRider`); a wither skull's hit is taken over in
+`ProjectileImpactEvent.Fireball` (64 teleport tries, no harm, the skull still explodes), as 1.16's skull is indirect
+damage; harm with no living source that 1.12.2 lets through (not unblockable, not indirect) teleports 9 in 10 from
+`LivingAttackEvent`; 1.12.2's `AIPlaceBlock` is swapped on joining for 1.16.5's `PlaceBlockGoal` (full collision
+cube below, not bedrock, no entity in the spot; Forge 2847's own goal never places, its event check is inverted).
+These are kept apart so another backport's later enderman rules stack on them. Pigs (`mobs.pigLightning`,
+`PigLightning`): `EntityStruckByLightningEvent` replaced with 1.16.5's `thunderHit` (age kept, persistent, only harm
+on Peaceful).
+
 ## How it works
 
 *   Vanilla's `minecraft:zombie_pigman` keeps its id, class (`EntityPigZombie`), loot table (1.16's is the same three

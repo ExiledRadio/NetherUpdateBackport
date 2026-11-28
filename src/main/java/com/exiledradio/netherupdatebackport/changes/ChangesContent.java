@@ -52,6 +52,7 @@ public final class ChangesContent {
         MinecraftForge.EVENT_BUS.register(new Fishing());
         SmallChanges.preInit();
         MinecraftForge.EVENT_BUS.register(new SmallChanges());
+        MinecraftForge.EVENT_BUS.register(new SmallFixes());
         spawnCosts = new SpawnCosts();
         MinecraftForge.EVENT_BUS.register(spawnCosts);
     }
@@ -81,6 +82,7 @@ public final class ChangesContent {
             BlockSounds.init();
         }
         SmallChanges.init();
+        SmallFixes.init();
         if (!ModConfig.changes.hoes) {
             return;
         }

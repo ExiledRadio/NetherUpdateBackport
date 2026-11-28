@@ -26,5 +26,8 @@
       }
     }
   },
+  "rewards": {
+    "experience": 100
+  },
   "parent": "minecraft:husbandry/plant_seed"
 }

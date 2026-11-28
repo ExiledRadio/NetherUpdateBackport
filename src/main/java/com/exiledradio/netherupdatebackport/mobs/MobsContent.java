@@ -49,5 +49,7 @@ public final class MobsContent {
         MinecraftForge.EVENT_BUS.register(new NeutralMobs());
         MinecraftForge.EVENT_BUS.register(new com.exiledradio.netherupdatebackport.common.AngerGameRules());
         MinecraftForge.EVENT_BUS.register(new WitherSkeletons());
+        MinecraftForge.EVENT_BUS.register(new Endermen());
+        MinecraftForge.EVENT_BUS.register(new PigLightning());
     }
 }

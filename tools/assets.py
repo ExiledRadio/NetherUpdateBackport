@@ -43,6 +43,12 @@ def write(rel, data):
         f.write(data)
 
 
+def read_json(rel):
+    """@return the JSON at a path under our assets folder, as written so far."""
+    with open(os.path.join(ASSETS, *rel.split("/")), encoding="utf-8") as f:
+        return json.load(f)
+
+
 def write_json(rel, obj):
     write(rel, json.dumps(obj, indent=2) + "\n")
 

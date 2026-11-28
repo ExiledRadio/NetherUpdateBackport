@@ -45,6 +45,15 @@ public final class Content {
         return new ResourceLocation(NetherUpdateBackport.MOD_ID, name);
     }
 
+    /** 1.16.5's {@code MobEntity.convertTo}: the converted mob takes the old one's seat (1.16.2). */
+    public static void keepVehicle(net.minecraft.entity.Entity old, net.minecraft.entity.Entity converted) {
+        net.minecraft.entity.Entity vehicle = old.getRidingEntity();
+        if (vehicle != null) {
+            old.dismountRidingEntity();
+            converted.startRiding(vehicle, true);
+        }
+    }
+
     /**
      * Names and registers a block. Its item, if it has one, is registered separately with
      * {@link #registerBlockItem} in the item event.

@@ -2,6 +2,20 @@
 
 *   **Nether stems and hyphae are logs**: crimson and warped stems and hyphae, stripped too, make campfires, soul campfires and smokers, as 1.16's logs do. As in 1.16, they still don't smelt into charcoal and aren't furnace fuel.
 *   **Pistons can't move crying obsidian or respawn anchors**, as with obsidian.
+*   **Endermen as in 1.16**: one holding a block never despawns, they dodge wither skulls, magma blocks, fire and other harm no mob caused teleport them away, and they never place a block on bedrock, on anything but a full block, or where an item frame or other entity is.
+*   **A pig struck by lightning** becomes a zombified piglin of its own age that never despawns. On Peaceful it is only hurt.
+*   **Hoglins and zoglins sink in water**, and never despawn on a lead.
+*   **Splash water bottles hurt striders.**
+*   **Piglins and hoglins turning zombie keep their seat** in a boat, minecart or on another mob.
+*   **Targets burn.**
+*   **Levitation stops elytra gliding.**
+*   **Sneaking players can't get on** pigs, horses, llamas or other mounts.
+*   **Snowballs, eggs, ender pearls and potions fly through** grass, flowers, string, cobwebs and open gates.
+*   **Blackstone repairs stone tools** on an anvil.
+*   **Mushrooms are brown and red on maps.**
+*   **Blackstone counts for Stone Age.**
+*   **XP for advancements**: Cover Me in Debris and Serious Dedication give 100, Hot Tourist Destinations 500, Bullseye 50.
+*   **With Tricky Trials Backport, the lodestone takes an iron ingot** instead of a netherite ingot, as in 1.21.5.
 
 # 1.1.3
 

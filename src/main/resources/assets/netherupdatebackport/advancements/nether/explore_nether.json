@@ -63,5 +63,8 @@
       "minecraft:basalt_deltas"
     ]
   ],
+  "rewards": {
+    "experience": 500
+  },
   "parent": "netherupdatebackport:nether/ride_strider"
 }

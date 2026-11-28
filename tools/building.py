@@ -267,7 +267,7 @@ def port_advancement(path, ours, criteria, requirements=None):
 
     The icon becomes ours or 1.12.2's; title and description keep 1.18's translation keys (their English
     is returned as lang lines, so every language comes from Mojang's files); the parent stays vanilla's
-    when 1.12.2 has it, else becomes ours under the same path. 1.16's rewards (recipe unlocks) are dropped.
+    when 1.12.2 has it, else becomes ours under the same path. Experience rewards are kept; recipe unlocks are dropped.
     @return the en_us.lang lines for its title and description
     """
     data = assets.jar_json("data/minecraft/advancements/%s.json" % path)
@@ -277,6 +277,8 @@ def port_advancement(path, ours, criteria, requirements=None):
     out = {"display": display, "criteria": criteria}
     if requirements:
         out["requirements"] = requirements
+    if "experience" in data.get("rewards", {}):
+        out["rewards"] = {"experience": data["rewards"]["experience"]}
     parent = data.get("parent")
     if parent:
         ppath = parent.split(":", 1)[1]

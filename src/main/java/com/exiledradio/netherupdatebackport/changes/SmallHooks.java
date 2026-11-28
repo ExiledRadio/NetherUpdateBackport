@@ -248,10 +248,18 @@ public final class SmallHooks {
 
     // P17: snow golems and water bottles --------------------------------------------------------------------------
 
-    /** 1.16's {@code isSensitiveToWater}, which the snow golem answers yes to (1.16-pre1). */
+    /** 1.16's {@code isSensitiveToWater}, which the snow golem (1.16-pre1) and the strider answer yes to. */
     public static boolean waterSensitive(EntityLivingBase entity) {
-        return entity instanceof EntitySnowman && on() && ModConfig.changes.snowGolemWater;
+        if (!on()) {
+            return false;
+        }
+        if (entity instanceof EntitySnowman) {
+            return ModConfig.changes.snowGolemWater;
+        }
+        return STRIDER.equals(net.minecraft.entity.EntityList.getKey(entity));
     }
+
+    private static final ResourceLocation STRIDER = com.exiledradio.netherupdatebackport.common.Content.id("strider");
 
     // P18: undead horses on a lead ---------------------------------------------------------------------------------
 

@@ -211,6 +211,7 @@ public abstract class AbstractPiglin extends EntityCreature implements IMob {
         }
         zombie.addPotionEffect(new PotionEffect(MobEffects.NAUSEA, 200, 0));
         this.world.spawnEntity(zombie);
+        com.exiledradio.netherupdatebackport.common.Content.keepVehicle(this, zombie);
         setDead();
         return zombie;
     }

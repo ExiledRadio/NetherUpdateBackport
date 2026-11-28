@@ -24,6 +24,13 @@
         "netherupdatebackport:lodestone",
         "netherupdatebackport:netherite_ingot"
       ]
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:mod_loaded",
+        "modid": "trickytrialsbackport"
+      }
     }
   ]
 }
