@@ -78,6 +78,11 @@ public final class BlockRespawnAnchor extends Shapes.Plain {
 
     @Override
     public int getLightValue(IBlockState state, IBlockAccess world, BlockPos pos) {
+        if (world instanceof net.minecraft.world.World && !((net.minecraft.world.World) world).isBlockLoaded(pos)) {
+            // A chunk still being generated (a lighting engine asking while it lights it): reading the world here would
+            // generate that chunk again, and again, until the stack overflows.
+            return scaled(state.getValue(CHARGE));
+        }
         IBlockState here = world.getBlockState(pos);
         return here.getBlock() == this ? scaled(here.getValue(CHARGE)) : scaled(state.getValue(CHARGE));
     }

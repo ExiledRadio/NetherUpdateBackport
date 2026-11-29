@@ -1,5 +1,6 @@
 # 1.2.0
 
+*   Fixed: with Pulsar Lighting Engine, a new chunk with a respawn anchor in it could crash the game while it was lit.
 *   **Nether stems and hyphae are logs**: crimson and warped stems and hyphae, stripped too, make campfires, soul campfires and smokers, as 1.16's logs do. As in 1.16, they still don't smelt into charcoal and aren't furnace fuel.
 *   **Pistons can't move crying obsidian or respawn anchors**, as with obsidian.
 *   **Endermen as in 1.16**: one holding a block never despawns, they dodge wither skulls, magma blocks, fire and other harm no mob caused teleport them away, and they never place a block on bedrock, on anything but a full block, or where an item frame or other entity is.
