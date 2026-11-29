@@ -69,6 +69,7 @@ public final class SelfTestRunner {
             new LookFeelSelfTest(),
             new LocateSelfTest(),
             new FlatSelfTest(),
+            new OtherNetherSelfTest(),
     };
 
     private final List<String> wanted;
