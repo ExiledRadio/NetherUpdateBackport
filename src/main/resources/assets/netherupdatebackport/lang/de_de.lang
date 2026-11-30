@@ -415,8 +415,8 @@ config.netherupdatebackport.biomes.enabled=Aktiviert
 config.netherupdatebackport.biomes.enabled.tooltip=Karmesinwald, Wirrwald, Seelensandtal und Basaltdeltas in ab jetzt generierten Nether-Chunks, angeordnet wie in 1.16 für den Weltstartwert. Vorher generierte Chunks bleiben Nether-Ödland. Aus: Nichts davon wird registriert.
 config.netherupdatebackport.biomes.weights=Gewichtung
 config.netherupdatebackport.biomes.weights.tooltip=Wie viel Platz jedes Netherbiom einnimmt, als 'biome=number': 1 entspricht 1.16 (und hält die Karte für den Startwert gleich wie in 1.16), mehr lässt ein Biom wachsen, weniger lässt es schrumpfen, 0 entfernt es. Die Biome sind nether_wastes, crimson_forest, warped_forest, soul_sand_valley und basalt_deltas.
-config.netherupdatebackport.biomes.overrideOtherMods=Andere Mods übergehen
-config.netherupdatebackport.biomes.overrideOtherMods.tooltip=Wenn ein anderer Mod den Nether bereits ersetzt hat (mit eigenen Biomen), treten die Biome aus 1.16 zurück. Ein: Sie ersetzen stattdessen den Nether dieses Mods.
+config.netherupdatebackport.biomes.otherMods=Nether-Biome anderer Mods
+config.netherupdatebackport.biomes.otherMods.tooltip=Wenn ein anderer Mod den Nether bereits ersetzt hat (Biomes O' Plenty tut das): BOTH bringt dessen Nether-Biome in den Nether aus 1.16, in eigenen Regionen, wie Biomes O' Plenty sie in neueren Versionen platziert. OURS behält nur die Biome aus 1.16, THEIRS nur den Nether des anderen Mods.
 config.netherupdatebackport.structures.enabled=Aktiviert
 config.netherupdatebackport.structures.enabled.tooltip=Bastionsruinen, Portalruinen und Netherfossilien in ab jetzt generierten Chunks, dort, wo 1.16 sie für den Weltstartwert platziert. Aus: Keines davon wird generiert, und Netherfestungen bleiben dort, wo 1.12.2 sie platziert.
 config.netherupdatebackport.structures.bastions=Bastionsruinen

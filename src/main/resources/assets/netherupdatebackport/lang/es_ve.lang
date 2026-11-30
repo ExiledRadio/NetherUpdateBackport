@@ -415,8 +415,8 @@ config.netherupdatebackport.biomes.enabled=Activado
 config.netherupdatebackport.biomes.enabled.tooltip=El bosque carmesí, el bosque distorsionado, el valle de almas y los deltas de basalto, en los chunks del Nether que se generen a partir de ahora, distribuidos como en la 1.16 según la semilla del mundo. Los chunks generados antes siguen siendo desiertos del Nether. Si se desactiva, no se registra nada.
 config.netherupdatebackport.biomes.weights=Pesos
 config.netherupdatebackport.biomes.weights.tooltip=Cuánto espacio ocupa cada bioma del Nether, como 'biome=number': 1 es lo de la 1.16 (y mantiene el mapa igual que el de la 1.16 para la semilla), más hace crecer un bioma, menos lo encoge y 0 lo elimina. Los biomas son nether_wastes, crimson_forest, warped_forest, soul_sand_valley y basalt_deltas.
-config.netherupdatebackport.biomes.overrideOtherMods=Reemplazar otros mods
-config.netherupdatebackport.biomes.overrideOtherMods.tooltip=Cuando otro mod ya reemplazó el Nether (con biomas propios), los biomas de la 1.16 se hacen a un lado. Si se activa, reemplazan en su lugar el Nether de ese mod.
+config.netherupdatebackport.biomes.otherMods=Biomas del Nether de otros mods
+config.netherupdatebackport.biomes.otherMods.tooltip=Cuando otro mod ya reemplazó el Nether (Biomes O' Plenty lo hace): BOTH pone sus biomas del Nether en el Nether de la 1.16, en regiones propias, como Biomes O' Plenty los coloca en versiones más nuevas. OURS deja solo los biomas de la 1.16, THEIRS solo el Nether del otro mod.
 config.netherupdatebackport.structures.enabled=Activado
 config.netherupdatebackport.structures.enabled.tooltip=Bastiones en ruinas, portales en ruinas y fósiles del Nether en los chunks que se generen a partir de ahora, donde la 1.16 los coloca según la semilla del mundo. Si se desactiva, no se genera ninguno y las fortalezas del Nether se quedan donde las coloca la 1.12.2.
 config.netherupdatebackport.structures.bastions=Bastiones

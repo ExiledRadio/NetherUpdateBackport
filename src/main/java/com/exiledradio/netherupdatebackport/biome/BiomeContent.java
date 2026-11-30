@@ -38,7 +38,8 @@ import java.util.Map;
  * <ul>
  *   <li>Registers the four biomes (nether wastes is vanilla's {@code minecraft:hell}, renamed).</li>
  *   <li>At post-init, replaces dimension -1's provider with {@link WorldProviderNether} (1.16's biome source, vanilla's
- *       terrain), unless another mod has already replaced it ({@code biomes.overrideOtherMods} makes ours win).</li>
+ *       terrain). Where another mod has already replaced it, {@code biomes.otherMods} decides: both (that mod's
+ *       nether biomes join 1.16's, {@link OtherNethers}), only ours, or only theirs (ours step aside).</li>
  *   <li>Surfaces through {@link NetherSurfaces}, features through {@link NetherDecorator}, and here the pieces of
  *       1.12.2's nether decoration that 1.16 leaves out of a biome: nether mushrooms (not in the forests or soul
  *       sand valleys) and open lava springs (not in basalt deltas, which get delta springs instead).</li>
@@ -203,16 +204,37 @@ public final class BiomeContent {
             return;
         }
         DimensionType current = DimensionManager.getProviderType(-1);
-        if (!netherIsVanilla(current) && !ModConfig.biomes.overrideOtherMods) {
-            NetherUpdateBackport.LOGGER.info("Another mod has replaced the nether ({}); the 1.16 nether biomes step aside "
-                    + "(biomes.overrideOtherMods makes them win).", current);
-            return;
+        if (!netherIsVanilla(current)) {
+            String theirs = providerName(current);
+            switch (ModConfig.biomes.otherMods) {
+                case THEIRS:
+                    NetherUpdateBackport.LOGGER.info("Another mod has replaced the nether ({}); the 1.16 nether biomes step aside "
+                            + "(biomes.otherMods is THEIRS).", theirs);
+                    return;
+                case OURS:
+                    NetherUpdateBackport.LOGGER.info("Another mod has replaced the nether ({}); the 1.16 nether replaces it "
+                            + "(biomes.otherMods is OURS).", theirs);
+                    break;
+                default:
+                    NetherUpdateBackport.LOGGER.info("Another mod has replaced the nether ({}); its nether biomes join the 1.16 "
+                            + "nether (biomes.otherMods is BOTH).", theirs);
+                    OtherNethers.collect();
+                    break;
+            }
         }
         DimensionType ours = DimensionType.register("the_nether", "_nether", -1, WorldProviderNether.class, false);
         DimensionManager.unregisterDimension(-1);
         DimensionManager.registerDimension(-1, ours);
         providerReplaced = true;
         NetherUpdateBackport.LOGGER.info("The nether uses 1.16's biomes.");
+    }
+
+    private static String providerName(DimensionType type) {
+        try {
+            return type + ", " + type.createDimension().getClass().getName();
+        } catch (RuntimeException e) {
+            return String.valueOf(type);
+        }
     }
 
     /** {@code biomes.weights} as kind -> weight; missing or unreadable entries are 1. */
@@ -240,10 +262,15 @@ public final class BiomeContent {
     // 1.12.2's nether decoration, per biome
     // ------------------------------------------------------------------------------------------
 
-    /** @return the biome a nether chunk is decorated as: the one at its +16 corner, as {@code ChunkGeneratorHell}. */
+    /**
+     * @return the biome a nether chunk is decorated as: the one at its +16 corner, as {@code ChunkGeneratorHell}; null
+     * where that is another mod's biome (it decorates itself)
+     */
+    @Nullable
     public static NetherBiomes.Kind decorationKind(net.minecraft.world.World world, int chunkX, int chunkZ) {
-        NetherBiomes.Kind kind = NetherBiomes.of(world.getBiome(new BlockPos((chunkX << 4) + 16, 0, (chunkZ << 4) + 16)));
-        return kind == null ? NetherBiomes.Kind.NETHER_WASTES : kind;
+        Biome biome = world.getBiome(new BlockPos((chunkX << 4) + 16, 0, (chunkZ << 4) + 16));
+        NetherBiomes.Kind kind = NetherBiomes.of(biome);
+        return kind == null && !OtherNethers.isForeign(biome) ? NetherBiomes.Kind.NETHER_WASTES : kind;
     }
 
     /** Turns off what 1.16 leaves out. Registered on the terrain-generation bus, where these events are posted. */

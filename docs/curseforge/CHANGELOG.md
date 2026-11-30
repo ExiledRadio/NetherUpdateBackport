@@ -1,3 +1,9 @@
+# 1.2.1
+
+*   **Biomes O' Plenty's nether biomes and the 1.16 nether biomes generate together.** Corrupted sands, undergarden, visceral heap, phantasmagoric inferno and fungi forest appear in regions of their own, as Biomes O' Plenty places its nether biomes in newer versions, and keep their own blocks, decoration and mobs. Other mods that replace the nether are handled the same way. The `otherMods` setting can keep only the 1.16 biomes (`OURS`) or only the other mod's nether (`THEIRS`); it replaces `overrideOtherMods`.
+
+Needs Backport Core 1.5.0 or newer.
+
 # 1.2.0
 
 *   Fixed: with Pulsar Lighting Engine, a new chunk with a respawn anchor in it could crash the game while it was lit.

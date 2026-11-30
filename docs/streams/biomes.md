@@ -1,6 +1,6 @@
 # Stream V: nether biomes
 
-Package `biome` (client side in `biome/client`). Config `biomes` (`enabled`, `weights`, `overrideOtherMods`). No
+Package `biome` (client side in `biome/client`). Config `biomes` (`enabled`, `weights`, `otherMods`). No
 entity or packet ids. Proposal A of *Decided* item 1.
 
 ## Changelog section
@@ -15,7 +15,8 @@ entity or packet ids. Proposal A of *Decided* item 1.
 *   Gravel generates in veins in every nether biome but the basalt deltas; mushrooms can grow anywhere in the nether
     wastes and the forests, the nether roof included.
 *   Only nether chunks generated from now on get the new biomes; chunks you have explored stay nether wastes.
-*   When another mod already changes the nether's biomes, these step aside (a config option makes them win).
+*   When another mod has already replaced the nether (Biomes O' Plenty), its nether biomes join these by default, in
+    regions of their own as Biomes O' Plenty places them from 1.18 on; `otherMods` can keep only ours or only theirs.
 
 ## How it works
 
@@ -26,8 +27,9 @@ entity or packet ids. Proposal A of *Decided* item 1.
 *   **Provider**: at post-init dimension -1 is re-registered with a `DimensionType` whose provider is
     `WorldProviderNether`, a `WorldProviderHell` that changes only the biome source (terrain stays
     `ChunkGeneratorHell`; `getDimensionType()` is still `NETHER`). If dimension -1's provider is anything but vanilla's
-    `WorldProviderHell` at that point, another mod has replaced the nether and ours steps aside, unless
-    `biomes.overrideOtherMods`. A mod that replaces it later simply wins. Everything below checks that the world's
+    `WorldProviderHell` at that point, another mod has replaced the nether: `biomes.otherMods` THEIRS steps aside,
+    OURS replaces it, and BOTH (the default) replaces it with that mod's nether biomes added (`OtherNethers`, below).
+    A mod that replaces it later simply wins. Everything below checks that the world's
     biome source is ours (`NetherBiomes.active`).
 *   **Biome source** (`NetherBiomeSource`), bit-exact 1.16.5 for seed parity: `NetherBiomeProvider` with the
     `NETHER` preset's five points (nether wastes 0/0/0/0/0, soul sand valley humidity -0.5, crimson forest
@@ -144,7 +146,29 @@ the biomes `chunk()` stores: **1,310,720 cells each way, 0 differences** (all fi
 
 *   Anything visual: fog colors, particles, surfaces as seen in a client; music and ambience (stream M).
 *   Natural mob spawning over time in the new biomes.
-*   Living alongside another mod's nether (the step-aside decision is tested on vanilla's and the overworld's types).
+*   Another mod's nether other than Biomes O' Plenty's: the generic regions (any mod's NETHER biomes, five to a region)
+    are untested.
+
+## Other mods' nethers (1.2.1)
+
+`OtherNethers` builds TerraBlender-style regions at post-init when another mod had replaced the nether and
+`otherMods` is BOTH. `RegionLayer` (a copy of Caves & Cliffs Backport's, TerraBlender 1.18.2's layered noise) puts each
+quart column in a region by weight: vanilla's 10, then each other mod's, region size 2 (TerraBlender's
+`nether_region_size`). A region is 1.16's five points with the mod's biomes in some slots (`noiseBiome`), so climate
+stays 1.16's and only the biome in a slot changes, as in TerraBlender.
+
+*   Biomes O' Plenty: its 1.19.2 `BOPNetherRegionCommon` (weight 13) and `BOPNetherRegionRare` (2), with the 1.12
+    biome each modern one grew from: corrupted sands in the soul sand valley's slot (crystalline chasm), undergarden in
+    the crimson forest's (undergrowth), visceral heap in the warped forest's, phantasmagoric inferno in the basalt
+    deltas' (erupting inferno); the rare region adds the fungi forest in the nether wastes' (withered abyss).
+*   Any other mod: biomes tagged NETHER and in no `BiomeManager` list, by mod, five to a region of weight 10.
+*   Their columns get vanilla's surface and then the biome's own `genTerrainBlocks`, in Biomes O' Plenty's
+    generator's loop order; decoration and spawns are the biome's own (`ChunkGeneratorHell.populate` decorates the
+    +16 corner biome). Bastions may start in their biomes (1.16's nether tag), fortresses anywhere.
+*   Terrain is vanilla's `ChunkGeneratorHell`, not the other mod's generator.
+
+`OtherNetherSelfTest` (Biomes O' Plenty in eclipse/mods, run once per setting) counts biomes, checks each column has its
+biome's blocks, finds bastions and fortresses, and writes `eclipse/othernether-map.png` and `othernether-biomes.png`.
 
 ## Fix 2026-11-08: dark patches over the lava sea
 

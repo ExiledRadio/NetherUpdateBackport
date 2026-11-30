@@ -91,8 +91,8 @@ config.netherupdatebackport.biomes.enabled=啟用
 config.netherupdatebackport.biomes.enabled.tooltip=緋紅森林、扭曲森林、靈魂砂谷和玄武岩三角洲，出現在從現在起生成的地獄區塊中，並依世界種子碼以 1.16 的方式分布。之前生成的區塊仍是地獄荒原。關閉時，不會註冊任何內容。
 config.netherupdatebackport.biomes.weights=權重
 config.netherupdatebackport.biomes.weights.tooltip=每個地獄生態域所佔的空間，格式為 'biome=number'：1 即 1.16 的值（並讓該種子碼的地圖與 1.16 保持一致），更大會讓生態域擴大，更小會讓它縮小，0 則移除它。生態域有 nether_wastes、crimson_forest、warped_forest、soul_sand_valley 和 basalt_deltas。
-config.netherupdatebackport.biomes.overrideOtherMods=覆蓋其他模組
-config.netherupdatebackport.biomes.overrideOtherMods.tooltip=當另一個模組已經取代了地獄（使用它自己的生態域）時，1.16 的生態域會退讓。開啟時，它們會改為取代那個模組的地獄。
+config.netherupdatebackport.biomes.otherMods=其他模組的地獄生態域
+config.netherupdatebackport.biomes.otherMods.tooltip=當其他模組已取代地獄時（Biomes O' Plenty 會這樣做）：BOTH 將其地獄生態域放入 1.16 的地獄，作為獨立的區域，與新版本 Biomes O' Plenty 的配置方式相同。OURS 只保留 1.16 的生態域，THEIRS 只保留其他模組的地獄。
 config.netherupdatebackport.structures.enabled=啟用
 config.netherupdatebackport.structures.enabled.tooltip=堡壘遺蹟、傳送門遺跡和地獄化石，出現在從現在起生成的區塊中，位置與 1.16 依世界種子碼放置的相同。關閉時，它們都不會生成，地獄要塞也維持在 1.12.2 放置的位置。
 config.netherupdatebackport.structures.bastions=堡壘遺蹟

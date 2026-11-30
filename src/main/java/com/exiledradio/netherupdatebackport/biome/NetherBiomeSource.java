@@ -31,6 +31,10 @@ import java.util.Random;
  * </ul>
  * With {@code biomes.weights} left at 1, nothing differs from vanilla. A weight scales a point's distance (a
  * larger weight grows its biome); 0 removes it.
+ *
+ * <p>With other mods' nether biomes ({@link OtherNethers}), each quart column is also in a TerraBlender region
+ * ({@link RegionLayer}); outside vanilla's region the noise biome is the region's biome for the point chosen, where
+ * it names one ({@link #noiseBiome}). Without them, nothing changes.
  */
 public final class NetherBiomeSource extends BiomeProvider {
 
@@ -97,6 +101,10 @@ public final class NetherBiomeSource extends BiomeProvider {
     private final Noise.MaxMin altitude;
     private final Noise.MaxMin weirdness;
     private final List<Point> points;
+    /** Other mods' regions (region 1 first), or empty. */
+    private final List<OtherNethers.Region> regions;
+    @Nullable
+    private final ThreadLocal<RegionLayer> layers;
 
     /** chunk (as a long) -> its 256 column biomes, most recently used last */
     private final Map<Long, Biome[]> columns = new LinkedHashMap<Long, Biome[]>(256, 0.75F, true) {
@@ -107,11 +115,16 @@ public final class NetherBiomeSource extends BiomeProvider {
     };
 
     public NetherBiomeSource(long seed, Map<NetherBiomes.Kind, Float> weights) {
-        this(seed, weights, true);
+        this(seed, weights, true, OtherNethers.regions());
     }
 
     /** @param registeredOnly leave out biomes that are not registered (false: always vanilla's five, for dumps) */
     public NetherBiomeSource(long seed, Map<NetherBiomes.Kind, Float> weights, boolean registeredOnly) {
+        this(seed, weights, registeredOnly, Collections.<OtherNethers.Region>emptyList());
+    }
+
+    /** @param regions other mods' regions, region 1 first (empty: 1.16's nether alone) */
+    public NetherBiomeSource(final long seed, Map<NetherBiomes.Kind, Float> weights, boolean registeredOnly, List<OtherNethers.Region> regions) {
         this.seed = seed;
         this.zoomSeed = Hashing.sha256().hashLong(seed).asLong();
         this.temperature = new Noise.MaxMin(new Random(seed), -7, AMPLITUDES);
@@ -119,6 +132,45 @@ public final class NetherBiomeSource extends BiomeProvider {
         this.altitude = new Noise.MaxMin(new Random(seed + 2L), -7, AMPLITUDES);
         this.weirdness = new Noise.MaxMin(new Random(seed + 3L), -7, AMPLITUDES);
         this.points = points(weights, registeredOnly);
+        this.regions = new ArrayList<OtherNethers.Region>(regions);
+        if (this.regions.isEmpty()) {
+            this.layers = null;
+        } else {
+            final int[] ids = new int[this.regions.size() + 1];
+            final int[] w = new int[ids.length];
+            w[0] = OtherNethers.VANILLA_WEIGHT;
+            for (int i = 0; i < this.regions.size(); i++) {
+                ids[i + 1] = i + 1;
+                w[i + 1] = this.regions.get(i).weight;
+            }
+            this.layers = new ThreadLocal<RegionLayer>() {
+                @Override
+                protected RegionLayer initialValue() {
+                    return new RegionLayer(seed, ids, w, OtherNethers.REGION_SIZE);
+                }
+            };
+        }
+    }
+
+    /** @return the TerraBlender region of a quart column: 0 is vanilla's, n is {@code regions().get(n - 1)} */
+    public int region(int qx, int qz) {
+        return this.layers == null ? 0 : this.layers.get().region(qx, qz);
+    }
+
+    /**
+     * The noise biome of a quart column: 1.16's point ({@link #noiseKind}), as the column's region names it - another
+     * mod's biome in that slot, or 1.16's own.
+     */
+    public Biome noiseBiome(int qx, int qz) {
+        NetherBiomes.Kind kind = noiseKind(qx, 0, qz);
+        int r = region(qx, qz);
+        if (r > 0) {
+            Biome b = this.regions.get(r - 1).slot(kind);
+            if (b != null) {
+                return b;
+            }
+        }
+        return NetherBiomes.biomeOrHell(kind);
     }
 
     public long seed() {
@@ -216,10 +268,10 @@ public final class NetherBiomeSource extends BiomeProvider {
         // The fuzz only ever picks a cell next to the block's own (offset by -2): a 6x6 cell window covers the chunk.
         int qx0 = ((cx << 4) - 2 >> 2);
         int qz0 = ((cz << 4) - 2 >> 2);
-        NetherBiomes.Kind[] cells = new NetherBiomes.Kind[6 * 6];
+        Biome[] cells = new Biome[6 * 6];
         for (int x = 0; x < 16; x++) {
             for (int z = 0; z < 16; z++) {
-                out[z << 4 | x] = NetherBiomes.biomeOrHell(blockKindCached(cells, qx0, qz0, (cx << 4) + x, COLUMN_Y, (cz << 4) + z));
+                out[z << 4 | x] = blockBiomeCached(cells, qx0, qz0, (cx << 4) + x, COLUMN_Y, (cz << 4) + z);
             }
         }
         synchronized (this.columns) {
@@ -228,8 +280,8 @@ public final class NetherBiomeSource extends BiomeProvider {
         return out;
     }
 
-    /** {@link #blockKind} with noise cells memoized over a chunk (noise ignores y, so cells are columns). */
-    private NetherBiomes.Kind blockKindCached(NetherBiomes.Kind[] cells, int qx0, int qz0, int x, int y, int z) {
+    /** The biome at a block ({@link #blockKind}'s cell, then {@link #noiseBiome}), cells memoized over a chunk. */
+    private Biome blockBiomeCached(Biome[] cells, int qx0, int qz0, int x, int y, int z) {
         int i = x - 2;
         int j = y - 2;
         int k = z - 2;
@@ -256,14 +308,14 @@ public final class NetherBiomeSource extends BiomeProvider {
         int qz = (best & 1) == 0 ? j1 : j1 + 1;
         int index = (qx - qx0) * 6 + (qz - qz0);
         if (index < 0 || index >= cells.length || qx - qx0 >= 6 || qz - qz0 >= 6) {
-            return noiseKind(qx, 0, qz);
+            return noiseBiome(qx, qz);
         }
-        NetherBiomes.Kind kind = cells[index];
-        if (kind == null) {
-            kind = noiseKind(qx, 0, qz);
-            cells[index] = kind;
+        Biome biome = cells[index];
+        if (biome == null) {
+            biome = noiseBiome(qx, qz);
+            cells[index] = biome;
         }
-        return kind;
+        return biome;
     }
 
     /**
@@ -314,7 +366,7 @@ public final class NetherBiomeSource extends BiomeProvider {
         }
         for (int dz = 0; dz < height; dz++) {
             for (int dx = 0; dx < width; dx++) {
-                biomes[dz * width + dx] = NetherBiomes.biomeOrHell(noiseKind(x + dx, 0, z + dz));
+                biomes[dz * width + dx] = noiseBiome(x + dx, z + dz);
             }
         }
         return biomes;
@@ -350,7 +402,7 @@ public final class NetherBiomeSource extends BiomeProvider {
         int z1 = z + radius >> 2;
         for (int qx = x0; qx <= x1; qx++) {
             for (int qz = z0; qz <= z1; qz++) {
-                if (!allowed.contains(NetherBiomes.biomeOrHell(noiseKind(qx, 0, qz)))) {
+                if (!allowed.contains(noiseBiome(qx, qz))) {
                     return false;
                 }
             }
@@ -369,7 +421,7 @@ public final class NetherBiomeSource extends BiomeProvider {
         int count = 0;
         for (int qz = z0; qz <= z1; qz++) {
             for (int qx = x0; qx <= x1; qx++) {
-                if (biomes.contains(NetherBiomes.biomeOrHell(noiseKind(qx, 0, qz))) && (found == null || random.nextInt(count + 1) == 0)) {
+                if (biomes.contains(noiseBiome(qx, qz)) && (found == null || random.nextInt(count + 1) == 0)) {
                     found = new BlockPos(qx << 2, 0, qz << 2);
                     count++;
                 }

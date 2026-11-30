@@ -132,18 +132,22 @@ public final class StructureContent {
         if (slot != NetherStructureSlots.Slot.BASTION) {
             return true;
         }
-        NetherBiomes.Kind kind = noiseKind(world, chunkX, chunkZ);
-        if (kind != null) {
-            return kind != NetherBiomes.Kind.BASALT_DELTAS;
+        if (NetherBiomes.active(world)) {
+            // Every nether biome but the basalt deltas lists bastions; other mods' nether biomes are in 1.16's
+            // nether biome tag, as Biomes O' Plenty's are from 1.18 on.
+            return noiseKind(world, chunkX, chunkZ) != NetherBiomes.Kind.BASALT_DELTAS;
         }
         return NetherStructureSlots.VANILLA_1_16_5.allows(world, chunkX, chunkZ, slot);
     }
 
-    /** @return stream V's 1.16 noise biome at a chunk's middle quart, or null when V's biome source is not this world's */
+    /**
+     * @return stream V's 1.16 noise biome at a chunk's middle quart, or null when V's biome source is not this world's
+     * or the biome there is another mod's
+     */
     static NetherBiomes.Kind noiseKind(World world, int chunkX, int chunkZ) {
         BiomeProvider provider = world.getBiomeProvider();
         if (provider instanceof NetherBiomeSource) {
-            return ((NetherBiomeSource) provider).noiseKind((chunkX << 2) + 2, 0, (chunkZ << 2) + 2);
+            return NetherBiomes.of(((NetherBiomeSource) provider).noiseBiome((chunkX << 2) + 2, (chunkZ << 2) + 2));
         }
         return null;
     }

@@ -165,8 +165,8 @@ public final class BiomeSelfTest implements SelfTest {
         c.ok(worst < 1.0E-9, "1.16 improved noise matches 1.12.2's own (largest difference " + worst + ")");
 
         // The biome source: deterministic, all five biomes, 1.16's sizes.
-        NetherBiomeSource a = new NetherBiomeSource(12345L, Collections.<NetherBiomes.Kind, Float>emptyMap());
-        NetherBiomeSource b = new NetherBiomeSource(12345L, Collections.<NetherBiomes.Kind, Float>emptyMap());
+        NetherBiomeSource a = new NetherBiomeSource(12345L, Collections.<NetherBiomes.Kind, Float>emptyMap(), true);
+        NetherBiomeSource b = new NetherBiomeSource(12345L, Collections.<NetherBiomes.Kind, Float>emptyMap(), true);
         Map<NetherBiomes.Kind, Integer> counts = new EnumMap<NetherBiomes.Kind, Integer>(NetherBiomes.Kind.class);
         boolean same = true;
         int n = 400;
@@ -183,9 +183,9 @@ public final class BiomeSelfTest implements SelfTest {
             c.ok(got > n * n / 50, k + " covers more than 2% of a 3200-block square: " + got * 100 / (n * n) + "%");
         }
         NetherBiomes.Kind first = a.noiseKind(0, 0, 0);
-        NetherBiomes.Kind other = new NetherBiomeSource(54321L, Collections.<NetherBiomes.Kind, Float>emptyMap()).noiseKind(0, 0, 0);
+        NetherBiomes.Kind other = new NetherBiomeSource(54321L, Collections.<NetherBiomes.Kind, Float>emptyMap(), true).noiseKind(0, 0, 0);
         int differ = 0;
-        NetherBiomeSource s2 = new NetherBiomeSource(54321L, Collections.<NetherBiomes.Kind, Float>emptyMap());
+        NetherBiomeSource s2 = new NetherBiomeSource(54321L, Collections.<NetherBiomes.Kind, Float>emptyMap(), true);
         for (int i = 0; i < 1000; i++) {
             if (a.noiseKind(i * 7, 0, i * 13) != s2.noiseKind(i * 7, 0, i * 13)) {
                 differ++;
@@ -545,14 +545,14 @@ public final class BiomeSelfTest implements SelfTest {
     private static BlockPos find(NetherBiomeSource s, NetherBiomes.Kind kind) {
         for (int qx = 6000; qx < 9000; qx += 7) {
             for (int qz = 6000; qz < 7200; qz += 7) {
-                if (s.noiseKind(qx, 0, qz) != kind) {
+                if (s.noiseBiome(qx, qz) != NetherBiomes.biome(kind)) {
                     continue;
                 }
                 boolean all = true;
                 // The inspected 6 x 6 chunks reach 63 blocks from the center; 17 cells (68 blocks) cover that and the fuzz.
                 for (int dx = -17; dx <= 17 && all; dx++) {
                     for (int dz = -17; dz <= 17 && all; dz++) {
-                        all = s.noiseKind(qx + dx, 0, qz + dz) == kind;
+                        all = s.noiseBiome(qx + dx, qz + dz) == NetherBiomes.biome(kind);
                     }
                 }
                 if (all) {

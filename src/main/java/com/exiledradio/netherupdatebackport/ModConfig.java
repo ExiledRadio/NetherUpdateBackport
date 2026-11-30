@@ -502,11 +502,17 @@ public final class ModConfig {
         public String[] weights = {"nether_wastes=1", "crimson_forest=1", "warped_forest=1", "soul_sand_valley=1", "basalt_deltas=1"};
 
         @Config.RequiresMcRestart
-        @Config.Comment({"When another mod has already replaced the nether (with biomes of its own), the 1.16 biomes step aside.",
-                "On, they replace that mod's nether instead."})
+        @Config.Comment({"When another mod has already replaced the nether (Biomes O' Plenty does): BOTH puts its nether biomes in",
+                "the 1.16 nether, in regions of their own as Biomes O' Plenty places them in newer versions. OURS keeps only the 1.16",
+                "biomes, THEIRS only the other mod's nether."})
         @Setting.NewChunks
-        @Config.LangKey("config.netherupdatebackport.biomes.overrideOtherMods")
-        public boolean overrideOtherMods = false;
+        @Config.LangKey("config.netherupdatebackport.biomes.otherMods")
+        public OtherMods otherMods = OtherMods.BOTH;
+    }
+
+    /** {@code biomes.otherMods}: whose biomes a nether another mod has replaced gets. */
+    public enum OtherMods {
+        BOTH, OURS, THEIRS
     }
 
     public static final class Structures {

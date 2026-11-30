@@ -415,8 +415,8 @@ config.netherupdatebackport.biomes.enabled=启用
 config.netherupdatebackport.biomes.enabled.tooltip=绯红森林、诡异森林、灵魂沙峡谷和玄武岩三角洲，出现在从现在起生成的下界区块中，并按照世界种子以1.16的方式分布。之前生成的区块仍是下界荒地。关闭时，不注册任何内容。
 config.netherupdatebackport.biomes.weights=权重
 config.netherupdatebackport.biomes.weights.tooltip=每个下界生物群系所占的空间，格式为'biome=number'：1即1.16的值（并让该种子的地图与1.16保持一致），更大会让生物群系扩大，更小会让它缩小，0则移除它。生物群系有nether_wastes、crimson_forest、warped_forest、soul_sand_valley和basalt_deltas。
-config.netherupdatebackport.biomes.overrideOtherMods=覆盖其他模组
-config.netherupdatebackport.biomes.overrideOtherMods.tooltip=当另一个模组已经替换了下界（使用它自己的生物群系）时，1.16的生物群系会让位。开启时，它们会转而替换那个模组的下界。
+config.netherupdatebackport.biomes.otherMods=其他模组的下界生物群系
+config.netherupdatebackport.biomes.otherMods.tooltip=当其他模组已替换下界时（Biomes O' Plenty 会这样做）：BOTH 将其下界生物群系放入 1.16 的下界，作为独立的区域，与新版本 Biomes O' Plenty 的放置方式相同。OURS 只保留 1.16 的生物群系，THEIRS 只保留其他模组的下界。
 config.netherupdatebackport.structures.enabled=启用
 config.netherupdatebackport.structures.enabled.tooltip=堡垒遗迹、废弃传送门和下界化石，出现在从现在起生成的区块中，位置与1.16按照世界种子放置的相同。关闭时，它们都不会生成，下界要塞也保持在1.12.2放置的位置。
 config.netherupdatebackport.structures.bastions=堡垒遗迹

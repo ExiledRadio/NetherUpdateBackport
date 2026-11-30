@@ -11,6 +11,7 @@ import net.minecraft.world.biome.Biome;
 import net.minecraft.world.chunk.ChunkPrimer;
 import net.minecraft.world.gen.ChunkGeneratorHell;
 import net.minecraft.world.gen.NoiseGeneratorOctaves;
+import net.minecraft.world.gen.NoiseGeneratorPerlin;
 import net.minecraftforge.event.terraingen.ChunkGeneratorEvent;
 import net.minecraftforge.fml.common.eventhandler.Event;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
@@ -30,7 +31,10 @@ import java.util.Random;
  *   <li>for the other four biomes, 1.16.5's surface builders ({@code NetherForestsSurfaceBuilder},
  *       {@code SoulSandValleySurfaceBuilder}, {@code BasaltDeltasSurfaceBuilder}, both through
  *       {@code ValleySurfaceBuilder}) on the raw terrain, with their own noises seeded from the world seed and
- *       1.16's surface depth noise and per-chunk random, then vanilla's bedrock on top.</li>
+ *       1.16's surface depth noise and per-chunk random, then vanilla's bedrock on top;</li>
+ *   <li>for another mod's biome ({@link OtherNethers}), vanilla's algorithm and then the biome's own
+ *       {@code genTerrainBlocks}, as Biomes O' Plenty's nether generator runs them, so its biomes keep their own
+ *       top, filler, wall and roof blocks.</li>
  * </ul>
  * The blocks of other streams (nylium, warped wart block, soul soil, basalt, blackstone) are looked up by name;
  * when a stream is off, its block falls back to the nearest vanilla one.
@@ -52,6 +56,8 @@ public final class NetherSurfaces {
     private final Noise.Octaves[] deltaFloor;
     private final Noise.Octaves[] deltaCeiling;
     private final Noise.Octaves deltaPatch;
+    /** The stone noise other mods' {@code genTerrainBlocks} take, as Biomes O' Plenty's nether generator makes it. */
+    private final NoiseGeneratorPerlin stoneNoise;
 
     private static NetherSurfaces cached;
 
@@ -71,6 +77,7 @@ public final class NetherSurfaces {
         this.deltaFloor = new Noise.Octaves[] {valley(seed), valley(seed + 1)};
         this.deltaCeiling = new Noise.Octaves[] {valley(seed + 2)};
         this.deltaPatch = Noise.Octaves.ofOctaves(new Random(seed + 3), 0);
+        this.stoneNoise = new NoiseGeneratorPerlin(new Random(seed), 4);
     }
 
     private static Noise.Octaves valley(long seed) {
@@ -104,14 +111,15 @@ public final class NetherSurfaces {
         Biome[] biomes = source.chunk(event.getX(), event.getZ());
         boolean any = false;
         for (Biome b : biomes) {
-            any |= b instanceof NetherBiome;
+            any |= b instanceof NetherBiome || OtherNethers.isForeign(b);
         }
         if (!any) {
             return; // all nether wastes: vanilla's own surface, untouched
         }
         try {
-            build((ChunkGeneratorHell) event.getGen(), event.getWorld().getSeaLevel(), event.getX(), event.getZ(), event.getPrimer(), biomes,
-                    forSeed(source.seed()));
+            NetherSurfaces s = forSeed(source.seed());
+            build((ChunkGeneratorHell) event.getGen(), event.getWorld().getSeaLevel(), event.getX(), event.getZ(), event.getPrimer(), biomes, s);
+            s.otherMods(event.getWorld(), (ChunkGeneratorHell) event.getGen(), event.getX(), event.getZ(), event.getPrimer(), biomes);
             event.setResult(Event.Result.DENY);
         } catch (ReflectiveOperationException | RuntimeException e) {
             NetherUpdateBackport.LOGGER.error("Nether biome surfaces failed; this chunk keeps vanilla's surface", e);
@@ -178,6 +186,29 @@ public final class NetherSurfaces {
                         }
                     }
                 }
+            }
+        }
+    }
+
+    /**
+     * Other mods' biomes lay their own blocks over vanilla's surface: {@code ChunkGeneratorHellBOP.replaceBlocksForBiome}'s
+     * loop (x outer, with the world x and z it passes), the generator's random, and its stone noise.
+     */
+    private void otherMods(net.minecraft.world.World world, ChunkGeneratorHell gen, int cx, int cz, ChunkPrimer primer, Biome[] biomes)
+            throws ReflectiveOperationException {
+        double[] noise = null;
+        Random rand = null;
+        for (int i = 0; i < 16; i++) {
+            for (int j = 0; j < 16; j++) {
+                Biome biome = biomes[j + i * 16];
+                if (!OtherNethers.isForeign(biome)) {
+                    continue;
+                }
+                if (noise == null) {
+                    noise = this.stoneNoise.getRegion(null, cx * 16, cz * 16, 16, 16, 0.0625D, 0.0625D, 1.0D);
+                    rand = (Random) randField.get(gen);
+                }
+                biome.genTerrainBlocks(world, rand, primer, cx * 16 + i, cz * 16 + j, noise[j + i * 16]);
             }
         }
     }

@@ -91,8 +91,8 @@ config.netherupdatebackport.biomes.enabled=Ingeschakeld
 config.netherupdatebackport.biomes.enabled.tooltip=Het helrode bos, het spookachtige bos, de zielenzandvallei en de basaltdelta's, in Netherchunks die vanaf nu gegenereerd worden, ingedeeld zoals in 1.16 voor het zaad van de wereld. Eerder gegenereerde chunks blijven Netherwoestenij. Uit: er wordt niets geregistreerd.
 config.netherupdatebackport.biomes.weights=Gewichten
 config.netherupdatebackport.biomes.weights.tooltip=Hoeveel ruimte elk Netherbioom inneemt, als 'biome=number': 1 is die van 1.16 (en houdt de kaart voor het zaad gelijk aan die van 1.16), meer laat een bioom groeien, minder laat het krimpen, 0 verwijdert het. De biomen zijn nether_wastes, crimson_forest, warped_forest, soul_sand_valley en basalt_deltas.
-config.netherupdatebackport.biomes.overrideOtherMods=Andere mods overschrijven
-config.netherupdatebackport.biomes.overrideOtherMods.tooltip=Als een andere mod de Nether al vervangen heeft (met eigen biomen), wijken de biomen uit 1.16. Aan: ze vervangen in plaats daarvan de Nether van die mod.
+config.netherupdatebackport.biomes.otherMods=Netherbiomen van andere mods
+config.netherupdatebackport.biomes.otherMods.tooltip=Wanneer een andere mod de Nether al heeft vervangen (Biomes O' Plenty doet dat): BOTH zet diens netherbiomen in de Nether van 1.16, in eigen regio's, zoals Biomes O' Plenty ze in nieuwere versies plaatst. OURS houdt alleen de biomen van 1.16, THEIRS alleen de Nether van de andere mod.
 config.netherupdatebackport.structures.enabled=Ingeschakeld
 config.netherupdatebackport.structures.enabled.tooltip=Bolwerkruïnes, portaalruïnes en Netherfossielen in chunks die vanaf nu gegenereerd worden, waar 1.16 ze voor het zaad van de wereld plaatst. Uit: geen van alle genereert, en Netherforten blijven waar 1.12.2 ze plaatst.
 config.netherupdatebackport.structures.bastions=Bolwerkruïnes

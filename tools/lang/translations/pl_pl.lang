@@ -91,8 +91,8 @@ config.netherupdatebackport.biomes.enabled=Włączone
 config.netherupdatebackport.biomes.enabled.tooltip=Szkarłatny las, spaczony las, dolina dusz i bazaltowe delty w chunkach Netheru generowanych od teraz, rozmieszczone jak w wersji 1.16 dla ziarna świata. Wcześniej wygenerowane chunki pozostają netherowymi pustkowiami. Po wyłączeniu nic nie jest rejestrowane.
 config.netherupdatebackport.biomes.weights=Wagi
 config.netherupdatebackport.biomes.weights.tooltip=Ile miejsca zajmuje każdy biom Netheru, w postaci 'biome=number': 1 to wartość z wersji 1.16 (i zachowuje mapę taką samą jak w 1.16 dla danego ziarna), więcej powiększa biom, mniej go zmniejsza, 0 go usuwa. Biomy to nether_wastes, crimson_forest, warped_forest, soul_sand_valley i basalt_deltas.
-config.netherupdatebackport.biomes.overrideOtherMods=Zastępuj inne mody
-config.netherupdatebackport.biomes.overrideOtherMods.tooltip=Gdy inny mod już zastąpił Nether (własnymi biomami), biomy z wersji 1.16 ustępują. Po włączeniu zastępują zamiast tego Nether tamtego moda.
+config.netherupdatebackport.biomes.otherMods=Biomy Netheru innych modów
+config.netherupdatebackport.biomes.otherMods.tooltip=Gdy inny mod już zastąpił Nether (robi to Biomes O' Plenty): BOTH umieszcza jego biomy Netheru w Netherze z 1.16, we własnych regionach, tak jak Biomes O' Plenty umieszcza je w nowszych wersjach. OURS zostawia tylko biomy z 1.16, THEIRS tylko Nether innego moda.
 config.netherupdatebackport.structures.enabled=Włączone
 config.netherupdatebackport.structures.enabled.tooltip=Pozostałości bastionów, zrujnowane portale i skamieniałości Netheru w chunkach generowanych od teraz, tam, gdzie umieszcza je wersja 1.16 dla ziarna świata. Po wyłączeniu nic z tego się nie generuje, a fortece Netheru zostają tam, gdzie umieszcza je wersja 1.12.2.
 config.netherupdatebackport.structures.bastions=Bastiony

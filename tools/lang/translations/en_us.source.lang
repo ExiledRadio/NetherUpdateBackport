@@ -91,8 +91,8 @@ config.netherupdatebackport.biomes.enabled=Enabled
 config.netherupdatebackport.biomes.enabled.tooltip=The crimson forest, warped forest, soul sand valley and basalt deltas, in nether chunks generated from now on, laid out as in 1.16 for the world's seed. Chunks generated before stay nether wastes. Off, nothing is registered.
 config.netherupdatebackport.biomes.weights=Weights
 config.netherupdatebackport.biomes.weights.tooltip=How much room each nether biome takes, as 'biome=number': 1 is 1.16's (and keeps the map the same as 1.16's for the seed), more grows a biome, less shrinks it, 0 removes it. Biomes are nether_wastes, crimson_forest, warped_forest, soul_sand_valley and basalt_deltas.
-config.netherupdatebackport.biomes.overrideOtherMods=Override other mods
-config.netherupdatebackport.biomes.overrideOtherMods.tooltip=When another mod has already replaced the nether (with biomes of its own), the 1.16 biomes step aside. On, they replace that mod's nether instead.
+config.netherupdatebackport.biomes.otherMods=Other mods' nether biomes
+config.netherupdatebackport.biomes.otherMods.tooltip=When another mod has already replaced the nether (Biomes O' Plenty does): BOTH puts its nether biomes in the 1.16 nether, in regions of their own as Biomes O' Plenty places them in newer versions. OURS keeps only the 1.16 biomes, THEIRS only the other mod's nether.
 config.netherupdatebackport.structures.enabled=Enabled
 config.netherupdatebackport.structures.enabled.tooltip=Bastion remnants, ruined portals and nether fossils in chunks generated from now on, where 1.16 puts them for the world's seed. Off, none of them generate and nether fortresses stay where 1.12.2 puts them.
 config.netherupdatebackport.structures.bastions=Bastions

@@ -91,8 +91,8 @@ config.netherupdatebackport.biomes.enabled=Увімкнено
 config.netherupdatebackport.biomes.enabled.tooltip=Багряний ліс, химерний ліс, долина піску душ і базальтові дельти в чанках Незеру, згенерованих відтепер, розташовані як у 1.16 для зерна світу. Чанки, згенеровані раніше, залишаються незерською пусткою. Якщо вимкнено, нічого з цього не реєструється.
 config.netherupdatebackport.biomes.weights=Ваги
 config.netherupdatebackport.biomes.weights.tooltip=Скільки місця займає кожен біом Незеру, у вигляді 'biome=number': 1 — як у 1.16 (і карта для цього зерна лишається такою ж, як у 1.16), більше — біом росте, менше — зменшується, 0 — прибирає його. Біоми: nether_wastes, crimson_forest, warped_forest, soul_sand_valley і basalt_deltas.
-config.netherupdatebackport.biomes.overrideOtherMods=Заміняти інші моди
-config.netherupdatebackport.biomes.overrideOtherMods.tooltip=Коли інший мод уже замінив Незер (власними біомами), біоми з 1.16 поступаються йому місцем. Якщо ввімкнено, вони натомість заміняють Незер того мода.
+config.netherupdatebackport.biomes.otherMods=Біоми Незеру інших модів
+config.netherupdatebackport.biomes.otherMods.tooltip=Коли інший мод уже замінив Незер (так робить Biomes O' Plenty): BOTH розміщує його біоми Незеру в Незері 1.16, у власних регіонах, як Biomes O' Plenty розміщує їх у новіших версіях. OURS залишає лише біоми 1.16, THEIRS — лише Незер іншого мода.
 config.netherupdatebackport.structures.enabled=Увімкнено
 config.netherupdatebackport.structures.enabled.tooltip=Залишки бастіонів, зруйновані портали та незерські скам'янілості в чанках, згенерованих відтепер, там, де їх ставить 1.16 для зерна світу. Якщо вимкнено, нічого з цього не генерується, а незерські фортеці лишаються там, де їх ставить 1.12.2.
 config.netherupdatebackport.structures.bastions=Бастіони

@@ -85,6 +85,8 @@ Every feature can be turned off in Backport Core's settings screen, under Mod Op
 
 **[Game Drops Backport](https://www.curseforge.com/minecraft/mc-mods/game-drops-backport)**: baby hoglins, zoglins, striders, piglins and zombified piglins get 26.1's baby models, and piglins love its golden dandelion.
 
+**[Biomes O' Plenty](https://www.curseforge.com/minecraft/mc-mods/biomes-o-plenty)**: its nether biomes generate alongside the 1.16 ones, in regions of their own, as in its newer versions.
+
 Worlds that had another mod's 1.16 blocks keep them, converted to this mod's.
 
 ## Requirements
