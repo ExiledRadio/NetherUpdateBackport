@@ -43,6 +43,8 @@ import java.util.List;
  *   <li><b>P26</b>, {@code EnchantmentThorns.onUserHurt}: 1.16.2's armor wear (2 on a hit, none on a miss).</li>
  *   <li><b>P27</b>, {@code BlockLadder.canAttachTo} and {@code BlockTripWireHook.canPlaceBlockOnSide}: power
  *       sources are no longer refused.</li>
+ *   <li><b>P28</b>, {@code BlockGrass.updateTick} and {@code BlockMycelium.updateTick}: a full block of water above
+ *       turns them to dirt.</li>
  * </ul>
  */
 public final class SmallChangesTransformer implements IClassTransformer {
@@ -79,6 +81,8 @@ public final class SmallChangesTransformer implements IClassTransformer {
     public static volatile boolean appliedP26;
     /** P27 has two classes; one count per class patched. */
     public static volatile int appliedP27;
+    /** P28 has two classes; one count per class patched. */
+    public static volatile int appliedP28;
 
     @Override
     public byte[] transform(String name, String transformedName, byte[] basicClass) {
@@ -119,6 +123,9 @@ public final class SmallChangesTransformer implements IClassTransformer {
                 return thorns(basicClass);
             case "net.minecraft.block.BlockLadder":
                 return attach(basicClass, "BlockLadder", "canAttachTo", "func_193392_c", "(" + D_WORLD + D_POS + D_FACING + ")Z");
+            case "net.minecraft.block.BlockGrass":
+            case "net.minecraft.block.BlockMycelium":
+                return drown(transformedName, basicClass);
             case "net.minecraft.block.BlockTripWireHook":
                 return attach(basicClass, "BlockTripWireHook", "canPlaceBlockOnSide", "func_176198_a", "(" + D_WORLD + D_POS + D_FACING + ")Z");
             default:
@@ -519,6 +526,27 @@ public final class SmallChangesTransformer implements IClassTransformer {
         call.itf = false;
         appliedP27++;
         Asm.LOG.info("P27 attaching to power sources: patched {}.{}.", cls, mcp);
+        return Asm.write(node);
+    }
+
+    // P28 ---------------------------------------------------------------------------------------------------
+
+    /** {@code updateTick}'s head: {@code if (SmallHooks.drown(world, pos)) return;}. */
+    private static byte[] drown(String name, byte[] bytes) {
+        ClassNode node = Asm.read(bytes);
+        MethodNode m = Asm.method(node, "updateTick", "func_180650_b", "(" + D_WORLD + D_POS + D_STATE + "Ljava/util/Random;)V");
+        InsnList test = new InsnList();
+        test.add(new VarInsnNode(Opcodes.ALOAD, 1));
+        test.add(new VarInsnNode(Opcodes.ALOAD, 2));
+        test.add(new MethodInsnNode(Opcodes.INVOKESTATIC, HOOKS, "drown", "(" + D_WORLD + D_POS + ")Z", false));
+        InsnList body = new InsnList();
+        body.add(new InsnNode(Opcodes.RETURN));
+        if (m == null || !Asm.ifAtHead(node, m, test, body)) {
+            Asm.LOG.warn("P28 grass under water: {}.updateTick not of the expected shape; patch skipped.", name);
+            return bytes;
+        }
+        appliedP28++;
+        Asm.LOG.info("P28 grass under water: patched {}.updateTick.", name);
         return Asm.write(node);
     }
 

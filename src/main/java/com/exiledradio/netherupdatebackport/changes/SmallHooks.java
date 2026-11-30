@@ -370,6 +370,41 @@ public final class SmallHooks {
         return on() && ModConfig.changes.suffocation;
     }
 
+    // P28: grass and mycelium under water ------------------------------------------------------------------------------
+
+    /**
+     * The head of {@code BlockGrass.updateTick} and {@code BlockMycelium.updateTick}: 1.16's
+     * {@code SpreadableSnowyDirtBlock.canBeGrass}, a full block of water above (a source, a waterlogged block or
+     * falling water: fluid amount 8) turns it to dirt (20w12a). 1.12.2 asks only for light under water, so grass
+     * under shallow water lived. Spreading already stops under water there (water's light opacity is 3).
+     *
+     * @return true if it turned to dirt, and vanilla's tick is skipped
+     */
+    public static boolean drown(World world, BlockPos pos) {
+        if (!(on() && ModConfig.changes.grassDrowns) || world.isRemote || !world.isAreaLoaded(pos, 3)) {
+            return false;
+        }
+        BlockPos up = pos.up();
+        if (!fullWater(world, up)) {
+            return false;
+        }
+        world.setBlockState(pos, Blocks.DIRT.getDefaultState());
+        return true;
+    }
+
+    /** @return true if this position holds a full block of water: 1.16's fluid amount 8 */
+    public static boolean fullWater(World world, BlockPos pos) {
+        IBlockState state = world.getBlockState(pos);
+        if (state.getMaterial() == net.minecraft.block.material.Material.WATER
+                && state.getPropertyKeys().contains(net.minecraft.block.BlockLiquid.LEVEL)) {
+            int level = state.getValue(net.minecraft.block.BlockLiquid.LEVEL);
+            if (level == 0 || level >= 8) {
+                return true;
+            }
+        }
+        return com.exiledradio.backportcore.waterlog.Waterlogging.hasWaterSource(world, pos);
+    }
+
     // P22: ghast sound range -------------------------------------------------------------------------------------------
 
     public static boolean ghastActive() {

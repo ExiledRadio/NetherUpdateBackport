@@ -410,6 +410,10 @@ public final class ModConfig {
         @Config.LangKey("config.netherupdatebackport.changes.suffocation")
         public boolean suffocation = true;
 
+        @Config.Comment("Grass and mycelium under a full block of water turn to dirt, as since 1.16.")
+        @Config.LangKey("config.netherupdatebackport.changes.grassDrowns")
+        public boolean grassDrowns = true;
+
         @Config.Comment("Ghasts are heard from 80 blocks away, not 160.")
         @Config.LangKey("config.netherupdatebackport.changes.ghastSoundRange")
         public boolean ghastSoundRange = true;

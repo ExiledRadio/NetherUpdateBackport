@@ -97,6 +97,7 @@ public final class FixesSelfTest implements SelfTest {
         advancementEdits(c);
         thorns(c);
         attaching(c);
+        grassDrowns(c);
         curseRepair(c);
         buckets(c);
         respawnFacing(c);
@@ -527,6 +528,39 @@ public final class FixesSelfTest implements SelfTest {
             c.ok(!Blocks.LADDER.canPlaceBlockOnSide(c.world, a.add(4, 0, 4).north(), EnumFacing.NORTH), "with the setting off, not on a target");
         } finally {
             ModConfig.changes.attachToPower = true;
+        }
+    }
+
+    /** P28: grass and mycelium under a full block of water turn to dirt on their tick (20w12a); flowing water is not full. */
+    private static void grassDrowns(Check c) {
+        c.eq(2, SmallChangesTransformer.appliedP28, "P28 is applied to grass and mycelium");
+        BlockPos a = c.area();
+        java.util.Random random = new java.util.Random(1);
+        Block[] kinds = {Blocks.GRASS, Blocks.MYCELIUM};
+        for (int i = 0; i < kinds.length; i++) {
+            BlockPos at = a.add(4 + 4 * i, 0, 4);
+            c.world.setBlockState(at, kinds[i].getDefaultState(), 2 | 16);
+            c.world.setBlockState(at.up(), Blocks.WATER.getDefaultState(), 2 | 16);
+            kinds[i].updateTick(c.world, at, c.world.getBlockState(at), random);
+            c.eq(Blocks.DIRT, c.world.getBlockState(at).getBlock(), kinds[i].getRegistryName() + " under still water turns to dirt");
+            c.world.setBlockState(at, kinds[i].getDefaultState(), 2 | 16);
+            // The two "lives" checks ask the hook alone: vanilla's own tick still kills grass in the dark under water.
+            c.world.setBlockState(at.up(), Blocks.FLOWING_WATER.getDefaultState().withProperty(net.minecraft.block.BlockLiquid.LEVEL, 3), 2 | 16);
+            c.ok(!com.exiledradio.netherupdatebackport.changes.SmallHooks.drown(c.world, at) && c.world.getBlockState(at).getBlock() == kinds[i],
+                    "but not under shallow flowing water");
+            c.world.setBlockState(at.up(), Blocks.FLOWING_WATER.getDefaultState().withProperty(net.minecraft.block.BlockLiquid.LEVEL, 8), 2 | 16);
+            kinds[i].updateTick(c.world, at, c.world.getBlockState(at), random);
+            c.eq(Blocks.DIRT, c.world.getBlockState(at).getBlock(), "and under falling water it does");
+            c.world.setBlockState(at, kinds[i].getDefaultState(), 2 | 16);
+            c.world.setBlockState(at.up(), Blocks.WATER.getDefaultState(), 2 | 16);
+            ModConfig.changes.grassDrowns = false;
+            try {
+                c.ok(!com.exiledradio.netherupdatebackport.changes.SmallHooks.drown(c.world, at) && c.world.getBlockState(at).getBlock() == kinds[i],
+                        "with the setting off it is left to 1.12.2's light rule");
+            } finally {
+                ModConfig.changes.grassDrowns = true;
+            }
+            c.world.setBlockState(at.up(), Blocks.AIR.getDefaultState(), 2 | 16);
         }
     }
 

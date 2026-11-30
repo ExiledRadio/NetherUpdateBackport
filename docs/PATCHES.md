@@ -113,7 +113,7 @@ entry points (`knockBack`, `onCollideWithPlayer`, `placeInExistingPortal`, `onEn
     exists only while unconnected (`changes/RedstoneDot`). While any wire works out its own power, no wire of either
     block gives power, as vanilla's single instance does. Lines, line ends, lone dust and lamps behave as in 1.12.2.
 
-### P12 to P27. The audit's low-impact behavior changes
+### P12 to P28. The audit's low-impact behavior changes
 
 A second transformer, `asm/SmallChangesTransformer`; every hook in `changes/SmallHooks`, each reading its own
 `changes.*` setting (P24: the `universalAnger` game rule) on every call. Each patch is skipped with a warning when
@@ -176,6 +176,11 @@ its method is not of the expected shape; `-Pselftest=smallchanges` checks each i
     becomes `SmallHooks.attachRefusesPower`, false while `changes.attachToPower` is on. *Vanilla 1.16.5*:
     `LadderBlock.canAttachTo` and `TripWireHookBlock.canSurvive` ask only `isFaceSturdy` (20w10a: they go on
     targets, observers and redstone blocks).
+*   **P28. Grass and mycelium under water** (1.2.0). `BlockGrass.updateTick` and `BlockMycelium.updateTick`
+    (`func_180650_b`): head `if (SmallHooks.drown(world, pos)) return;`, which turns the block to dirt under a full
+    block of water (a source, falling water or a waterlogged block) while `changes.grassDrowns` is on. *Vanilla
+    1.16.5*: `SpreadableSnowyDirtBlock.canBeGrass` (`getFluidState().getAmount() == 8`, 20w12a). 1.12.2 asks only
+    for light, so grass under shallow water lived. Spreading under water was already refused (water's opacity 3).
 
 ## Candidates: approximations made without patches that a patch would make vanilla
 

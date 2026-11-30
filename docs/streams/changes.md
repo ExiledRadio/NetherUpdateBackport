@@ -5,7 +5,7 @@ Package `changes` (client part in `changes/client`). Config `changes` (`enabled`
 `blockSounds`, and the audit's low-impact set: `witherSoulSoil`, `magmaPathing`, `dispensers`, `endermanBlocks`,
 `hoeEnchanting`, `compassVanishing`, `spawnCosts`, `caveMood`, `parrotImitation`, `snowGolemWater`, `undeadHorseLeash`,
 `pistonHardness`, `wallsPanes`, `furnaceXp`, `vineClimbing`, `burningProjectilesTnt`, `armorStandPlacement`,
-`endPlatform`, `suffocation`, `ghastSoundRange`, `campfireDropsFood`, `witherRoseSoulSoil`, and 1.1.4's small fixes:
+`endPlatform`, `suffocation`, `grassDrowns`, `ghastSoundRange`, `campfireDropsFood`, `witherRoseSoulSoil`, and 1.1.4's small fixes:
 `levitationElytra`, `sneakMounting`, `throwablesPassPlants`, `blackstoneRepair`, `thornsWear`, `attachToPower`,
 `mushroomMapColors`, `advancements`, `curseRepair`, `creativeBuckets`, `respawnFacing`, `snowGolemShearing`,
 `parrotNetherMobs`). One block
@@ -54,6 +54,7 @@ Package `changes` (client part in `changes/client`). Config `changes` (`enabled`
 *   **The End's obsidian platform** is rebuilt when any entity comes through a portal; players arrive in its
     middle.
 *   **Farmland and grass paths** suffocate.
+*   **Grass and mycelium** under a full block of water turn to dirt (1.2.0, P28).
 *   **Ghasts** are heard from 80 blocks, not 160.
 *   **Soul campfires** throw off their food when put out (not with Caves & Cliffs Backport, as from 1.17).
 *   Fixed: blackstone and nether gold ore generation no longer makes the game generate extra chunks next to the
@@ -232,7 +233,6 @@ Left after 1.1.4, one line each (rows of `research/xisumavoid/reports/NetherUpda
 *   C24 the top face at y 255: `NetHandlerPlayServer.processTryUseItemOnBlock`, a network-handler patch.
 *   C43 pistons pushing into the world limit: `BlockPistonStructureHelper`, a patch.
 *   C4 pistons not popping blocks on retract, rails turning flat: piston movement code, patches.
-*   C31 grass and mycelium dying under water: `BlockGrass.updateTick`, no random-tick event.
 *   C7 chorus flower zero-tick: scheduled-tick code, a patch.
 *   C10 fire's hitbox and burning only when touching lava: entity fire and collision code, patches.
 *   Z17 the north wander bias: `RandomPositionGenerator`, a patch.
