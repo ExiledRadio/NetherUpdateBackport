@@ -38,7 +38,7 @@ import org.apache.logging.log4j.Logger;
         // ahead of this mod's it turned this mod's planks into oak trapdoors instead of their own.
         // Newer releases, read by Forge's update check and Backport Core's settings screen.
         updateJSON = "https://raw.githubusercontent.com/ExiledRadio/BackportCore/main/updates/netherupdatebackport.json",
-        dependencies = "required-after:backportcore@[1.5.0,);before:quark"
+        dependencies = "required-after:backportcore@[1.5.1,);before:quark"
 )
 public final class NetherUpdateBackport {
 
@@ -56,6 +56,9 @@ public final class NetherUpdateBackport {
         // This mod's spawn eggs in Miscellaneous where vanilla lists each mob's (Backport Core's creative
         // placement).
         com.exiledradio.backportcore.creative.CreativePlacement.placeSpawnEggs(MOD_ID);
+        // The soul campfire applies mods.backport.Campfire (Backport Core's docs/CRAFTTWEAKER.md).
+        com.exiledradio.backportcore.tweak.RecipeTweaks.register(com.exiledradio.backportcore.tweak.RecipeTweaks.CAMPFIRE,
+                MOD_ID, args -> com.exiledradio.netherupdatebackport.soul.campfire.SoulCampfireRecipes.probe(args));
         // 1.16's overworld structure placement numbers, for Backport Core's table (seed parity with 1.16.5).
         com.exiledradio.netherupdatebackport.worldgen.Placement116.register();
         NetworkHandler.init();

@@ -81,6 +81,29 @@ public final class SoulCampfireRecipes {
         if (input.isEmpty()) {
             return ItemStack.EMPTY;
         }
+        // Scripts' changes (mods.backport.Campfire, kept by Backport Core) go over the rule and the config.
+        ItemStack out = com.exiledradio.backportcore.tweak.RecipeTweaks.result(
+                com.exiledradio.backportcore.tweak.RecipeTweaks.CAMPFIRE_RECIPES, input, ownResult(input));
+        return out.isEmpty() ? ItemStack.EMPTY : out.copy();
+    }
+
+    /** {@code /backporttweaks campfire <item>}: what one item cooks into. */
+    public static java.util.List<String> probe(String[] args) {
+        java.util.List<String> out = new java.util.ArrayList<String>();
+        if (args.length == 0) {
+            out.add("Name an item, such as minecraft:beef.");
+            return out;
+        }
+        ItemStack in = com.exiledradio.backportcore.tweak.RecipeTweaks.stack(args[0]);
+        ItemStack result = result(in);
+        if (!result.isEmpty()) {
+            out.add(com.exiledradio.backportcore.tweak.RecipeTweaks.describe(in) + " -> "
+                    + com.exiledradio.backportcore.tweak.RecipeTweaks.describe(result));
+        }
+        return out;
+    }
+
+    private static ItemStack ownResult(ItemStack input) {
         // The campfire's owner installed: cook exactly what its campfire cooks (its list and config).
         ItemStack owners = fromOwner(input);
         if (owners != null) {
