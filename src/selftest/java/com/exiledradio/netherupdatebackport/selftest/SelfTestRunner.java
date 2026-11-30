@@ -70,6 +70,8 @@ public final class SelfTestRunner {
             new LocateSelfTest(),
             new FlatSelfTest(),
             new OtherNetherSelfTest(),
+            new GenHashSelfTest(),
+            new GenBenchSelfTest(),
     };
 
     private final List<String> wanted;

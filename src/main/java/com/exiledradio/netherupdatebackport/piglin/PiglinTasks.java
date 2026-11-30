@@ -1,5 +1,6 @@
 package com.exiledradio.netherupdatebackport.piglin;
 
+import com.exiledradio.netherupdatebackport.NetherUpdateBackport;
 import com.exiledradio.netherupdatebackport.common.Content;
 import com.exiledradio.netherupdatebackport.common.Owners;
 import com.exiledradio.netherupdatebackport.common.Triggers;
@@ -69,6 +70,10 @@ import java.util.Set;
 public final class PiglinTasks {
 
     public static final Item BARTERING_ITEM = Items.GOLD_INGOT;
+
+    /** Entity ids compared on every sensor pass, made once rather than per entity. */
+    private static final ResourceLocation HOGLIN_ID = Content.id("hoglin");
+    private static final ResourceLocation ZOGLIN_ID = Content.id("zoglin");
 
     public enum Activity {
         IDLE, ADMIRE_ITEM, FIGHT, AVOID, CELEBRATE, RIDE
@@ -1057,7 +1062,7 @@ public final class PiglinTasks {
 
     /** @return true for this mod's hoglin, by registry name (stream H's) */
     public static boolean isHoglin(@Nullable Entity e) {
-        return e instanceof EntityAgeable && Content.id("hoglin").equals(EntityList.getKey(e));
+        return e instanceof EntityAgeable && HOGLIN_ID.equals(EntityList.getKey(e));
     }
 
     /** 1.16's {@code HoglinEntity.canBeHunted}: an adult not marked as a bastion stable's own. */
@@ -1067,7 +1072,7 @@ public final class PiglinTasks {
 
     /** 1.16's zombified piglins and zoglins: vanilla's zombie pigman (stream Z's zombified piglin) and our zoglin. */
     public static boolean isZombified(@Nullable Entity e) {
-        return e instanceof EntityPigZombie || e != null && Content.id("zoglin").equals(EntityList.getKey(e));
+        return e instanceof EntityPigZombie || e != null && ZOGLIN_ID.equals(EntityList.getKey(e));
     }
 
     private static boolean isNemesis(EntityLivingBase e) {
@@ -1181,7 +1186,7 @@ public final class PiglinTasks {
             // Its soul torch and lantern stand in for ours when both are installed (FutureMcPairs).
             return "soul_fire_torch".equals(path) || "soul_fire_lantern".equals(path);
         }
-        if (!Content.id("x").getNamespace().equals(id.getNamespace())) {
+        if (!NetherUpdateBackport.MOD_ID.equals(id.getNamespace())) {
             return false;
         }
         if ("soul_campfire".equals(path)) {
