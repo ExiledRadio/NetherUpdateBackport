@@ -4,6 +4,7 @@
 *   **Existing worlds keep their nether.** A world whose nether was generated before 1.2.1 keeps what it had: Biomes O' Plenty's nether, or only the 1.16 biomes if `overrideOtherMods` was on. Each world saves its choice; `/netherbiomes both|ours|theirs` changes it from the next start.
 *   Piglins check for the blocks that scare them off twice as fast.
 *   **CraftTweaker**: the soul campfire takes `mods.backport.Campfire` changes. Piglin bartering is a loot table (`netherupdatebackport:gameplay/piglin_bartering`), so LootTweaker changes it.
+*   Basalt generators find Backport Core's blue ice (Backport Core 1.5.1).
 
 Needs Backport Core 1.5.1 or newer.
 
