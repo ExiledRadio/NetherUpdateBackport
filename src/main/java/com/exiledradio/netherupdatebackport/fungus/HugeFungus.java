@@ -1,5 +1,6 @@
 package com.exiledradio.netherupdatebackport.fungus;
 
+import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.init.Blocks;
@@ -22,7 +23,45 @@ public final class HugeFungus {
     private HugeFungus() {
     }
 
-    /** @return true if a fungus was grown; the base below pos must be the wood's nylium */
+    /**
+     * A huge fungus here: Dynamic Trees' where Dynamic Trees - Backport grows it (through Backport Core's
+     * {@code DynamicTrees.grow}: {@code dtbackport:crimson}, {@code dtbackport:warped}), otherwise the static one.
+     * Dynamic Trees - Backport draws from {@code rand} exactly as {@link #place} would and refuses only before its first
+     * draw, so a forest holds the same fungi in the same places either way. A planted (bone-mealed) fungus grows with
+     * the world's own random, which is how Dynamic Trees - Backport tells it from a generated one.
+     *
+     * @return true if a fungus was grown; the base below pos must be the wood's nylium
+     */
+    public static boolean grow(World world, Random rand, BlockPos pos, NetherWood wood, boolean planted) {
+        if (onNylium(world, pos.down(), wood)
+                && com.exiledradio.backportcore.compat.DynamicTrees.grow(world, pos, rand, "dtbackport:" + wood.name)) {
+            return true;
+        }
+        return place(world, rand, pos, wood, planted);
+    }
+
+    /**
+     * The wood's nylium, or a block standing in for it: Dynamic Trees - Backport's rooty nylium under a dynamic fungus
+     * (its pick block is the nylium). A forest's placement can pick a fungus's own spot again, and vanilla then grows a
+     * second fungus over the first, its nylium still there; so must the dynamic one.
+     */
+    private static boolean onNylium(World world, BlockPos base, NetherWood wood) {
+        IBlockState s = world.getBlockState(base);
+        Block nylium = FungusContent.nylium(wood);
+        if (s.getBlock() == nylium) {
+            return true;
+        }
+        if (s.getBlock() instanceof BlockNylium || s.getBlock() == Blocks.NETHERRACK || s.getBlock().isAir(s, world, base)) {
+            return false;
+        }
+        try {
+            return Block.getBlockFromItem(s.getBlock().getPickBlock(s, null, world, base, null).getItem()) == nylium;
+        } catch (RuntimeException e) {
+            return false;
+        }
+    }
+
+    /** The static fungus. @return true if a fungus was grown; the base below pos must be the wood's nylium */
     public static boolean place(World world, Random rand, BlockPos pos, NetherWood wood, boolean planted) {
         IBlockState stem = FungusContent.stem(wood).getDefaultState();
         IBlockState hat = wood == NetherWood.CRIMSON ? Blocks.NETHER_WART_BLOCK.getDefaultState() : FungusContent.warpedWartBlock.getDefaultState();

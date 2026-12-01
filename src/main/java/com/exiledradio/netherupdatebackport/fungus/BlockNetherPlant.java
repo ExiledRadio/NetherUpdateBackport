@@ -137,7 +137,7 @@ public class BlockNetherPlant extends BlockBush {
 
         @Override
         public void grow(World world, Random rand, BlockPos pos, IBlockState state) {
-            HugeFungus.place(world, rand, pos, this.wood, true);
+            HugeFungus.grow(world, rand, pos, this.wood, true);
         }
     }
 }

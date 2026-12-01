@@ -105,7 +105,7 @@ public final class NetherVegetation {
         if (!world.isAirBlock(pos)) {
             return true;
         }
-        Block below = world.getBlockState(pos.down()).getBlock();
+        Block below = FungusContent.wart(world, pos.down());
         return below != Blocks.NETHERRACK && below != FungusContent.nylium(NetherWood.WARPED) && below != FungusContent.warpedWartBlock;
     }
 

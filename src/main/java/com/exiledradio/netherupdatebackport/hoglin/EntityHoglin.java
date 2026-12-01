@@ -387,7 +387,7 @@ public class EntityHoglin extends EntityAnimal implements IMob {
     /** 1.16's {@code checkHoglinSpawnRules}: anywhere but on nether wart blocks. */
     @Override
     public boolean getCanSpawnHere() {
-        return this.world.getBlockState(new BlockPos(this).down()).getBlock() != Blocks.NETHER_WART_BLOCK
+        return com.exiledradio.netherupdatebackport.fungus.FungusContent.wart(this.world, new BlockPos(this).down()) != Blocks.NETHER_WART_BLOCK
                 && this.world.getCollisionBoxes(this, getEntityBoundingBox()).isEmpty() && !this.world.containsAnyLiquid(getEntityBoundingBox());
     }
 
