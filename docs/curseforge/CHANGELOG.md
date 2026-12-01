@@ -1,9 +1,10 @@
 # 1.3.0
+
+*   **Dynamic Trees**: with Dynamic Trees - Backport 1.2.0, the huge crimson and warped fungi in the forests and from bone meal are dynamic fungi, the same fungi in the same places. Without it they stay as they were.
 *   The coremod's shared helpers now come from Backport Core 1.6.0 (`AsmUtil`) instead of a copy in this mod. No change in game.
 *   For mod authors: the composter hand-over now uses Backport Core's shared code instead of a copy of it. Nothing changes in game.
+
 Needs Backport Core 1.6.0 or newer.
-# 1.2.2
-*   **Dynamic Trees**: with Dynamic Trees - Backport 1.2.0, the huge crimson and warped fungi in the forests and from bone meal are dynamic fungi, the same fungi in the same places. Without it they stay as they were.
 
 # 1.2.1
 
