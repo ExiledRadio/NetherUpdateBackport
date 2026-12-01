@@ -86,7 +86,14 @@ public final class BabyWrapper<T extends EntityLiving> extends Render<T> {
             }
             return (ResourceLocation) getEntityTexture.invoke(vanilla, entity);
         } catch (Exception e) {
+            if (!textureFailed) {
+                textureFailed = true;
+                com.exiledradio.netherupdatebackport.NetherUpdateBackport.LOGGER.warn("Baby models: could not ask "
+                        + vanilla.getClass().getName() + " for its texture; it gets none from the wrapper (logged once).", e);
+            }
             return null;
         }
     }
+
+    private boolean textureFailed;
 }
