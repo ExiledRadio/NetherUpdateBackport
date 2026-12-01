@@ -12,7 +12,7 @@ All of 1.16 Nether Update, on Minecraft 1.12.2. It needs Backport Core on the cl
 
 > 💬 [Join the Discord](https://discord.gg/kxQvMDJBTN) for bug reports and questions.
 
-![A warped forest](https://media.forgecdn.net/attachments/2182/83/nu-warped-forest-2-jpg.jpg)
+![A warped forest](https://media.forgecdn.net/attachments/2315/510/nu-warped-forest-2-jpg.jpg)
 
 ## Biomes
 
@@ -22,20 +22,24 @@ Biomes only appear in nether chunks you haven't explored yet.
 
 |                                                                                                                                  |                                                                                                                         |
 | -------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| <img src="https://media.forgecdn.net/attachments/2182/76/nu-crimson-forest-hoglins-jpg.jpg" alt="A crimson forest with hoglins"> | <img src="https://media.forgecdn.net/attachments/2182/73/nu-warped-forest-jpg.jpg" alt="A warped forest with endermen"> |
-| <img src="https://media.forgecdn.net/attachments/2182/80/nu-soul-sand-valley-jpg.jpg" alt="A soul sand valley">                  | <img src="https://media.forgecdn.net/attachments/2182/74/nu-basalt-deltas-jpg.jpg" alt="The basalt deltas">             |
+| <img src="https://media.forgecdn.net/attachments/2182/76/nu-crimson-forest-hoglins-jpg.jpg" alt="A crimson forest with hoglins"> | <img src="https://media.forgecdn.net/attachments/2315/509/nu-warped-forest-jpg.jpg" alt="A warped forest with endermen"> |
+| <img src="https://media.forgecdn.net/attachments/2315/508/nu-soul-sand-valley-jpg.jpg" alt="A soul sand valley">                  | <img src="https://media.forgecdn.net/attachments/2182/74/nu-basalt-deltas-jpg.jpg" alt="The basalt deltas">             |
 
 ## Mobs
 
 Piglins love gold. Throw them a gold ingot and they barter it for something. They attack you if you wear no gold armor, open their chests or break gold nearby.
 
+![A piglin admiring a gold ingot](https://media.forgecdn.net/attachments/2315/517/nu-piglin-bartering-jpg.jpg)
+
 Piglin brutes guard bastions and attack everyone. Hoglins charge and toss you into the air. Taken out of the nether, piglins and hoglins turn into zombified piglins and zoglins.
+
+![Zoglins on a ruined portal in the overworld](https://media.forgecdn.net/attachments/2315/518/nu-zoglin-jpg.jpg)
 
 Striders walk on lava. Saddle one and steer it with a warped fungus on a stick.
 
 Zombie pigmen are now zombified piglins, with 1.16's look and anger rules. Existing farms keep working.
 
-![Riding a strider over lava](https://media.forgecdn.net/attachments/2182/81/nu-strider-lava-jpg.jpg)
+![A strider jockey and saddled striders on the lava sea](https://media.forgecdn.net/attachments/2315/511/nu-strider-lava-jpg.jpg)
 
 ## Structures
 
@@ -51,13 +55,23 @@ Bastion remnants come in all four kinds, with their loot and guards. Bastions an
 
 Ancient debris hides deep in the nether. Smelt it into scrap, combine 4 scrap with 4 gold for an ingot, and upgrade your diamond gear at the smithing table. Netherite never burns and floats up out of lava.
 
+![Ancient debris in a mining tunnel](https://media.forgecdn.net/attachments/2315/516/nu-ancient-debris-jpg.jpg)
+
 Without Village & Pillage Backport, this mod brings its own smithing table.
 
-![Netherite armor beside ancient debris](https://media.forgecdn.net/attachments/2182/77/nu-netherite-jpg.jpg)
+![Netherite armor beside ancient debris](https://media.forgecdn.net/attachments/2315/512/nu-netherite-jpg.jpg)
 
 ## Blocks
 
 Blackstone and its polished and brick forms, basalt, crimson and warped wood in every shape, nylium, fungi, roots, vines, shroomlight, soul soil, soul fire, soul torches, lanterns and campfires, chain, crying obsidian, the respawn anchor, the lodestone, the target block, nether gold ore and quartz bricks.
+
+![A respawn anchor with two charges](https://media.forgecdn.net/attachments/2315/513/nu-respawn-anchor-jpg.jpg)
+
+![Soul lanterns and lanterns hanging on chains](https://media.forgecdn.net/attachments/2315/514/nu-chains-lanterns-jpg.jpg)
+
+![A lodestone compass pointing at its lodestone](https://media.forgecdn.net/attachments/2315/519/nu-lodestone-compass-jpg.jpg)
+
+![Arrows in a target block, the lamp beside it lit](https://media.forgecdn.net/attachments/2315/520/nu-target-block-jpg.jpg)
 
 ## The rest of 1.16
 
