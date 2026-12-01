@@ -3,7 +3,6 @@ package com.exiledradio.netherupdatebackport.fungus;
 import com.exiledradio.backportcore.ownership.BlockOwnership;
 import com.exiledradio.netherupdatebackport.ModConfig;
 import com.exiledradio.netherupdatebackport.NetherUpdateBackport;
-import com.exiledradio.netherupdatebackport.common.Compat;
 import com.exiledradio.netherupdatebackport.common.Content;
 import com.exiledradio.netherupdatebackport.common.Sounds;
 import com.exiledradio.netherupdatebackport.common.shape.BlockNetherSlab;
@@ -242,15 +241,15 @@ public final class FungusContent {
     /** 1.16's composter chances, for the composter's owner (Rule 2). */
     private static void compost() {
         for (NetherWood w : NetherWood.values()) {
-            Compat.compost(0.65F, Item.getItemFromBlock(BLOCKS.get(w.name + "_fungus")));
-            Compat.compost(0.65F, Item.getItemFromBlock(BLOCKS.get(w.name + "_roots")));
+            Content.COMPOST.add(0.65F, Item.getItemFromBlock(BLOCKS.get(w.name + "_fungus")));
+            Content.COMPOST.add(0.65F, Item.getItemFromBlock(BLOCKS.get(w.name + "_roots")));
         }
-        Compat.compost(0.5F, Item.getItemFromBlock(BLOCKS.get("nether_sprouts")));
-        Compat.compost(0.5F, Item.getItemFromBlock(weepingVines));
-        Compat.compost(0.5F, Item.getItemFromBlock(twistingVines));
-        Compat.compost(0.85F, Item.getItemFromBlock(warpedWartBlock));
-        Compat.compost(0.85F, Item.getItemFromBlock(Blocks.NETHER_WART_BLOCK));
-        Compat.compost(0.65F, Item.getItemFromBlock(shroomlight));
+        Content.COMPOST.add(0.5F, Item.getItemFromBlock(BLOCKS.get("nether_sprouts")));
+        Content.COMPOST.add(0.5F, Item.getItemFromBlock(weepingVines));
+        Content.COMPOST.add(0.5F, Item.getItemFromBlock(twistingVines));
+        Content.COMPOST.add(0.85F, Item.getItemFromBlock(warpedWartBlock));
+        Content.COMPOST.add(0.85F, Item.getItemFromBlock(Blocks.NETHER_WART_BLOCK));
+        Content.COMPOST.add(0.65F, Item.getItemFromBlock(shroomlight));
     }
 
     private static <B extends Block> B add(IForgeRegistry<Block> r, String name, B block, String tool, boolean item) {

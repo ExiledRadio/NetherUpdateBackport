@@ -1,5 +1,6 @@
 package com.exiledradio.netherupdatebackport;
 
+import com.exiledradio.netherupdatebackport.common.Content;
 import com.exiledradio.netherupdatebackport.network.NetworkHandler;
 
 import net.minecraftforge.fml.common.Mod;
@@ -38,7 +39,7 @@ import org.apache.logging.log4j.Logger;
         // ahead of this mod's it turned this mod's planks into oak trapdoors instead of their own.
         // Newer releases, read by Forge's update check and Backport Core's settings screen.
         updateJSON = "https://raw.githubusercontent.com/ExiledRadio/BackportCore/main/updates/netherupdatebackport.json",
-        dependencies = "required-after:backportcore@[1.5.1,);before:quark"
+        dependencies = "required-after:backportcore@[1.6.0,);before:quark"
 )
 public final class NetherUpdateBackport {
 
@@ -96,7 +97,7 @@ public final class NetherUpdateBackport {
 
     @Mod.EventHandler
     public void init(FMLInitializationEvent event) {
-        com.exiledradio.netherupdatebackport.common.Compat.init();
+        Content.COMPOST.handOver();
         com.exiledradio.netherupdatebackport.common.Smelting.init();
         com.exiledradio.netherupdatebackport.blocks.BlocksContent.init();
         com.exiledradio.netherupdatebackport.netherite.NetheriteContent.init();
