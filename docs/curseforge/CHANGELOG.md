@@ -1,3 +1,7 @@
+# 1.2.2
+
+*   **Dynamic Trees**: with Dynamic Trees - Backport 1.2.0, the huge crimson and warped fungi in the forests and from bone meal are dynamic fungi, the same fungi in the same places. Without it they stay as they were.
+
 # 1.2.1
 
 *   **Biomes O' Plenty's nether biomes and the 1.16 nether biomes generate together** in new worlds. Corrupted sands, undergarden, visceral heap, phantasmagoric inferno and fungi forest appear in regions of their own, as Biomes O' Plenty places its nether biomes in newer versions, and keep their own blocks, decoration and mobs. Only Biomes O' Plenty is tested; another mod that replaces the nether gets its nether biomes placed the same way. The `otherMods` setting can keep only the 1.16 biomes (`OURS`) or only the other mod's nether (`THEIRS`). It replaces `overrideOtherMods`; `overrideOtherMods=true` becomes `OURS`.

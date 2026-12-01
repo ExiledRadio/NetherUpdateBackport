@@ -79,6 +79,28 @@ public final class FungusContent {
 
     static final SoundEvent STRIP = Sounds.event("item.axe.strip");
 
+    /**
+     * The block a world check treats this one as: a leaves block another mod grows in a wart block's place (Dynamic
+     * Trees - Backport's dynamic fungus hats, whose pick-block item is the wart block) counts as that wart block, so
+     * vines hang from it and mobs keep off it as they do from vanilla hats. Any other block is itself.
+     */
+    public static Block wart(net.minecraft.world.World world, net.minecraft.util.math.BlockPos pos, Block block) {
+        if (!(block instanceof net.minecraft.block.BlockLeaves)) {
+            return block;
+        }
+        try {
+            Block stood = Block.getBlockFromItem(block.getItem(world, pos, world.getBlockState(pos)).getItem());
+            return stood == net.minecraft.init.Blocks.NETHER_WART_BLOCK || stood != null && stood == warpedWartBlock ? stood : block;
+        } catch (RuntimeException e) {
+            return block;
+        }
+    }
+
+    /** {@link #wart(net.minecraft.world.World, net.minecraft.util.math.BlockPos, Block)} of the block there. */
+    public static Block wart(net.minecraft.world.World world, net.minecraft.util.math.BlockPos pos) {
+        return wart(world, pos, world.getBlockState(pos).getBlock());
+    }
+
     private FungusContent() {
     }
 

@@ -648,7 +648,7 @@ public abstract class AbstractPiglin extends EntityCreature implements IMob {
     @Override
     public boolean getCanSpawnHere() {
         BlockPos below = new BlockPos(this).down();
-        return this.world.getBlockState(below).getBlock() != Blocks.NETHER_WART_BLOCK
+        return com.exiledradio.netherupdatebackport.fungus.FungusContent.wart(this.world, below) != Blocks.NETHER_WART_BLOCK
                 && this.world.getBlockState(below).canEntitySpawn(this);
     }
 

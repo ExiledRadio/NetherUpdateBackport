@@ -284,8 +284,8 @@ public final class ZombifiedPiglins {
     @SubscribeEvent
     public void checkSpawn(LivingSpawnEvent.CheckSpawn event) {
         if (event.getEntityLiving() instanceof EntityPigZombie
-                && event.getWorld().getBlockState(new BlockPos(event.getX(), event.getY(), event.getZ()).down()).getBlock()
-                == Blocks.NETHER_WART_BLOCK) {
+                && com.exiledradio.netherupdatebackport.fungus.FungusContent.wart(event.getWorld(),
+                        new BlockPos(event.getX(), event.getY(), event.getZ()).down()) == Blocks.NETHER_WART_BLOCK) {
             event.setResult(Event.Result.DENY);
         }
     }

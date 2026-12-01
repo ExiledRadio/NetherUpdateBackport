@@ -168,7 +168,7 @@ public final class NetherDecorator {
                     ranged(r, rand, origin, 10, 128, NetherDecorator::weepingVines);
                 }
                 if (b.crimsonNylium != null) {
-                    multilayer(r, rand, origin, 8, (rr, rd, p) -> HugeFungus.place(rr.world, rd, p, NetherWood.CRIMSON, false));
+                    multilayer(r, rand, origin, 8, (rr, rd, p) -> HugeFungus.grow(rr.world, rd, p, NetherWood.CRIMSON, false));
                     multilayer(r, rand, origin, 6, (rr, rd, p) -> NetherVegetation.place(rr.world, rd, p, NetherVegetation.CRIMSON_FOREST, 8, 4));
                 }
                 break;
@@ -176,7 +176,7 @@ public final class NetherDecorator {
                 defaultMushrooms(r, rand, origin);
                 gravelOre(r, rand, origin);
                 if (b.warpedNylium != null) {
-                    multilayer(r, rand, origin, 8, (rr, rd, p) -> HugeFungus.place(rr.world, rd, p, NetherWood.WARPED, false));
+                    multilayer(r, rand, origin, 8, (rr, rd, p) -> HugeFungus.grow(rr.world, rd, p, NetherWood.WARPED, false));
                     multilayer(r, rand, origin, 5, (rr, rd, p) -> NetherVegetation.place(rr.world, rd, p, NetherVegetation.WARPED_FOREST, 8, 4));
                     multilayer(r, rand, origin, 4, (rr, rd, p) -> NetherVegetation.place(rr.world, rd, p, NetherVegetation.SPROUTS, 8, 4));
                     if (b.twistingVines != null && b.twistingVinesPlant != null) {
@@ -737,7 +737,7 @@ public final class NetherDecorator {
         if (!r.isAir(p)) {
             return true;
         }
-        Block below = r.block(p.down());
+        Block below = com.exiledradio.netherupdatebackport.fungus.FungusContent.wart(r.world, p.down(), r.block(p.down()));
         return below != Blocks.NETHERRACK && below != Owners.ourBlock("warped_nylium") && below != Owners.ourBlock("warped_wart_block");
     }
 
@@ -746,7 +746,7 @@ public final class NetherDecorator {
         if (!r.isAir(pos)) {
             return false;
         }
-        Block above = r.block(pos.up());
+        Block above = com.exiledradio.netherupdatebackport.fungus.FungusContent.wart(r.world, pos.up(), r.block(pos.up()));
         if (above != Blocks.NETHERRACK && above != Blocks.NETHER_WART_BLOCK) {
             return false;
         }
@@ -757,7 +757,7 @@ public final class NetherDecorator {
             if (r.isAir(p)) {
                 int j = 0;
                 for (EnumFacing f : EnumFacing.values()) {
-                    Block n = r.block(p.offset(f));
+                    Block n = com.exiledradio.netherupdatebackport.fungus.FungusContent.wart(r.world, p.offset(f), r.block(p.offset(f)));
                     if (n == Blocks.NETHERRACK || n == Blocks.NETHER_WART_BLOCK) {
                         ++j;
                     }
@@ -773,7 +773,7 @@ public final class NetherDecorator {
         for (int i = 0; i < 100; ++i) {
             BlockPos p = pos.add(rand.nextInt(8) - rand.nextInt(8), rand.nextInt(2) - rand.nextInt(7), rand.nextInt(8) - rand.nextInt(8));
             if (r.isAir(p)) {
-                Block up = r.block(p.up());
+                Block up = com.exiledradio.netherupdatebackport.fungus.FungusContent.wart(r.world, p.up(), r.block(p.up()));
                 if (up == Blocks.NETHERRACK || up == Blocks.NETHER_WART_BLOCK) {
                     int length = 1 + rand.nextInt(8);
                     if (rand.nextInt(6) == 0) {
