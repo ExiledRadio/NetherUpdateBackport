@@ -32,7 +32,7 @@ hanging signs, say) find ours. This mod *uses* these older things and never regi
 | Village & Pillage | Campfire | The soul campfire is our own block, written after the campfire's code pattern (same tile layout, cooking, signal smoke over hay, dousing). When the campfire's owner is installed, its campfire recipes are read so both cook the same things. |
 | Village & Pillage | Lantern, chain-less | Soul lantern is ours; it hangs from our chain. |
 | Village & Pillage | Crossbow | Piglins carry the owner's crossbow when installed; without it, an identical copy of the owner's crossbow (`owned`, Rule 1), so half of them carry crossbows as in vanilla. |
-| Village & Pillage | Composter | 1.16's compostables (fungi, roots, sprouts, vines, wart blocks, shroomlight) through `common/Compat.compost`. |
+| Village & Pillage | Composter | 1.16's compostables (fungi, roots, sprouts, vines, wart blocks, shroomlight) through `Content.COMPOST` (Backport Core's `compat.Composting`). |
 | Village & Pillage | Loom, banner patterns | The Snout (piglin) banner pattern from bastion chests, registered with the owner's pattern list when installed; otherwise the item exists but has no loom. |
 | Village & Pillage | Blue ice | The basalt generator (lava beside blue ice over soul soil) uses the owner's blue ice, or Update Aquatic's copy, looked up through `BlockOwnership.resolve`. |
 | Update Aquatic (`updateaquaticbackport`) | Bubble columns | Soul sand already makes them there; soul soil does not (as 1.16). Nothing to do. |

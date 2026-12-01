@@ -1,5 +1,6 @@
 package com.exiledradio.netherupdatebackport;
 
+import com.exiledradio.netherupdatebackport.common.Content;
 import com.exiledradio.netherupdatebackport.network.NetworkHandler;
 
 import net.minecraftforge.fml.common.Mod;
@@ -96,7 +97,7 @@ public final class NetherUpdateBackport {
 
     @Mod.EventHandler
     public void init(FMLInitializationEvent event) {
-        com.exiledradio.netherupdatebackport.common.Compat.init();
+        Content.COMPOST.handOver();
         com.exiledradio.netherupdatebackport.common.Smelting.init();
         com.exiledradio.netherupdatebackport.blocks.BlocksContent.init();
         com.exiledradio.netherupdatebackport.netherite.NetheriteContent.init();
