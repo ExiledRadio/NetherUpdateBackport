@@ -3,6 +3,7 @@
 *   **Biomes O' Plenty's nether biomes and the 1.16 nether biomes generate together.** Corrupted sands, undergarden, visceral heap, phantasmagoric inferno and fungi forest appear in regions of their own, as Biomes O' Plenty places its nether biomes in newer versions, and keep their own blocks, decoration and mobs. Other mods that replace the nether are handled the same way. The `otherMods` setting can keep only the 1.16 biomes (`OURS`) or only the other mod's nether (`THEIRS`); it replaces `overrideOtherMods`.
 *   Piglins check for the blocks that scare them off twice as fast.
 *   **CraftTweaker**: the soul campfire takes `mods.backport.Campfire` changes. Piglin bartering is a loot table (`netherupdatebackport:gameplay/piglin_bartering`), so LootTweaker changes it.
+*   Basalt generators find Backport Core's blue ice (Backport Core 1.5.1).
 
 Needs Backport Core 1.5.1 or newer.
 

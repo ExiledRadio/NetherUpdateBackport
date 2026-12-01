@@ -90,6 +90,10 @@ public final class Owners {
         return null;
     }
 
-    /** Blue ice for the basalt generator: Village &amp; Pillage's, Update Aquatic's copy, or another mod's. */
-    public static final String[] BLUE_ICE = {VILLAGE_AND_PILLAGE + ":blue_ice", UPDATE_AQUATIC + ":blue_ice", "futuremc:blue_ice"};
+    /**
+     * Blue ice for the basalt generator: Backport Core's (its shared blocks, from Core 1.5.1), an older Village &amp;
+     * Pillage's or Update Aquatic's, or another mod's.
+     */
+    public static final String[] BLUE_ICE = {"backportcore:blue_ice", VILLAGE_AND_PILLAGE + ":blue_ice", UPDATE_AQUATIC + ":blue_ice",
+            "futuremc:blue_ice"};
 }
