@@ -1,3 +1,9 @@
+# 1.3.0
+
+*   The coremod's shared helpers now come from Backport Core 1.6.0 (`AsmUtil`) instead of a copy in this mod. No change in game.
+
+Needs Backport Core 1.6.0 or newer.
+
 # 1.2.1
 
 *   **Biomes O' Plenty's nether biomes and the 1.16 nether biomes generate together** in new worlds. Corrupted sands, undergarden, visceral heap, phantasmagoric inferno and fungi forest appear in regions of their own, as Biomes O' Plenty places its nether biomes in newer versions, and keep their own blocks, decoration and mobs. Only Biomes O' Plenty is tested; another mod that replaces the nether gets its nether biomes placed the same way. The `otherMods` setting can keep only the 1.16 biomes (`OURS`) or only the other mod's nether (`THEIRS`). It replaces `overrideOtherMods`; `overrideOtherMods=true` becomes `OURS`.

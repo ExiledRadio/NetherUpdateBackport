@@ -1,5 +1,6 @@
 package com.exiledradio.netherupdatebackport.asm;
 
+import com.exiledradio.backportcore.asm.AsmUtil;
 import net.minecraft.launchwrapper.IClassTransformer;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.AbstractInsnNode;
@@ -92,12 +93,12 @@ public final class MechanicsTransformer implements IClassTransformer {
     // P5 and P9 ---------------------------------------------------------------------------------------------
 
     private static byte[] livingBase(byte[] bytes) {
-        ClassNode node = Asm.read(bytes);
+        ClassNode node = AsmUtil.read(bytes);
         boolean changed = false;
 
-        MethodNode knock = Asm.method(node, "knockBack", "func_70653_a", "(" + D_ENTITY + "FDD)V");
+        MethodNode knock = AsmUtil.method(node, "knockBack", "func_70653_a", "(" + D_ENTITY + "FDD)V");
         if (knock == null) {
-            Asm.LOG.warn("P5 knockback resistance: {}.knockBack not found; patch skipped.", LIVING_BASE);
+            NetherUpdateCore.LOG.warn("P5 knockback resistance: {}.knockBack not found; patch skipped.", LIVING_BASE);
         } else {
             InsnList body = new InsnList();
             body.add(new VarInsnNode(Opcodes.ALOAD, 0));
@@ -107,20 +108,20 @@ public final class MechanicsTransformer implements IClassTransformer {
             body.add(new VarInsnNode(Opcodes.DLOAD, 5));
             body.add(new MethodInsnNode(Opcodes.INVOKESTATIC, HOOKS, "knockBack", "(" + D_LIVING_BASE + D_ENTITY + "FDD)V", false));
             body.add(new InsnNode(Opcodes.RETURN));
-            if (Asm.guardAtHead(node, knock, HOOKS, "knockbackActive", body)) {
+            if (AsmUtil.guardAtHead(node, knock, HOOKS, "knockbackActive", body)) {
                 appliedP5 = true;
                 changed = true;
-                Asm.LOG.info("P5 knockback resistance: patched {}.knockBack.", LIVING_BASE);
+                NetherUpdateCore.LOG.info("P5 knockback resistance: patched {}.knockBack.", LIVING_BASE);
             } else {
-                Asm.LOG.warn("P5 knockback resistance: {}.knockBack starts on a frame; patch skipped.", LIVING_BASE);
+                NetherUpdateCore.LOG.warn("P5 knockback resistance: {}.knockBack starts on a frame; patch skipped.", LIVING_BASE);
             }
         }
 
-        MethodNode totem = Asm.method(node, "checkTotemDeathProtection", "func_190628_d", "(Lnet/minecraft/util/DamageSource;)Z");
+        MethodNode totem = AsmUtil.method(node, "checkTotemDeathProtection", "func_190628_d", "(Lnet/minecraft/util/DamageSource;)Z");
         List<MethodInsnNode> states = totem == null ? new ArrayList<MethodInsnNode>()
                 : calls(totem, "net/minecraft/world/World", "setEntityState", "func_72960_a", "(" + D_ENTITY + "B)V");
         if (states.size() != 1) {
-            Asm.LOG.warn("P9 totem fire resistance: {}.checkTotemDeathProtection not of the expected shape; patch skipped.", LIVING_BASE);
+            NetherUpdateCore.LOG.warn("P9 totem fire resistance: {}.checkTotemDeathProtection not of the expected shape; patch skipped.", LIVING_BASE);
         } else {
             InsnList call = new InsnList();
             call.add(new VarInsnNode(Opcodes.ALOAD, 0));
@@ -129,36 +130,36 @@ public final class MechanicsTransformer implements IClassTransformer {
             totem.instructions.insert(states.get(0), call);
             appliedP9 = true;
             changed = true;
-            Asm.LOG.info("P9 totem fire resistance: patched {}.checkTotemDeathProtection.", LIVING_BASE);
+            NetherUpdateCore.LOG.info("P9 totem fire resistance: patched {}.checkTotemDeathProtection.", LIVING_BASE);
         }
-        return changed ? Asm.write(node) : bytes;
+        return changed ? AsmUtil.write(node) : bytes;
     }
 
     // P6 ----------------------------------------------------------------------------------------------------
 
     private static byte[] orb(byte[] bytes) {
-        ClassNode node = Asm.read(bytes);
-        MethodNode m = Asm.method(node, "onCollideWithPlayer", "func_70100_b_", "(Lnet/minecraft/entity/player/EntityPlayer;)V");
+        ClassNode node = AsmUtil.read(bytes);
+        MethodNode m = AsmUtil.method(node, "onCollideWithPlayer", "func_70100_b_", "(Lnet/minecraft/entity/player/EntityPlayer;)V");
         String desc = "(Lnet/minecraft/enchantment/Enchantment;" + D_LIVING_BASE + ")Lnet/minecraft/item/ItemStack;";
         List<MethodInsnNode> found = m == null ? new ArrayList<MethodInsnNode>()
                 : calls(m, "net/minecraft/enchantment/EnchantmentHelper", "getEnchantedItem", "func_92099_a", desc);
         if (found.size() != 1) {
-            Asm.LOG.warn("P6 mending: {}.onCollideWithPlayer calls getEnchantedItem {} times, not once; patch skipped.", ORB, found.size());
+            NetherUpdateCore.LOG.warn("P6 mending: {}.onCollideWithPlayer calls getEnchantedItem {} times, not once; patch skipped.", ORB, found.size());
             return bytes;
         }
         MethodInsnNode call = found.get(0);
         call.owner = HOOKS;
         call.name = "mendingItem";
         appliedP6 = true;
-        Asm.LOG.info("P6 mending: patched {}.onCollideWithPlayer.", ORB);
-        return Asm.write(node);
+        NetherUpdateCore.LOG.info("P6 mending: patched {}.onCollideWithPlayer.", ORB);
+        return AsmUtil.write(node);
     }
 
     // P7 ----------------------------------------------------------------------------------------------------
 
     private static byte[] teleporter(byte[] bytes) {
-        ClassNode node = Asm.read(bytes);
-        MethodNode m = Asm.method(node, "placeInExistingPortal", "func_180620_b", "(" + D_ENTITY + "F)Z");
+        ClassNode node = AsmUtil.read(bytes);
+        MethodNode m = AsmUtil.method(node, "placeInExistingPortal", "func_180620_b", "(" + D_ENTITY + "F)Z");
         FieldNode world = null;
         for (FieldNode f : node.fields) {
             if (("world".equals(f.name) || "field_85192_a".equals(f.name)) && "Lnet/minecraft/world/WorldServer;".equals(f.desc)) {
@@ -166,7 +167,7 @@ public final class MechanicsTransformer implements IClassTransformer {
             }
         }
         if (m == null || world == null) {
-            Asm.LOG.warn("P7 portal search radius: {}.placeInExistingPortal or its world not found; patch skipped.", TELEPORTER);
+            NetherUpdateCore.LOG.warn("P7 portal search radius: {}.placeInExistingPortal or its world not found; patch skipped.", TELEPORTER);
             return bytes;
         }
         List<IntInsnNode> plus = new ArrayList<IntInsnNode>();
@@ -182,7 +183,7 @@ public final class MechanicsTransformer implements IClassTransformer {
             }
         }
         if (plus.size() != 3 || minus.size() != 2) {
-            Asm.LOG.warn("P7 portal search radius: {}.placeInExistingPortal has {} x 128 and {} x -128, not 3 and 2; patch skipped.",
+            NetherUpdateCore.LOG.warn("P7 portal search radius: {}.placeInExistingPortal has {} x 128 and {} x -128, not 3 and 2; patch skipped.",
                     TELEPORTER, plus.size(), minus.size());
             return bytes;
         }
@@ -197,8 +198,8 @@ public final class MechanicsTransformer implements IClassTransformer {
             m.instructions.remove(push);
         }
         appliedP7 = true;
-        Asm.LOG.info("P7 portal search radius: patched {}.placeInExistingPortal.", TELEPORTER);
-        return Asm.write(node);
+        NetherUpdateCore.LOG.info("P7 portal search radius: patched {}.placeInExistingPortal.", TELEPORTER);
+        return AsmUtil.write(node);
     }
 
     private static InsnList radius(String owner, FieldNode world) {
@@ -212,13 +213,13 @@ public final class MechanicsTransformer implements IClassTransformer {
     // P8 ----------------------------------------------------------------------------------------------------
 
     private static byte[] entity(byte[] bytes) {
-        ClassNode node = Asm.read(bytes);
-        MethodNode m = Asm.method(node, "onEntityUpdate", "func_70030_z", "()V");
+        ClassNode node = AsmUtil.read(bytes);
+        MethodNode m = AsmUtil.method(node, "onEntityUpdate", "func_70030_z", "()V");
         List<MethodInsnNode> found = m == null ? new ArrayList<MethodInsnNode>()
                 : calls(m, node.name, "handleWaterMovement", "func_70072_I", "()Z");
         AbstractInsnNode pop = found.size() == 1 ? next(found.get(0)) : null;
         if (pop == null || pop.getOpcode() != Opcodes.POP) {
-            Asm.LOG.warn("P8 lava pushes: {}.onEntityUpdate not of the expected shape; patch skipped.", ENTITY);
+            NetherUpdateCore.LOG.warn("P8 lava pushes: {}.onEntityUpdate not of the expected shape; patch skipped.", ENTITY);
             return bytes;
         }
         InsnList call = new InsnList();
@@ -226,17 +227,17 @@ public final class MechanicsTransformer implements IClassTransformer {
         call.add(new MethodInsnNode(Opcodes.INVOKESTATIC, HOOKS, "lavaPush", "(" + D_ENTITY + ")V", false));
         m.instructions.insert(pop, call);
         appliedP8 = true;
-        Asm.LOG.info("P8 lava pushes: patched {}.onEntityUpdate.", ENTITY);
-        return Asm.write(node);
+        NetherUpdateCore.LOG.info("P8 lava pushes: patched {}.onEntityUpdate.", ENTITY);
+        return AsmUtil.write(node);
     }
 
     // P10 ---------------------------------------------------------------------------------------------------
 
     private static byte[] living(byte[] bytes) {
-        ClassNode node = Asm.read(bytes);
-        MethodNode m = Asm.method(node, "despawnEntity", "func_70623_bb", "()V");
+        ClassNode node = AsmUtil.read(bytes);
+        MethodNode m = AsmUtil.method(node, "despawnEntity", "func_70623_bb", "()V");
         if (m == null) {
-            Asm.LOG.warn("P10 riders stay: {}.despawnEntity not found; patch skipped.", LIVING);
+            NetherUpdateCore.LOG.warn("P10 riders stay: {}.despawnEntity not found; patch skipped.", LIVING);
             return bytes;
         }
         InsnList test = new InsnList();
@@ -244,21 +245,21 @@ public final class MechanicsTransformer implements IClassTransformer {
         test.add(new MethodInsnNode(Opcodes.INVOKESTATIC, HOOKS, "keepRider", "(Lnet/minecraft/entity/EntityLiving;)Z", false));
         InsnList body = new InsnList();
         body.add(new InsnNode(Opcodes.RETURN));
-        if (!Asm.ifAtHead(node, m, test, body)) {
-            Asm.LOG.warn("P10 riders stay: {}.despawnEntity starts on a frame; patch skipped.", LIVING);
+        if (!AsmUtil.ifAtHead(node, m, test, body)) {
+            NetherUpdateCore.LOG.warn("P10 riders stay: {}.despawnEntity starts on a frame; patch skipped.", LIVING);
             return bytes;
         }
         appliedP10 = true;
-        Asm.LOG.info("P10 riders stay: patched {}.despawnEntity.", LIVING);
-        return Asm.write(node);
+        NetherUpdateCore.LOG.info("P10 riders stay: patched {}.despawnEntity.", LIVING);
+        return AsmUtil.write(node);
     }
 
     // P11 ---------------------------------------------------------------------------------------------------
 
     private static byte[] wire(byte[] bytes) {
-        ClassNode node = Asm.read(bytes);
-        MethodNode weak = Asm.method(node, "getWeakPower", "func_180656_a", "(" + D_STATE + D_ACCESS + D_POS + D_FACING + ")I");
-        MethodNode actual = Asm.method(node, "getActualState", "func_176221_a", "(" + D_STATE + D_ACCESS + D_POS + ")" + D_STATE);
+        ClassNode node = AsmUtil.read(bytes);
+        MethodNode weak = AsmUtil.method(node, "getWeakPower", "func_180656_a", "(" + D_STATE + D_ACCESS + D_POS + D_FACING + ")I");
+        MethodNode actual = AsmUtil.method(node, "getActualState", "func_176221_a", "(" + D_STATE + D_ACCESS + D_POS + ")" + D_STATE);
         List<AbstractInsnNode> returns = new ArrayList<AbstractInsnNode>();
         if (actual != null) {
             for (AbstractInsnNode i = actual.instructions.getFirst(); i != null; i = i.getNext()) {
@@ -268,7 +269,7 @@ public final class MechanicsTransformer implements IClassTransformer {
             }
         }
         if (weak == null || actual == null || returns.size() != 1) {
-            Asm.LOG.warn("P11 redstone dot and cross: {}.getWeakPower or getActualState not of the expected shape; patch skipped.", WIRE);
+            NetherUpdateCore.LOG.warn("P11 redstone dot and cross: {}.getWeakPower or getActualState not of the expected shape; patch skipped.", WIRE);
             return bytes;
         }
         InsnList body = new InsnList();
@@ -280,8 +281,8 @@ public final class MechanicsTransformer implements IClassTransformer {
         body.add(new MethodInsnNode(Opcodes.INVOKESTATIC, HOOKS, "weakPower",
                 "(Lnet/minecraft/block/BlockRedstoneWire;" + D_STATE + D_ACCESS + D_POS + D_FACING + ")I", false));
         body.add(new InsnNode(Opcodes.IRETURN));
-        if (!Asm.guardAtHead(node, weak, HOOKS, "redstoneActive", body)) {
-            Asm.LOG.warn("P11 redstone dot and cross: {}.getWeakPower starts on a frame; patch skipped.", WIRE);
+        if (!AsmUtil.guardAtHead(node, weak, HOOKS, "redstoneActive", body)) {
+            NetherUpdateCore.LOG.warn("P11 redstone dot and cross: {}.getWeakPower starts on a frame; patch skipped.", WIRE);
             return bytes;
         }
         InsnList pass = new InsnList();
@@ -290,8 +291,8 @@ public final class MechanicsTransformer implements IClassTransformer {
         pass.add(new MethodInsnNode(Opcodes.INVOKESTATIC, HOOKS, "actualState", "(" + D_STATE + D_ACCESS + D_POS + ")" + D_STATE, false));
         actual.instructions.insertBefore(returns.get(0), pass);
         appliedP11 = true;
-        Asm.LOG.info("P11 redstone dot and cross: patched {}.", WIRE);
-        return Asm.write(node);
+        NetherUpdateCore.LOG.info("P11 redstone dot and cross: patched {}.", WIRE);
+        return AsmUtil.write(node);
     }
 
     // -------------------------------------------------------------------------------------------------------

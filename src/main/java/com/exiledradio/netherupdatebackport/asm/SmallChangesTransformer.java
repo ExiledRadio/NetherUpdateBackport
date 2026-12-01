@@ -1,5 +1,6 @@
 package com.exiledradio.netherupdatebackport.asm;
 
+import com.exiledradio.backportcore.asm.AsmUtil;
 import net.minecraft.launchwrapper.IClassTransformer;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.AbstractInsnNode;
@@ -139,10 +140,10 @@ public final class SmallChangesTransformer implements IClassTransformer {
     // P12 ---------------------------------------------------------------------------------------------------
 
     private static byte[] skull(byte[] bytes) {
-        ClassNode node = Asm.read(bytes);
+        ClassNode node = AsmUtil.read(bytes);
         int found = 0;
         for (String[] names : new String[][] {{"getWitherBasePattern", "func_176414_j"}, {"getWitherPattern", "func_176416_l"}}) {
-            MethodNode m = Asm.method(node, names[0], names[1], "()Lnet/minecraft/block/state/pattern/BlockPattern;");
+            MethodNode m = AsmUtil.method(node, names[0], names[1], "()Lnet/minecraft/block/state/pattern/BlockPattern;");
             if (m == null) {
                 continue;
             }
@@ -162,23 +163,23 @@ public final class SmallChangesTransformer implements IClassTransformer {
             }
         }
         if (found != 2) {
-            Asm.LOG.warn("P12 withers on soul soil: found {} soul sand matchers in BlockSkull, not 2; patch skipped.", found);
+            NetherUpdateCore.LOG.warn("P12 withers on soul soil: found {} soul sand matchers in BlockSkull, not 2; patch skipped.", found);
             return bytes;
         }
         appliedP12 = true;
-        Asm.LOG.info("P12 withers on soul soil: patched BlockSkull.");
-        return Asm.write(node);
+        NetherUpdateCore.LOG.info("P12 withers on soul soil: patched BlockSkull.");
+        return AsmUtil.write(node);
     }
 
     // P13 ---------------------------------------------------------------------------------------------------
 
     private static byte[] walkNodes(byte[] bytes) {
-        ClassNode node = Asm.read(bytes);
-        MethodNode m = Asm.method(node, "checkNeighborBlocks", "func_193578_a",
+        ClassNode node = AsmUtil.read(bytes);
+        MethodNode m = AsmUtil.method(node, "checkNeighborBlocks", "func_193578_a",
                 "(" + D_ACCESS + "IIILnet/minecraft/pathfinding/PathNodeType;)Lnet/minecraft/pathfinding/PathNodeType;");
         List<AbstractInsnNode> returns = m == null ? new ArrayList<AbstractInsnNode>() : opcodes(m, Opcodes.ARETURN);
         if (returns.size() != 1) {
-            Asm.LOG.warn("P13 mobs avoid magma: WalkNodeProcessor.checkNeighborBlocks not of the expected shape; patch skipped.");
+            NetherUpdateCore.LOG.warn("P13 mobs avoid magma: WalkNodeProcessor.checkNeighborBlocks not of the expected shape; patch skipped.");
             return bytes;
         }
         InsnList call = new InsnList();
@@ -190,16 +191,16 @@ public final class SmallChangesTransformer implements IClassTransformer {
                 "(Lnet/minecraft/pathfinding/PathNodeType;" + D_ACCESS + "III)Lnet/minecraft/pathfinding/PathNodeType;", false));
         m.instructions.insertBefore(returns.get(0), call);
         appliedP13 = true;
-        Asm.LOG.info("P13 mobs avoid magma: patched WalkNodeProcessor.checkNeighborBlocks.");
-        return Asm.write(node);
+        NetherUpdateCore.LOG.info("P13 mobs avoid magma: patched WalkNodeProcessor.checkNeighborBlocks.");
+        return AsmUtil.write(node);
     }
 
     // P14 ---------------------------------------------------------------------------------------------------
 
     /** The enum constant whose test is {@code item instanceof ItemTool} is DIGGER; the others are left alone. */
     private static byte[] enchantmentType(String name, byte[] bytes) {
-        ClassNode node = Asm.read(bytes);
-        MethodNode m = Asm.method(node, "canEnchantItem", "func_77557_a", "(Lnet/minecraft/item/Item;)Z");
+        ClassNode node = AsmUtil.read(bytes);
+        MethodNode m = AsmUtil.method(node, "canEnchantItem", "func_77557_a", "(Lnet/minecraft/item/Item;)Z");
         if (m == null) {
             return bytes;
         }
@@ -215,13 +216,13 @@ public final class SmallChangesTransformer implements IClassTransformer {
         InsnList test = new InsnList();
         test.add(new VarInsnNode(Opcodes.ALOAD, 1));
         test.add(new MethodInsnNode(Opcodes.INVOKESTATIC, HOOKS, "hoeDigger", "(Lnet/minecraft/item/Item;)Z", false));
-        if (!Asm.ifAtHead(node, m, test, returnTrue())) {
-            Asm.LOG.warn("P14 hoe enchantments: {}.canEnchantItem starts on a frame; patch skipped.", name);
+        if (!AsmUtil.ifAtHead(node, m, test, returnTrue())) {
+            NetherUpdateCore.LOG.warn("P14 hoe enchantments: {}.canEnchantItem starts on a frame; patch skipped.", name);
             return bytes;
         }
         appliedP14 = true;
-        Asm.LOG.info("P14 hoe enchantments: patched {} (DIGGER).", name);
-        return Asm.write(node);
+        NetherUpdateCore.LOG.info("P14 hoe enchantments: patched {} (DIGGER).", name);
+        return AsmUtil.write(node);
     }
 
     /**
@@ -230,15 +231,15 @@ public final class SmallChangesTransformer implements IClassTransformer {
      * {@code onItemUse} shows the environment to be.
      */
     private static byte[] hoe(byte[] bytes) {
-        ClassNode node = Asm.read(bytes);
+        ClassNode node = AsmUtil.read(bytes);
         MethodNode use = null;
         for (MethodNode m : node.methods) {
             if (("onItemUse".equals(m.name) || "func_180614_a".equals(m.name)) && m.desc.endsWith(")Lnet/minecraft/util/EnumActionResult;")) {
                 use = m;
             }
         }
-        if (use == null || Asm.method(node, "getItemEnchantability", "func_77619_b", "()I") != null) {
-            Asm.LOG.warn("P14 hoe enchantments: ItemHoe has no onItemUse or already an enchantability; enchantability skipped.");
+        if (use == null || AsmUtil.method(node, "getItemEnchantability", "func_77619_b", "()I") != null) {
+            NetherUpdateCore.LOG.warn("P14 hoe enchantments: ItemHoe has no onItemUse or already an enchantability; enchantability skipped.");
             return bytes;
         }
         String name = use.name.startsWith("func_") ? "func_77619_b" : "getItemEnchantability";
@@ -250,39 +251,39 @@ public final class SmallChangesTransformer implements IClassTransformer {
         m.maxLocals = 1;
         node.methods.add(m);
         appliedP14Hoe = true;
-        Asm.LOG.info("P14 hoe enchantments: added ItemHoe.{}.", name);
-        return Asm.write(node);
+        NetherUpdateCore.LOG.info("P14 hoe enchantments: added ItemHoe.{}.", name);
+        return AsmUtil.write(node);
     }
 
     // P15 ---------------------------------------------------------------------------------------------------
 
     private static byte[] enchantment(byte[] bytes) {
-        ClassNode node = Asm.read(bytes);
-        MethodNode m = Asm.method(node, "canApply", "func_92089_a", "(" + D_STACK + ")Z");
+        ClassNode node = AsmUtil.read(bytes);
+        MethodNode m = AsmUtil.method(node, "canApply", "func_92089_a", "(" + D_STACK + ")Z");
         InsnList test = new InsnList();
         test.add(new VarInsnNode(Opcodes.ALOAD, 0));
         test.add(new VarInsnNode(Opcodes.ALOAD, 1));
         test.add(new MethodInsnNode(Opcodes.INVOKESTATIC, HOOKS, "vanishingCompass",
                 "(Lnet/minecraft/enchantment/Enchantment;" + D_STACK + ")Z", false));
-        if (m == null || !Asm.ifAtHead(node, m, test, returnTrue())) {
-            Asm.LOG.warn("P15 compass Curse of Vanishing: Enchantment.canApply not of the expected shape; patch skipped.");
+        if (m == null || !AsmUtil.ifAtHead(node, m, test, returnTrue())) {
+            NetherUpdateCore.LOG.warn("P15 compass Curse of Vanishing: Enchantment.canApply not of the expected shape; patch skipped.");
             return bytes;
         }
         appliedP15 = true;
-        Asm.LOG.info("P15 compass Curse of Vanishing: patched Enchantment.canApply.");
-        return Asm.write(node);
+        NetherUpdateCore.LOG.info("P15 compass Curse of Vanishing: patched Enchantment.canApply.");
+        return AsmUtil.write(node);
     }
 
     // P16 ---------------------------------------------------------------------------------------------------
 
     private static byte[] parrot(byte[] bytes) {
-        ClassNode node = Asm.read(bytes);
-        MethodNode living = Asm.method(node, "onLivingUpdate", "func_70636_d", "()V");
-        MethodNode ambient = Asm.method(node, "playAmbientSound", "func_192005_a", "(" + D_WORLD + D_ENTITY + ")V");
+        ClassNode node = AsmUtil.read(bytes);
+        MethodNode living = AsmUtil.method(node, "onLivingUpdate", "func_70636_d", "()V");
+        MethodNode ambient = AsmUtil.method(node, "playAmbientSound", "func_192005_a", "(" + D_WORLD + D_ENTITY + ")V");
         List<MethodInsnNode> mimics = living == null ? new ArrayList<MethodInsnNode>()
                 : calls(living, node.name, "playMimicSound", "func_192006_b", "(" + D_WORLD + D_ENTITY + ")Z");
         if (ambient == null || mimics.size() != 1) {
-            Asm.LOG.warn("P16 parrot imitation: EntityParrot not of the expected shape; patch skipped.");
+            NetherUpdateCore.LOG.warn("P16 parrot imitation: EntityParrot not of the expected shape; patch skipped.");
             return bytes;
         }
         InsnList body = new InsnList();
@@ -290,81 +291,81 @@ public final class SmallChangesTransformer implements IClassTransformer {
         body.add(new VarInsnNode(Opcodes.ALOAD, 1));
         body.add(new MethodInsnNode(Opcodes.INVOKESTATIC, HOOKS, "shoulderParrot", "(" + D_WORLD + D_ENTITY + ")V", false));
         body.add(new InsnNode(Opcodes.RETURN));
-        if (!Asm.guardAtHead(node, ambient, HOOKS, "parrotActive", body)) {
-            Asm.LOG.warn("P16 parrot imitation: EntityParrot.playAmbientSound starts on a frame; patch skipped.");
+        if (!AsmUtil.guardAtHead(node, ambient, HOOKS, "parrotActive", body)) {
+            NetherUpdateCore.LOG.warn("P16 parrot imitation: EntityParrot.playAmbientSound starts on a frame; patch skipped.");
             return bytes;
         }
         MethodInsnNode call = mimics.get(0);
         call.owner = HOOKS;
         call.name = "parrotTick";
         appliedP16 = true;
-        Asm.LOG.info("P16 parrot imitation: patched EntityParrot.");
-        return Asm.write(node);
+        NetherUpdateCore.LOG.info("P16 parrot imitation: patched EntityParrot.");
+        return AsmUtil.write(node);
     }
 
     // P17 ---------------------------------------------------------------------------------------------------
 
     private static byte[] potion(byte[] bytes) {
-        ClassNode node = Asm.read(bytes);
-        MethodNode m = Asm.method(node, "isWaterSensitiveEntity", "func_190544_c", "(Lnet/minecraft/entity/EntityLivingBase;)Z");
+        ClassNode node = AsmUtil.read(bytes);
+        MethodNode m = AsmUtil.method(node, "isWaterSensitiveEntity", "func_190544_c", "(Lnet/minecraft/entity/EntityLivingBase;)Z");
         InsnList test = new InsnList();
         test.add(new VarInsnNode(Opcodes.ALOAD, 0));
         test.add(new MethodInsnNode(Opcodes.INVOKESTATIC, HOOKS, "waterSensitive", "(Lnet/minecraft/entity/EntityLivingBase;)Z", false));
-        if (m == null || !Asm.ifAtHead(node, m, test, returnTrue())) {
-            Asm.LOG.warn("P17 snow golems and water bottles: EntityPotion.isWaterSensitiveEntity not of the expected shape; patch skipped.");
+        if (m == null || !AsmUtil.ifAtHead(node, m, test, returnTrue())) {
+            NetherUpdateCore.LOG.warn("P17 snow golems and water bottles: EntityPotion.isWaterSensitiveEntity not of the expected shape; patch skipped.");
             return bytes;
         }
         appliedP17 = true;
-        Asm.LOG.info("P17 snow golems and water bottles: patched EntityPotion.");
-        return Asm.write(node);
+        NetherUpdateCore.LOG.info("P17 snow golems and water bottles: patched EntityPotion.");
+        return AsmUtil.write(node);
     }
 
     // P18 ---------------------------------------------------------------------------------------------------
 
     private static byte[] horse(byte[] bytes) {
-        ClassNode node = Asm.read(bytes);
-        MethodNode m = Asm.method(node, "canBeLeashedTo", "func_184652_a", "(Lnet/minecraft/entity/player/EntityPlayer;)Z");
+        ClassNode node = AsmUtil.read(bytes);
+        MethodNode m = AsmUtil.method(node, "canBeLeashedTo", "func_184652_a", "(Lnet/minecraft/entity/player/EntityPlayer;)Z");
         InsnList body = new InsnList();
         body.add(new VarInsnNode(Opcodes.ALOAD, 0));
         body.add(new MethodInsnNode(Opcodes.INVOKESTATIC, HOOKS, "canLeash", "(Lnet/minecraft/entity/passive/AbstractHorse;)Z", false));
         body.add(new InsnNode(Opcodes.IRETURN));
-        if (m == null || !Asm.guardAtHead(node, m, HOOKS, "leashActive", body)) {
-            Asm.LOG.warn("P18 undead horse leash: AbstractHorse.canBeLeashedTo not of the expected shape; patch skipped.");
+        if (m == null || !AsmUtil.guardAtHead(node, m, HOOKS, "leashActive", body)) {
+            NetherUpdateCore.LOG.warn("P18 undead horse leash: AbstractHorse.canBeLeashedTo not of the expected shape; patch skipped.");
             return bytes;
         }
         appliedP18 = true;
-        Asm.LOG.info("P18 undead horse leash: patched AbstractHorse.canBeLeashedTo.");
-        return Asm.write(node);
+        NetherUpdateCore.LOG.info("P18 undead horse leash: patched AbstractHorse.canBeLeashedTo.");
+        return AsmUtil.write(node);
     }
 
     // P19 ---------------------------------------------------------------------------------------------------
 
     private static byte[] wall(byte[] bytes) {
-        ClassNode node = Asm.read(bytes);
-        MethodNode m = Asm.method(node, "canConnectTo", "func_176253_e", "(" + D_ACCESS + D_POS + D_FACING + ")Z");
+        ClassNode node = AsmUtil.read(bytes);
+        MethodNode m = AsmUtil.method(node, "canConnectTo", "func_176253_e", "(" + D_ACCESS + D_POS + D_FACING + ")Z");
         InsnList test = new InsnList();
         test.add(new VarInsnNode(Opcodes.ALOAD, 1));
         test.add(new VarInsnNode(Opcodes.ALOAD, 2));
         test.add(new MethodInsnNode(Opcodes.INVOKESTATIC, HOOKS, "wallToPane", "(" + D_ACCESS + D_POS + ")Z", false));
-        if (m == null || !Asm.ifAtHead(node, m, test, returnTrue())) {
-            Asm.LOG.warn("P19 walls and panes: BlockWall.canConnectTo not of the expected shape; patch skipped.");
+        if (m == null || !AsmUtil.ifAtHead(node, m, test, returnTrue())) {
+            NetherUpdateCore.LOG.warn("P19 walls and panes: BlockWall.canConnectTo not of the expected shape; patch skipped.");
             return bytes;
         }
         appliedP19 = true;
-        Asm.LOG.info("P19 walls and panes: patched BlockWall.canConnectTo.");
-        return Asm.write(node);
+        NetherUpdateCore.LOG.info("P19 walls and panes: patched BlockWall.canConnectTo.");
+        return AsmUtil.write(node);
     }
 
     // P20 ---------------------------------------------------------------------------------------------------
 
     private static byte[] furnace(byte[] bytes) {
-        ClassNode node = Asm.read(bytes);
-        MethodNode m = Asm.method(node, "breakBlock", "func_180663_b", "(" + D_WORLD + D_POS + D_STATE + ")V");
+        ClassNode node = AsmUtil.read(bytes);
+        MethodNode m = AsmUtil.method(node, "breakBlock", "func_180663_b", "(" + D_WORLD + D_POS + D_STATE + ")V");
         List<MethodInsnNode> drops = m == null ? new ArrayList<MethodInsnNode>()
                 : calls(m, "net/minecraft/inventory/InventoryHelper", "dropInventoryItems", "func_180175_a",
                 "(" + D_WORLD + D_POS + "Lnet/minecraft/inventory/IInventory;)V");
         if (drops.size() != 1) {
-            Asm.LOG.warn("P20 furnace XP: BlockFurnace.breakBlock not of the expected shape; patch skipped.");
+            NetherUpdateCore.LOG.warn("P20 furnace XP: BlockFurnace.breakBlock not of the expected shape; patch skipped.");
             return bytes;
         }
         // Before the items drop (they are still in the furnace then), inside vanilla's !keepInventory branch.
@@ -377,13 +378,13 @@ public final class SmallChangesTransformer implements IClassTransformer {
         call.add(new VarInsnNode(Opcodes.ALOAD, 2));
         call.add(new MethodInsnNode(Opcodes.INVOKESTATIC, HOOKS, "furnaceBroken", "(" + D_WORLD + D_POS + ")V", false));
         if (!(start instanceof VarInsnNode) || ((VarInsnNode) start).var != 1) {
-            Asm.LOG.warn("P20 furnace XP: BlockFurnace.breakBlock's drop does not start with the world; patch skipped.");
+            NetherUpdateCore.LOG.warn("P20 furnace XP: BlockFurnace.breakBlock's drop does not start with the world; patch skipped.");
             return bytes;
         }
         m.instructions.insertBefore(start, call);
         appliedP20 = true;
-        Asm.LOG.info("P20 furnace XP: patched BlockFurnace.breakBlock.");
-        return Asm.write(node);
+        NetherUpdateCore.LOG.info("P20 furnace XP: patched BlockFurnace.breakBlock.");
+        return AsmUtil.write(node);
     }
 
     // P21 ---------------------------------------------------------------------------------------------------
@@ -393,10 +394,10 @@ public final class SmallChangesTransformer implements IClassTransformer {
      * environment to be (MCP or SRG).
      */
     private static byte[] suffocation(String name, byte[] bytes) {
-        ClassNode node = Asm.read(bytes);
-        MethodNode full = Asm.method(node, "isFullCube", "func_149686_d", "(" + D_STATE + ")Z");
-        if (full == null || Asm.method(node, "causesSuffocation", "func_176214_u", "(" + D_STATE + ")Z") != null) {
-            Asm.LOG.warn("P21 suffocation: {} has no isFullCube or already a causesSuffocation; patch skipped.", name);
+        ClassNode node = AsmUtil.read(bytes);
+        MethodNode full = AsmUtil.method(node, "isFullCube", "func_149686_d", "(" + D_STATE + ")Z");
+        if (full == null || AsmUtil.method(node, "causesSuffocation", "func_176214_u", "(" + D_STATE + ")Z") != null) {
+            NetherUpdateCore.LOG.warn("P21 suffocation: {} has no isFullCube or already a causesSuffocation; patch skipped.", name);
             return bytes;
         }
         String method = full.name.startsWith("func_") ? "func_176214_u" : "causesSuffocation";
@@ -407,38 +408,38 @@ public final class SmallChangesTransformer implements IClassTransformer {
         m.maxLocals = 2;
         node.methods.add(m);
         appliedP21++;
-        Asm.LOG.info("P21 suffocation: added {}.{}.", name, method);
-        return Asm.write(node);
+        NetherUpdateCore.LOG.info("P21 suffocation: added {}.{}.", name, method);
+        return AsmUtil.write(node);
     }
 
     // P22 ---------------------------------------------------------------------------------------------------
 
     private static byte[] ghast(byte[] bytes) {
-        ClassNode node = Asm.read(bytes);
-        MethodNode m = Asm.method(node, "getSoundVolume", "func_70599_aP", "()F");
+        ClassNode node = AsmUtil.read(bytes);
+        MethodNode m = AsmUtil.method(node, "getSoundVolume", "func_70599_aP", "()F");
         InsnList body = new InsnList();
         body.add(new LdcInsnNode(5.0F));
         body.add(new InsnNode(Opcodes.FRETURN));
-        if (m == null || !Asm.guardAtHead(node, m, HOOKS, "ghastActive", body)) {
-            Asm.LOG.warn("P22 ghast sound range: EntityGhast.getSoundVolume not of the expected shape; patch skipped.");
+        if (m == null || !AsmUtil.guardAtHead(node, m, HOOKS, "ghastActive", body)) {
+            NetherUpdateCore.LOG.warn("P22 ghast sound range: EntityGhast.getSoundVolume not of the expected shape; patch skipped.");
             return bytes;
         }
         appliedP22 = true;
-        Asm.LOG.info("P22 ghast sound range: patched EntityGhast.getSoundVolume.");
-        return Asm.write(node);
+        NetherUpdateCore.LOG.info("P22 ghast sound range: patched EntityGhast.getSoundVolume.");
+        return AsmUtil.write(node);
     }
 
     // P23 ---------------------------------------------------------------------------------------------------
 
     private static byte[] armorStand(byte[] bytes) {
-        ClassNode node = Asm.read(bytes);
-        MethodNode m = Asm.method(node, "onItemUse", "func_180614_a",
+        ClassNode node = AsmUtil.read(bytes);
+        MethodNode m = AsmUtil.method(node, "onItemUse", "func_180614_a",
                 "(Lnet/minecraft/entity/player/EntityPlayer;" + D_WORLD + D_POS + "Lnet/minecraft/util/EnumHand;" + D_FACING
                         + "FFF)Lnet/minecraft/util/EnumActionResult;");
         List<MethodInsnNode> clears = m == null ? new ArrayList<MethodInsnNode>()
                 : calls(m, "net/minecraft/world/World", "setBlockToAir", "func_175698_g", "(" + D_POS + ")Z");
         if (clears.size() != 2) {
-            Asm.LOG.warn("P23 armor stands in grass and snow: ItemArmorStand.onItemUse not of the expected shape; patch skipped.");
+            NetherUpdateCore.LOG.warn("P23 armor stands in grass and snow: ItemArmorStand.onItemUse not of the expected shape; patch skipped.");
             return bytes;
         }
         for (MethodInsnNode call : clears) {
@@ -449,15 +450,15 @@ public final class SmallChangesTransformer implements IClassTransformer {
             call.itf = false;
         }
         appliedP23 = true;
-        Asm.LOG.info("P23 armor stands in grass and snow: patched ItemArmorStand.onItemUse.");
-        return Asm.write(node);
+        NetherUpdateCore.LOG.info("P23 armor stands in grass and snow: patched ItemArmorStand.onItemUse.");
+        return AsmUtil.write(node);
     }
 
     // P24 ---------------------------------------------------------------------------------------------------
 
     private static byte[] hurtByTarget(byte[] bytes) {
-        ClassNode node = Asm.read(bytes);
-        MethodNode m = Asm.method(node, "shouldExecute", "func_75250_a", "()Z");
+        ClassNode node = AsmUtil.read(bytes);
+        MethodNode m = AsmUtil.method(node, "shouldExecute", "func_75250_a", "()Z");
         FieldInsnNode owner = null;
         if (m != null) {
             for (AbstractInsnNode i = m.instructions.getFirst(); i != null && owner == null; i = i.getNext()) {
@@ -467,7 +468,7 @@ public final class SmallChangesTransformer implements IClassTransformer {
             }
         }
         if (owner == null) {
-            Asm.LOG.warn("P24 universal anger: EntityAIHurtByTarget.shouldExecute not of the expected shape; patch skipped.");
+            NetherUpdateCore.LOG.warn("P24 universal anger: EntityAIHurtByTarget.shouldExecute not of the expected shape; patch skipped.");
             return bytes;
         }
         InsnList test = new InsnList();
@@ -477,45 +478,45 @@ public final class SmallChangesTransformer implements IClassTransformer {
         InsnList body = new InsnList();
         body.add(new InsnNode(Opcodes.ICONST_0));
         body.add(new InsnNode(Opcodes.IRETURN));
-        if (!Asm.ifAtHead(node, m, test, body)) {
-            Asm.LOG.warn("P24 universal anger: EntityAIHurtByTarget.shouldExecute starts on a frame; patch skipped.");
+        if (!AsmUtil.ifAtHead(node, m, test, body)) {
+            NetherUpdateCore.LOG.warn("P24 universal anger: EntityAIHurtByTarget.shouldExecute starts on a frame; patch skipped.");
             return bytes;
         }
         appliedP24 = true;
-        Asm.LOG.info("P24 universal anger: patched EntityAIHurtByTarget.shouldExecute.");
-        return Asm.write(node);
+        NetherUpdateCore.LOG.info("P24 universal anger: patched EntityAIHurtByTarget.shouldExecute.");
+        return AsmUtil.write(node);
     }
 
     // P26 ---------------------------------------------------------------------------------------------------
 
     private static byte[] thorns(byte[] bytes) {
-        ClassNode node = Asm.read(bytes);
-        MethodNode m = Asm.method(node, "onUserHurt", "func_151367_b", "(Lnet/minecraft/entity/EntityLivingBase;" + D_ENTITY + "I)V");
+        ClassNode node = AsmUtil.read(bytes);
+        MethodNode m = AsmUtil.method(node, "onUserHurt", "func_151367_b", "(Lnet/minecraft/entity/EntityLivingBase;" + D_ENTITY + "I)V");
         InsnList body = new InsnList();
         body.add(new VarInsnNode(Opcodes.ALOAD, 1));
         body.add(new VarInsnNode(Opcodes.ALOAD, 2));
         body.add(new VarInsnNode(Opcodes.ILOAD, 3));
         body.add(new MethodInsnNode(Opcodes.INVOKESTATIC, HOOKS, "thorns", "(Lnet/minecraft/entity/EntityLivingBase;" + D_ENTITY + "I)V", false));
         body.add(new InsnNode(Opcodes.RETURN));
-        if (m == null || !Asm.guardAtHead(node, m, HOOKS, "thornsActive", body)) {
-            Asm.LOG.warn("P26 Thorns wear: EnchantmentThorns.onUserHurt not of the expected shape; patch skipped.");
+        if (m == null || !AsmUtil.guardAtHead(node, m, HOOKS, "thornsActive", body)) {
+            NetherUpdateCore.LOG.warn("P26 Thorns wear: EnchantmentThorns.onUserHurt not of the expected shape; patch skipped.");
             return bytes;
         }
         appliedP26 = true;
-        Asm.LOG.info("P26 Thorns wear: patched EnchantmentThorns.onUserHurt.");
-        return Asm.write(node);
+        NetherUpdateCore.LOG.info("P26 Thorns wear: patched EnchantmentThorns.onUserHurt.");
+        return AsmUtil.write(node);
     }
 
     // P27 ---------------------------------------------------------------------------------------------------
 
     /** The one {@code IBlockState.canProvidePower()} call of the attach check becomes {@code SmallHooks.attachRefusesPower}. */
     private static byte[] attach(byte[] bytes, String cls, String mcp, String srg, String desc) {
-        ClassNode node = Asm.read(bytes);
-        MethodNode m = Asm.method(node, mcp, srg, desc);
+        ClassNode node = AsmUtil.read(bytes);
+        MethodNode m = AsmUtil.method(node, mcp, srg, desc);
         List<MethodInsnNode> power = m == null ? new ArrayList<MethodInsnNode>()
                 : calls(m, "net/minecraft/block/state/IBlockState", "canProvidePower", "func_185897_m", "()Z");
         if (power.size() != 1) {
-            Asm.LOG.warn("P27 attaching to power sources: {}.{} not of the expected shape; patch skipped.", cls, mcp);
+            NetherUpdateCore.LOG.warn("P27 attaching to power sources: {}.{} not of the expected shape; patch skipped.", cls, mcp);
             return bytes;
         }
         MethodInsnNode call = power.get(0);
@@ -525,37 +526,37 @@ public final class SmallChangesTransformer implements IClassTransformer {
         call.desc = "(" + D_STATE + ")Z";
         call.itf = false;
         appliedP27++;
-        Asm.LOG.info("P27 attaching to power sources: patched {}.{}.", cls, mcp);
-        return Asm.write(node);
+        NetherUpdateCore.LOG.info("P27 attaching to power sources: patched {}.{}.", cls, mcp);
+        return AsmUtil.write(node);
     }
 
     // P28 ---------------------------------------------------------------------------------------------------
 
     /** {@code updateTick}'s head: {@code if (SmallHooks.drown(world, pos)) return;}. */
     private static byte[] drown(String name, byte[] bytes) {
-        ClassNode node = Asm.read(bytes);
-        MethodNode m = Asm.method(node, "updateTick", "func_180650_b", "(" + D_WORLD + D_POS + D_STATE + "Ljava/util/Random;)V");
+        ClassNode node = AsmUtil.read(bytes);
+        MethodNode m = AsmUtil.method(node, "updateTick", "func_180650_b", "(" + D_WORLD + D_POS + D_STATE + "Ljava/util/Random;)V");
         InsnList test = new InsnList();
         test.add(new VarInsnNode(Opcodes.ALOAD, 1));
         test.add(new VarInsnNode(Opcodes.ALOAD, 2));
         test.add(new MethodInsnNode(Opcodes.INVOKESTATIC, HOOKS, "drown", "(" + D_WORLD + D_POS + ")Z", false));
         InsnList body = new InsnList();
         body.add(new InsnNode(Opcodes.RETURN));
-        if (m == null || !Asm.ifAtHead(node, m, test, body)) {
-            Asm.LOG.warn("P28 grass under water: {}.updateTick not of the expected shape; patch skipped.", name);
+        if (m == null || !AsmUtil.ifAtHead(node, m, test, body)) {
+            NetherUpdateCore.LOG.warn("P28 grass under water: {}.updateTick not of the expected shape; patch skipped.", name);
             return bytes;
         }
         appliedP28++;
-        Asm.LOG.info("P28 grass under water: patched {}.updateTick.", name);
-        return Asm.write(node);
+        NetherUpdateCore.LOG.info("P28 grass under water: patched {}.updateTick.", name);
+        return AsmUtil.write(node);
     }
 
     // P25 ---------------------------------------------------------------------------------------------------
 
     /** {@code if (block != Blocks.LADDER) d16 = 0}: the comparison becomes {@code SmallHooks.climbable(block, LADDER)}. */
     private static byte[] entity(byte[] bytes) {
-        ClassNode node = Asm.read(bytes);
-        MethodNode m = Asm.method(node, "move", "func_70091_d", "(Lnet/minecraft/entity/MoverType;DDD)V");
+        ClassNode node = AsmUtil.read(bytes);
+        MethodNode m = AsmUtil.method(node, "move", "func_70091_d", "(Lnet/minecraft/entity/MoverType;DDD)V");
         List<JumpInsnNode> found = new ArrayList<JumpInsnNode>();
         if (m != null) {
             for (AbstractInsnNode i = m.instructions.getFirst(); i != null; i = i.getNext()) {
@@ -569,15 +570,15 @@ public final class SmallChangesTransformer implements IClassTransformer {
             }
         }
         if (found.size() != 1) {
-            Asm.LOG.warn("P25 climbing steps: Entity.move has {} ladder tests, not 1; patch skipped.", found.size());
+            NetherUpdateCore.LOG.warn("P25 climbing steps: Entity.move has {} ladder tests, not 1; patch skipped.", found.size());
             return bytes;
         }
         JumpInsnNode jump = found.get(0);
         m.instructions.insertBefore(jump, new MethodInsnNode(Opcodes.INVOKESTATIC, HOOKS, "climbable", "(" + D_BLOCK + D_BLOCK + ")Z", false));
         jump.setOpcode(Opcodes.IFNE);
         appliedP25 = true;
-        Asm.LOG.info("P25 climbing steps: patched Entity.move.");
-        return Asm.write(node);
+        NetherUpdateCore.LOG.info("P25 climbing steps: patched Entity.move.");
+        return AsmUtil.write(node);
     }
 
     // -------------------------------------------------------------------------------------------------------

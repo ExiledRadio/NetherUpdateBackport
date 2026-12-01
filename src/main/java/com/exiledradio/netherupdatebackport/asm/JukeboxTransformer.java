@@ -1,5 +1,6 @@
 package com.exiledradio.netherupdatebackport.asm;
 
+import com.exiledradio.backportcore.asm.AsmUtil;
 import net.minecraft.launchwrapper.IClassTransformer;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.AbstractInsnNode;
@@ -40,11 +41,11 @@ public final class JukeboxTransformer implements IClassTransformer {
         if (!TARGET.equals(transformedName) || basicClass == null) {
             return basicClass;
         }
-        ClassNode node = Asm.read(basicClass);
-        MethodNode m = Asm.method(node, "getComparatorInputOverride", "func_180641_l",
+        ClassNode node = AsmUtil.read(basicClass);
+        MethodNode m = AsmUtil.method(node, "getComparatorInputOverride", "func_180641_l",
                 "(Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;)I");
         if (m == null || m.instructions.size() == 0 || startsOnFrame(m)) {
-            Asm.LOG.warn("P2 jukebox comparator signal: {}.getComparatorInputOverride not found or of an unexpected shape; patch skipped.", TARGET);
+            NetherUpdateCore.LOG.warn("P2 jukebox comparator signal: {}.getComparatorInputOverride not found or of an unexpected shape; patch skipped.", TARGET);
             return basicClass;
         }
         boolean frames = (node.version & 0xFFFF) >= Opcodes.V1_6;
@@ -73,8 +74,8 @@ public final class JukeboxTransformer implements IClassTransformer {
         }
         m.instructions.insert(head);
         applied = true;
-        Asm.LOG.info("P2 jukebox comparator signal: patched {}.", TARGET);
-        return Asm.write(node);
+        NetherUpdateCore.LOG.info("P2 jukebox comparator signal: patched {}.", TARGET);
+        return AsmUtil.write(node);
     }
 
     private static boolean startsOnFrame(MethodNode m) {

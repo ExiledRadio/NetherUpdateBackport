@@ -1,5 +1,6 @@
 package com.exiledradio.netherupdatebackport.asm;
 
+import com.exiledradio.backportcore.asm.AsmUtil;
 import net.minecraft.launchwrapper.IClassTransformer;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.ClassNode;
@@ -41,15 +42,15 @@ public final class PigZombieTransformer implements IClassTransformer {
         if (!TARGET.equals(transformedName) || basicClass == null) {
             return basicClass;
         }
-        ClassNode node = Asm.read(basicClass);
-        MethodNode angryAt = Asm.method(node, "becomeAngryAt", "func_70835_c", "(Lnet/minecraft/entity/Entity;)V");
-        MethodNode isAngry = Asm.method(node, "isAngry", "func_175457_ck", "()Z");
-        MethodNode rest = Asm.method(node, "isPreventingPlayerRest", "func_191990_c", "(" + PLAYER + ")Z");
-        MethodNode ambient = Asm.method(node, "getAmbientSound", "func_184639_G", "()" + SOUND);
-        MethodNode hurt = Asm.method(node, "getHurtSound", "func_184601_bQ", "(Lnet/minecraft/util/DamageSource;)" + SOUND);
-        MethodNode death = Asm.method(node, "getDeathSound", "func_184615_bR", "()" + SOUND);
+        ClassNode node = AsmUtil.read(basicClass);
+        MethodNode angryAt = AsmUtil.method(node, "becomeAngryAt", "func_70835_c", "(Lnet/minecraft/entity/Entity;)V");
+        MethodNode isAngry = AsmUtil.method(node, "isAngry", "func_175457_ck", "()Z");
+        MethodNode rest = AsmUtil.method(node, "isPreventingPlayerRest", "func_191990_c", "(" + PLAYER + ")Z");
+        MethodNode ambient = AsmUtil.method(node, "getAmbientSound", "func_184639_G", "()" + SOUND);
+        MethodNode hurt = AsmUtil.method(node, "getHurtSound", "func_184601_bQ", "(Lnet/minecraft/util/DamageSource;)" + SOUND);
+        MethodNode death = AsmUtil.method(node, "getDeathSound", "func_184615_bR", "()" + SOUND);
         if (angryAt == null || isAngry == null || rest == null || ambient == null || hurt == null || death == null) {
-            Asm.LOG.warn("P1 zombified piglin anger: a method of {} was not found; patch skipped.", TARGET);
+            NetherUpdateCore.LOG.warn("P1 zombified piglin anger: a method of {} was not found; patch skipped.", TARGET);
             return basicClass;
         }
 
@@ -85,16 +86,16 @@ public final class PigZombieTransformer implements IClassTransformer {
         InsnList[] bodies = {ret, angry, angryAtPlayer, ambientSound, hurtSound, deathSound};
         for (MethodNode m : methods) {
             if (m.instructions.size() == 0 || startsOnFrame(m)) {
-                Asm.LOG.warn("P1 zombified piglin anger: {} has an unexpected shape; patch skipped.", m.name);
+                NetherUpdateCore.LOG.warn("P1 zombified piglin anger: {} has an unexpected shape; patch skipped.", m.name);
                 return basicClass;
             }
         }
         for (int i = 0; i < methods.length; i++) {
-            Asm.guardAtHead(node, methods[i], HOOKS, bodies[i]);
+            AsmUtil.guardAtHead(node, methods[i], HOOKS, bodies[i]);
         }
         applied = true;
-        Asm.LOG.info("P1 zombified piglin anger: patched {}.", TARGET);
-        return Asm.write(node);
+        NetherUpdateCore.LOG.info("P1 zombified piglin anger: patched {}.", TARGET);
+        return AsmUtil.write(node);
     }
 
     private static boolean startsOnFrame(MethodNode m) {
