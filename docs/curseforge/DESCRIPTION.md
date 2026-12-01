@@ -91,7 +91,7 @@ Worlds that had another mod's 1.16 blocks keep them, converted to this mod's.
 
 ## Requirements
 
-Minecraft 1.12.2 with Forge 14.23.5.2847 or newer, and [Backport Core](https://www.curseforge.com/minecraft/mc-mods/backport-core) 1.5.0 or newer. The CurseForge app installs Backport Core and Fluidlogged API with it.
+Minecraft 1.12.2 with Forge 14.23.5.2847 or newer, and [Backport Core](https://www.curseforge.com/minecraft/mc-mods/backport-core) 1.5.1 or newer. The CurseForge app installs Backport Core and Fluidlogged API with it.
 
 ***
 
