@@ -33,7 +33,8 @@ import java.util.TreeMap;
  *       region of weight 10, in slot order soul sand valley, crimson forest, warped forest, basalt deltas, nether
  *       wastes.</li>
  * </ul>
- * Built once at post-init, only when another mod had replaced the nether and {@code biomes.otherMods} is {@code BOTH}.
+ * Built once at post-init when another mod had replaced the nether, and used in a world whose mode is {@code BOTH}
+ * ({@link NetherMode}).
  */
 public final class OtherNethers {
 
@@ -84,6 +85,8 @@ public final class OtherNethers {
     }
 
     private static List<Region> regions = Collections.emptyList();
+    /** Whether this world's mode is BOTH: otherwise no region is placed and no biome is foreign. */
+    private static volatile boolean active;
     private static final Set<Biome> FOREIGN = Collections.newSetFromMap(new IdentityHashMap<Biome, Boolean>());
 
     private OtherNethers() {
@@ -91,12 +94,17 @@ public final class OtherNethers {
 
     /** @return the other mods' regions in TerraBlender's order (region 1 first); empty when none are used */
     public static List<Region> regions() {
-        return regions;
+        return active ? regions : Collections.<Region>emptyList();
+    }
+
+    /** Turns the regions on (this world's mode is BOTH) or off; read when the nether's biome source is made. */
+    static void setActive(boolean on) {
+        active = on;
     }
 
     /** @return true for a biome another mod's region places in this mod's nether */
     public static boolean isForeign(@Nullable Biome biome) {
-        return biome != null && FOREIGN.contains(biome);
+        return active && biome != null && FOREIGN.contains(biome);
     }
 
     /** Finds the other mods' nether biomes and makes their regions. */

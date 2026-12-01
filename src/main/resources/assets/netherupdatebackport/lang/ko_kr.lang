@@ -174,6 +174,12 @@ biome.netherupdatebackport.crimson_forest=진홍빛 숲
 biome.netherupdatebackport.nether_wastes=네더 황무지
 biome.netherupdatebackport.soul_sand_valley=영혼 모래 골짜기
 biome.netherupdatebackport.warped_forest=뒤틀린 숲
+commands.netherbiomes.usage=/netherbiomes [both|ours|theirs]
+commands.netherbiomes.show=다른 모드의 네더가 있을 때 이 월드의 네더 생물 군계: %s
+commands.netherbiomes.show.vanilla=다른 모드의 네더가 있을 때 이 월드의 네더 생물 군계: %s (다른 모드가 네더를 바꾸지 않았습니다)
+commands.netherbiomes.pending=이번 실행은 아직 %s 설정을 사용합니다. 저장된 선택은 다음 실행부터 적용됩니다
+commands.netherbiomes.set=이 월드의 네더 생물 군계는 다음 실행부터 %s입니다
+commands.netherbiomes.set.now=이 월드의 네더 생물 군계는 이제 %s입니다
 
 # --- mobs ---
 subtitles.netherupdatebackport.entity.zombified_piglin.ambient=좀비화 피글린이 꿀꿀거림
@@ -416,7 +422,7 @@ config.netherupdatebackport.biomes.enabled.tooltip=진홍빛 숲, 뒤틀린 숲,
 config.netherupdatebackport.biomes.weights=가중치
 config.netherupdatebackport.biomes.weights.tooltip=네더 생물 군계마다 차지하는 넓이. 'biome=number' 형식이며, 1은 1.16의 값(해당 시드에서 1.16과 같은 지도를 유지함)이고, 더 크면 생물 군계가 넓어지고, 더 작으면 좁아지며, 0이면 없어집니다. 생물 군계는 nether_wastes, crimson_forest, warped_forest, soul_sand_valley, basalt_deltas입니다.
 config.netherupdatebackport.biomes.otherMods=다른 모드의 네더 생물 군계
-config.netherupdatebackport.biomes.otherMods.tooltip=다른 모드가 이미 네더를 바꿨을 때(Biomes O' Plenty가 그렇습니다): BOTH는 그 모드의 네더 생물 군계를 1.16 네더에, 최신 버전의 Biomes O' Plenty처럼 자체 지역으로 배치합니다. OURS는 1.16 생물 군계만, THEIRS는 다른 모드의 네더만 남깁니다.
+config.netherupdatebackport.biomes.otherMods.tooltip=다른 모드가 이미 네더를 바꿨을 때(Biomes O' Plenty가 그렇습니다): BOTH는 그 모드의 네더 생물 군계를 1.16 네더에, 최신 버전의 Biomes O' Plenty처럼 자체 지역으로 배치합니다. OURS는 1.16 생물 군계만, THEIRS는 다른 모드의 네더만 남깁니다. 각 월드는 생성될 때의 선택을 유지합니다(1.2.1 이전 월드는 기존 네더를 유지합니다). 이 설정은 새 월드에 적용됩니다. /netherbiomes로 월드별로 바꿀 수 있습니다.
 config.netherupdatebackport.structures.enabled=활성화
 config.netherupdatebackport.structures.enabled.tooltip=보루 잔해, 폐허가 된 차원문, 네더 화석이 지금부터 생성되는 청크에서 1.16이 세계 시드에 따라 배치하는 위치에 나타납니다. 끄면 아무것도 생성되지 않으며 네더 요새는 1.12.2가 배치하는 위치에 그대로 남습니다.
 config.netherupdatebackport.structures.bastions=보루 잔해

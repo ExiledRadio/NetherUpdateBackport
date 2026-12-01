@@ -174,6 +174,12 @@ biome.netherupdatebackport.crimson_forest=Багровый лес
 biome.netherupdatebackport.nether_wastes=Пустоши Незера
 biome.netherupdatebackport.soul_sand_valley=Долина песка душ
 biome.netherupdatebackport.warped_forest=Искажённый лес
+commands.netherbiomes.usage=/netherbiomes [both|ours|theirs]
+commands.netherbiomes.show=Биомы Незера в этом мире при Незере другого мода: %s
+commands.netherbiomes.show.vanilla=Биомы Незера в этом мире при Незере другого мода: %s (ни один другой мод не заменил Незер)
+commands.netherbiomes.pending=Этот запуск ещё использует %s; сохранённый выбор действует со следующего запуска
+commands.netherbiomes.set=Биомы Незера в этом мире теперь %s, со следующего запуска
+commands.netherbiomes.set.now=Биомы Незера в этом мире теперь %s
 
 # --- mobs ---
 subtitles.netherupdatebackport.entity.zombified_piglin.ambient=Зомбифицированный пиглин хрюкает
@@ -416,7 +422,7 @@ config.netherupdatebackport.biomes.enabled.tooltip=Багровый лес, ис
 config.netherupdatebackport.biomes.weights=Веса
 config.netherupdatebackport.biomes.weights.tooltip=Сколько места занимает каждый биом Незера, в виде 'biome=number': 1 — как в 1.16 (и карта остаётся такой же, как в 1.16 для этого ключа), больше — биом растёт, меньше — сжимается, 0 — убирает его. Биомы: nether_wastes, crimson_forest, warped_forest, soul_sand_valley и basalt_deltas.
 config.netherupdatebackport.biomes.otherMods=Биомы Незера других модов
-config.netherupdatebackport.biomes.otherMods.tooltip=Если другой мод уже заменил Незер (так делает Biomes O' Plenty): BOTH помещает его биомы Незера в Незер 1.16, в собственные регионы, как Biomes O' Plenty размещает их в новых версиях. OURS оставляет только биомы 1.16, THEIRS — только Незер другого мода.
+config.netherupdatebackport.biomes.otherMods.tooltip=Если другой мод уже заменил Незер (так делает Biomes O' Plenty): BOTH помещает его биомы Незера в Незер 1.16, в собственные регионы, как Biomes O' Plenty размещает их в новых версиях. OURS оставляет только биомы 1.16, THEIRS — только Незер другого мода. Каждый мир сохраняет выбор, с которым он был создан (мир до 1.2.1 сохраняет свой прежний Незер); эта настройка задаёт выбор для новых миров. /netherbiomes меняет его для мира.
 config.netherupdatebackport.structures.enabled=Включено
 config.netherupdatebackport.structures.enabled.tooltip=Развалины бастионов, разрушенные порталы и окаменелости Незера в чанках, сгенерированных с этого момента, там, где их ставит 1.16 для ключа генератора мира. Если выключено, ничего из этого не генерируется, а крепости Незера остаются там, где их ставит 1.12.2.
 config.netherupdatebackport.structures.bastions=Бастионы

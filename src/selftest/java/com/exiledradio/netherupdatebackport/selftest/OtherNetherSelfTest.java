@@ -7,6 +7,7 @@ import com.exiledradio.netherupdatebackport.NetherUpdateBackport;
 import com.exiledradio.netherupdatebackport.biome.BiomeContent;
 import com.exiledradio.netherupdatebackport.biome.NetherBiomeSource;
 import com.exiledradio.netherupdatebackport.biome.NetherBiomes;
+import com.exiledradio.netherupdatebackport.biome.NetherMode;
 import com.exiledradio.netherupdatebackport.biome.OtherNethers;
 import com.exiledradio.netherupdatebackport.biome.WorldProviderNether;
 
@@ -38,7 +39,8 @@ import java.util.TreeMap;
  *
  * <p>Biomes O' Plenty 7.0.1.2445 asks for Forge 2858 and the dev run is 2847: the copy at
  * {@code G:/VBPTest/devjars/BiomesOPlenty-1.12.2-7.0.1.2445-forge2847.jar} has only that requirement changed. Delete the
- * test world when adding or removing it, and take it out of eclipse/mods afterwards.
+ * test world when adding or removing it, and take it out of eclipse/mods afterwards. The world saves its mode
+ * ({@link NetherMode}): delete it too before a run with another {@code biomes.otherMods}.
  *
  * <p>BOTH pregenerates a 24 x 24 chunk area across a region border, counts its biomes, checks each column has its own
  * biome's blocks, finds fortresses and bastions, and writes {@code eclipse/othernether-map.png} (each column's floor,
@@ -60,7 +62,8 @@ public final class OtherNetherSelfTest implements SelfTest {
             c.ok(true, "no Biomes O' Plenty in this run (or biomes off): nothing to test");
             return;
         }
-        ModConfig.OtherMods mode = ModConfig.biomes.otherMods;
+        // This world's mode (saved in it; a new test world takes biomes.otherMods).
+        ModConfig.OtherMods mode = NetherMode.current();
         WorldServer nether = FMLCommonHandler.instance().getMinecraftServerInstance().getWorld(-1);
         String provider = nether.provider.getClass().getName();
         NetherUpdateBackport.LOGGER.info("SELFTEST othernether: mode={} type={} provider={} biomes={} regions={}", mode,

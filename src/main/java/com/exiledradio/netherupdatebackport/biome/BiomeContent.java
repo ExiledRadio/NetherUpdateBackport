@@ -38,8 +38,8 @@ import java.util.Map;
  * <ul>
  *   <li>Registers the four biomes (nether wastes is vanilla's {@code minecraft:hell}, renamed).</li>
  *   <li>At post-init, replaces dimension -1's provider with {@link WorldProviderNether} (1.16's biome source, vanilla's
- *       terrain). Where another mod has already replaced it, {@code biomes.otherMods} decides: both (that mod's
- *       nether biomes join 1.16's, {@link OtherNethers}), only ours, or only theirs (ours step aside).</li>
+ *       terrain). Where another mod has already replaced it, each world's mode decides ({@link NetherMode}): both (that
+ *       mod's nether biomes join 1.16's, {@link OtherNethers}), only ours, or only theirs (ours step aside).</li>
  *   <li>Surfaces through {@link NetherSurfaces}, features through {@link NetherDecorator}, and here the pieces of
  *       1.12.2's nether decoration that 1.16 leaves out of a biome: nether mushrooms (not in the forests or soul
  *       sand valleys) and open lava springs (not in basalt deltas, which get delta springs instead).</li>
@@ -49,7 +49,7 @@ import java.util.Map;
 @Mod.EventBusSubscriber(modid = NetherUpdateBackport.MOD_ID)
 public final class BiomeContent {
 
-    private static boolean providerReplaced;
+    private static volatile boolean providerReplaced;
 
     private BiomeContent() {
     }
@@ -58,7 +58,7 @@ public final class BiomeContent {
         return ModConfig.biomes.enabled;
     }
 
-    /** @return true once dimension -1 uses this mod's provider (false when another mod's nether was kept) */
+    /** @return true while dimension -1 uses this mod's provider (false while the loaded world keeps another mod's nether) */
     public static boolean providerReplaced() {
         return providerReplaced;
     }
@@ -204,29 +204,22 @@ public final class BiomeContent {
             return;
         }
         DimensionType current = DimensionManager.getProviderType(-1);
+        DimensionType theirs = null;
         if (!netherIsVanilla(current)) {
-            String theirs = providerName(current);
-            switch (ModConfig.biomes.otherMods) {
-                case THEIRS:
-                    NetherUpdateBackport.LOGGER.info("Another mod has replaced the nether ({}); the 1.16 nether biomes step aside "
-                            + "(biomes.otherMods is THEIRS).", theirs);
-                    return;
-                case OURS:
-                    NetherUpdateBackport.LOGGER.info("Another mod has replaced the nether ({}); the 1.16 nether replaces it "
-                            + "(biomes.otherMods is OURS).", theirs);
-                    break;
-                default:
-                    NetherUpdateBackport.LOGGER.info("Another mod has replaced the nether ({}); its nether biomes join the 1.16 "
-                            + "nether (biomes.otherMods is BOTH).", theirs);
-                    OtherNethers.collect();
-                    break;
-            }
+            theirs = current;
+            // Its regions are made either way; a world whose mode is BOTH uses them (NetherMode).
+            OtherNethers.collect();
+            NetherUpdateBackport.LOGGER.info("Another mod has replaced the nether ({}). Each world keeps its own choice of whose "
+                    + "nether biomes it gets; new worlds take biomes.otherMods ({}).", providerName(current), ModConfig.biomes.otherMods);
         }
         DimensionType ours = DimensionType.register("the_nether", "_nether", -1, WorldProviderNether.class, false);
-        DimensionManager.unregisterDimension(-1);
-        DimensionManager.registerDimension(-1, ours);
-        providerReplaced = true;
-        NetherUpdateBackport.LOGGER.info("The nether uses 1.16's biomes.");
+        MinecraftForge.EVENT_BUS.register(NetherMode.class);
+        NetherMode.init(ours, theirs);
+        NetherUpdateBackport.LOGGER.info("The nether uses 1.16's biomes{}.", theirs == null ? "" : " (in a world whose mode is BOTH or OURS)");
+    }
+
+    static void setProviderReplaced(boolean replaced) {
+        providerReplaced = replaced;
     }
 
     private static String providerName(DimensionType type) {
