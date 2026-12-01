@@ -174,6 +174,12 @@ biome.netherupdatebackport.crimson_forest=Bosque carmesí
 biome.netherupdatebackport.nether_wastes=Desiertos del Nether
 biome.netherupdatebackport.soul_sand_valley=Valle de almas
 biome.netherupdatebackport.warped_forest=Bosque distorsionado
+commands.netherbiomes.usage=/netherbiomes [both|ours|theirs]
+commands.netherbiomes.show=Biomas del Nether de este mundo con el Nether de otro mod: %s
+commands.netherbiomes.show.vanilla=Biomas del Nether de este mundo con el Nether de otro mod: %s (ningún otro mod reemplazó el Nether)
+commands.netherbiomes.pending=Este inicio todavía usa %s; la opción guardada se aplica desde el próximo inicio
+commands.netherbiomes.set=Los biomas del Nether de este mundo ahora son %s, desde el próximo inicio
+commands.netherbiomes.set.now=Los biomas del Nether de este mundo ahora son %s
 
 # --- mobs ---
 subtitles.netherupdatebackport.entity.zombified_piglin.ambient=Gruñido de piglin zombificado
@@ -416,7 +422,7 @@ config.netherupdatebackport.biomes.enabled.tooltip=El bosque carmesí, el bosque
 config.netherupdatebackport.biomes.weights=Pesos
 config.netherupdatebackport.biomes.weights.tooltip=Cuánto espacio ocupa cada bioma del Nether, como 'biome=number': 1 es lo de la 1.16 (y mantiene el mapa igual que el de la 1.16 para la semilla), más hace crecer un bioma, menos lo encoge y 0 lo elimina. Los biomas son nether_wastes, crimson_forest, warped_forest, soul_sand_valley y basalt_deltas.
 config.netherupdatebackport.biomes.otherMods=Biomas del Nether de otros mods
-config.netherupdatebackport.biomes.otherMods.tooltip=Cuando otro mod ya reemplazó el Nether (Biomes O' Plenty lo hace): BOTH pone sus biomas del Nether en el Nether de la 1.16, en regiones propias, como Biomes O' Plenty los coloca en versiones más nuevas. OURS deja solo los biomas de la 1.16, THEIRS solo el Nether del otro mod.
+config.netherupdatebackport.biomes.otherMods.tooltip=Cuando otro mod ya reemplazó el Nether (Biomes O' Plenty lo hace): BOTH pone sus biomas del Nether en el Nether de la 1.16, en regiones propias, como Biomes O' Plenty los coloca en versiones más nuevas. OURS deja solo los biomas de la 1.16, THEIRS solo el Nether del otro mod. Cada mundo conserva la opción con la que se creó (un mundo anterior a la 1.2.1 conserva el Nether que tenía); esto la fija para los mundos nuevos. /netherbiomes la cambia para un mundo.
 config.netherupdatebackport.structures.enabled=Activado
 config.netherupdatebackport.structures.enabled.tooltip=Bastiones en ruinas, portales en ruinas y fósiles del Nether en los chunks que se generen a partir de ahora, donde la 1.16 los coloca según la semilla del mundo. Si se desactiva, no se genera ninguno y las fortalezas del Nether se quedan donde las coloca la 1.12.2.
 config.netherupdatebackport.structures.bastions=Bastiones

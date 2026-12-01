@@ -27,9 +27,17 @@ entity or packet ids. Proposal A of *Decided* item 1.
 *   **Provider**: at post-init dimension -1 is re-registered with a `DimensionType` whose provider is
     `WorldProviderNether`, a `WorldProviderHell` that changes only the biome source (terrain stays
     `ChunkGeneratorHell`; `getDimensionType()` is still `NETHER`). If dimension -1's provider is anything but vanilla's
-    `WorldProviderHell` at that point, another mod has replaced the nether: `biomes.otherMods` THEIRS steps aside,
-    OURS replaces it, and BOTH (the default) replaces it with that mod's nether biomes added (`OtherNethers`, below).
-    A mod that replaces it later simply wins. Everything below checks that the world's
+    `WorldProviderHell` at that point, another mod has replaced the nether: the world's mode (`NetherMode`) decides.
+    THEIRS steps aside, OURS replaces it, and BOTH (the default) replaces it with that mod's nether biomes added
+    (`OtherNethers`, below). A mod that replaces it later simply wins.
+*   **Per-world mode** (`NetherMode`, 1.2.1): saved in the world (`data/netherupdatebackport_nether.dat`,
+    `otherMods`) and applied when the overworld loads, which on a server is before dimension -1 is made (dimension 0
+    is first in `DimensionManager`'s order): dimension -1 is re-registered with our type or the other mod's. A world
+    with no saved mode whose `DIM-1/region` has `.mca` files was made before 1.2.1 and keeps what 1.2.0 gave it: OURS
+    when `otherMods` is OURS (1.2.0's `overrideOtherMods=true`, rewritten to `otherMods=OURS` in the cfg by
+    `ConfigMigration` in the mod constructor), THEIRS otherwise. Any other world takes `otherMods`. `/netherbiomes
+    [both|ours|theirs]` (ops) shows or changes the saved mode for the next start; deleting the .dat re-runs the
+    decision. The server stopping puts the setting's registration back for the next world. Everything below checks that the world's
     biome source is ours (`NetherBiomes.active`).
 *   **Biome source** (`NetherBiomeSource`), bit-exact 1.16.5 for seed parity: `NetherBiomeProvider` with the
     `NETHER` preset's five points (nether wastes 0/0/0/0/0, soul sand valley humidity -0.5, crimson forest
@@ -151,8 +159,8 @@ the biomes `chunk()` stores: **1,310,720 cells each way, 0 differences** (all fi
 
 ## Other mods' nethers (1.2.1)
 
-`OtherNethers` builds TerraBlender-style regions at post-init when another mod had replaced the nether and
-`otherMods` is BOTH. `RegionLayer` (a copy of Caves & Cliffs Backport's, TerraBlender 1.18.2's layered noise) puts each
+`OtherNethers` builds TerraBlender-style regions at post-init when another mod had replaced the nether; they are used
+(and its biomes count as foreign) only in a world whose mode is BOTH. `RegionLayer` (a copy of Caves & Cliffs Backport's, TerraBlender 1.18.2's layered noise) puts each
 quart column in a region by weight: vanilla's 10, then each other mod's, region size 2 (TerraBlender's
 `nether_region_size`). A region is 1.16's five points with the mod's biomes in some slots (`noiseBiome`), so climate
 stays 1.16's and only the biome in a slot changes, as in TerraBlender.

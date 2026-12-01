@@ -1,6 +1,7 @@
 # 1.2.1
 
-*   **Biomes O' Plenty's nether biomes and the 1.16 nether biomes generate together.** Corrupted sands, undergarden, visceral heap, phantasmagoric inferno and fungi forest appear in regions of their own, as Biomes O' Plenty places its nether biomes in newer versions, and keep their own blocks, decoration and mobs. Other mods that replace the nether are handled the same way. The `otherMods` setting can keep only the 1.16 biomes (`OURS`) or only the other mod's nether (`THEIRS`); it replaces `overrideOtherMods`.
+*   **Biomes O' Plenty's nether biomes and the 1.16 nether biomes generate together** in new worlds. Corrupted sands, undergarden, visceral heap, phantasmagoric inferno and fungi forest appear in regions of their own, as Biomes O' Plenty places its nether biomes in newer versions, and keep their own blocks, decoration and mobs. Only Biomes O' Plenty is tested; another mod that replaces the nether gets its nether biomes placed the same way. The `otherMods` setting can keep only the 1.16 biomes (`OURS`) or only the other mod's nether (`THEIRS`). It replaces `overrideOtherMods`; `overrideOtherMods=true` becomes `OURS`.
+*   **Existing worlds keep their nether.** A world whose nether was generated before 1.2.1 keeps what it had: Biomes O' Plenty's nether, or only the 1.16 biomes if `overrideOtherMods` was on. Each world saves its choice; `/netherbiomes both|ours|theirs` changes it from the next start.
 *   Piglins check for the blocks that scare them off twice as fast.
 *   **CraftTweaker**: the soul campfire takes `mods.backport.Campfire` changes. Piglin bartering is a loot table (`netherupdatebackport:gameplay/piglin_bartering`), so LootTweaker changes it.
 

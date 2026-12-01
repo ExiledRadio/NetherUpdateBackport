@@ -51,6 +51,11 @@ public final class NetherUpdateBackport {
     @Mod.Instance(MOD_ID)
     public static NetherUpdateBackport instance;
 
+    public NetherUpdateBackport() {
+        // Renamed settings, rewritten in the file before Forge first reads it into ModConfig.
+        ConfigMigration.run();
+    }
+
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent event) {
         // This mod's spawn eggs in Miscellaneous where vanilla lists each mob's (Backport Core's creative
@@ -114,6 +119,16 @@ public final class NetherUpdateBackport {
 
     @Mod.EventHandler
     public void serverStarting(FMLServerStartingEvent event) {
+        if (com.exiledradio.netherupdatebackport.biome.BiomeContent.enabled()) {
+            event.registerServerCommand(new com.exiledradio.netherupdatebackport.biome.NetherBiomesCommand());
+        }
+    }
+
+    @Mod.EventHandler
+    public void serverStopped(net.minecraftforge.fml.common.event.FMLServerStoppedEvent event) {
+        if (com.exiledradio.netherupdatebackport.biome.BiomeContent.enabled()) {
+            com.exiledradio.netherupdatebackport.biome.NetherMode.reset();
+        }
     }
 
     /**

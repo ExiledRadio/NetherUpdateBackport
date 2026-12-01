@@ -501,10 +501,11 @@ public final class ModConfig {
         @Config.LangKey("config.netherupdatebackport.biomes.weights")
         public String[] weights = {"nether_wastes=1", "crimson_forest=1", "warped_forest=1", "soul_sand_valley=1", "basalt_deltas=1"};
 
-        @Config.RequiresMcRestart
+        @Config.RequiresWorldRestart
         @Config.Comment({"When another mod has already replaced the nether (Biomes O' Plenty does): BOTH puts its nether biomes in",
                 "the 1.16 nether, in regions of their own as Biomes O' Plenty places them in newer versions. OURS keeps only the 1.16",
-                "biomes, THEIRS only the other mod's nether."})
+                "biomes, THEIRS only the other mod's nether. Each world keeps the choice it was made with (a world from before",
+                "1.2.1 keeps the nether it had); this sets it for new worlds. /netherbiomes changes a world's."})
         @Setting.NewChunks
         @Config.LangKey("config.netherupdatebackport.biomes.otherMods")
         public OtherMods otherMods = OtherMods.BOTH;
