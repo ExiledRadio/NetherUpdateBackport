@@ -230,22 +230,26 @@ public final class BiomeContent {
         }
     }
 
-    /** {@code biomes.weights} as kind -> weight; missing or unreadable entries are 1. */
+    /**
+     * Backport Core's {@code biomes.weights} for the nether biomes as kind -> weight (Core 1.6.0; this mod's own list
+     * before). The number is parsed as a float, as it always was; missing or unreadable entries are left out, which
+     * {@link NetherBiomeSource} reads as 1.
+     */
     public static Map<NetherBiomes.Kind, Float> weights() {
         Map<NetherBiomes.Kind, Float> out = new EnumMap<NetherBiomes.Kind, Float>(NetherBiomes.Kind.class);
-        for (String line : ModConfig.biomes.weights) {
-            int eq = line.indexOf('=');
-            if (eq < 0) {
+        for (NetherBiomes.Kind kind : NetherBiomes.Kind.values()) {
+            NetherUpdateBackport.BIOME_WEIGHTS.get(kind.id); // logs an unreadable line, once per list
+            String text = NetherUpdateBackport.BIOME_WEIGHTS.text(kind.id);
+            if (text == null) {
                 continue;
             }
-            NetherBiomes.Kind kind = NetherBiomes.Kind.byId(line.substring(0, eq).trim());
             try {
-                float w = Float.parseFloat(line.substring(eq + 1).trim());
-                if (kind != null && w >= 0.0F && !Float.isNaN(w) && !Float.isInfinite(w)) {
+                float w = Float.parseFloat(text);
+                if (w >= 0.0F && !Float.isNaN(w) && !Float.isInfinite(w)) {
                     out.put(kind, w);
                 }
             } catch (NumberFormatException ignored) {
-                NetherUpdateBackport.LOGGER.warn("biomes.weights: '{}' is not 'biome=number'", line);
+                NetherUpdateBackport.LOGGER.warn("biomes.weights: '{}' is not a number", text);
             }
         }
         return out;

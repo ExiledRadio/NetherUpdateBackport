@@ -89,8 +89,6 @@ config.netherupdatebackport.changes.blockSounds=方塊音效
 config.netherupdatebackport.changes.blockSounds.tooltip=地獄石、地獄磚、地獄疙瘩及其方塊、骨塊、地獄石英礦和靈魂砂的聲音與 1.16 相同。
 config.netherupdatebackport.biomes.enabled=啟用
 config.netherupdatebackport.biomes.enabled.tooltip=緋紅森林、扭曲森林、靈魂砂谷和玄武岩三角洲，出現在從現在起生成的地獄區塊中，並依世界種子碼以 1.16 的方式分布。之前生成的區塊仍是地獄荒原。關閉時，不會註冊任何內容。
-config.netherupdatebackport.biomes.weights=權重
-config.netherupdatebackport.biomes.weights.tooltip=每個地獄生態域所佔的空間，格式為 'biome=number'：1 即 1.16 的值（並讓該種子碼的地圖與 1.16 保持一致），更大會讓生態域擴大，更小會讓它縮小，0 則移除它。生態域有 nether_wastes、crimson_forest、warped_forest、soul_sand_valley 和 basalt_deltas。
 config.netherupdatebackport.biomes.otherMods=其他模組的地獄生態域
 config.netherupdatebackport.biomes.otherMods.tooltip=當其他模組已取代地獄時（Biomes O' Plenty 會這樣做）：BOTH 將其地獄生態域放入 1.16 的地獄，作為獨立的區域，與新版本 Biomes O' Plenty 的配置方式相同。OURS 只保留 1.16 的生態域，THEIRS 只保留其他模組的地獄。每個世界保留其建立時的選擇（1.2.1 之前的世界保留原有的地獄）；此設定用於新世界。/netherbiomes 可變更某個世界的選擇。
 config.netherupdatebackport.structures.enabled=啟用

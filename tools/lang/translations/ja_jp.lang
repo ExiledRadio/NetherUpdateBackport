@@ -89,8 +89,6 @@ config.netherupdatebackport.changes.blockSounds=ブロックの音
 config.netherupdatebackport.changes.blockSounds.tooltip=ネザーラック、ネザーレンガ、ネザーウォートとそのブロック、骨ブロック、ネザークォーツ鉱石、ソウルサンドの音が1.16と同じになります。
 config.netherupdatebackport.biomes.enabled=有効
 config.netherupdatebackport.biomes.enabled.tooltip=真紅の森、歪んだ森、ソウルサンドの谷、玄武岩の三角州が、これから生成されるネザーのチャンクに、ワールドのシード値に応じて1.16と同じ配置で現れます。それ以前に生成されたチャンクはネザーの荒地のままです。オフにすると何も登録されません。
-config.netherupdatebackport.biomes.weights=重み
-config.netherupdatebackport.biomes.weights.tooltip=ネザーの各バイオームが占める広さ。'biome=number' の形式で、1は1.16の値（そのシード値で1.16と同じマップになります）、大きくするとバイオームが広がり、小さくすると狭まり、0にするとなくなります。バイオームは nether_wastes、crimson_forest、warped_forest、soul_sand_valley、basalt_deltas です。
 config.netherupdatebackport.biomes.otherMods=他のModのネザーバイオーム
 config.netherupdatebackport.biomes.otherMods.tooltip=別のModがすでにネザーを置き換えている場合（Biomes O' Plentyがそうです）：BOTHはそのネザーバイオームを1.16のネザーに、新しいバージョンのBiomes O' Plentyと同じように独自の地域として配置します。OURSは1.16のバイオームのみ、THEIRSは他のModのネザーのみを残します。ワールドごとに作成時の選択が保たれます（1.2.1より前のワールドは元のネザーのままです）。この設定は新しいワールドに適用されます。/netherbiomes でワールドごとに変更できます。
 config.netherupdatebackport.structures.enabled=有効

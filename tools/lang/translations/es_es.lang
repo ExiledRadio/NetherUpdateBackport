@@ -89,8 +89,6 @@ config.netherupdatebackport.changes.blockSounds=Sonidos de bloques
 config.netherupdatebackport.changes.blockSounds.tooltip=El netherrack, los ladrillos del Nether, la verruga del Nether y su bloque, los bloques de huesos, la mena de cuarzo del Nether y la arena de almas suenan como en la 1.16.
 config.netherupdatebackport.biomes.enabled=Activado
 config.netherupdatebackport.biomes.enabled.tooltip=El bosque carmesí, el bosque distorsionado, el valle de almas y los deltas de basalto, en los chunks del Nether que se generen a partir de ahora, distribuidos como en la 1.16 según la semilla del mundo. Los chunks generados antes siguen siendo desiertos del Nether. Si se desactiva, no se registra nada.
-config.netherupdatebackport.biomes.weights=Pesos
-config.netherupdatebackport.biomes.weights.tooltip=Cuánto espacio ocupa cada bioma del Nether, como 'biome=number': 1 es lo de la 1.16 (y mantiene el mapa igual que el de la 1.16 para la semilla), más hace crecer un bioma, menos lo encoge y 0 lo elimina. Los biomas son nether_wastes, crimson_forest, warped_forest, soul_sand_valley y basalt_deltas.
 config.netherupdatebackport.biomes.otherMods=Biomas del Nether de otros mods
 config.netherupdatebackport.biomes.otherMods.tooltip=Cuando otro mod ya ha reemplazado el Nether (Biomes O' Plenty lo hace): BOTH pone sus biomas del Nether en el Nether de la 1.16, en regiones propias, como Biomes O' Plenty los coloca en versiones más nuevas. OURS deja solo los biomas de la 1.16, THEIRS solo el Nether del otro mod. Cada mundo conserva la opción con la que se creó (un mundo anterior a la 1.2.1 conserva el Nether que tenía); esto la fija para los mundos nuevos. /netherbiomes la cambia para un mundo.
 config.netherupdatebackport.structures.enabled=Activado

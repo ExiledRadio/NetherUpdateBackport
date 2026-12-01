@@ -1,5 +1,6 @@
 package com.exiledradio.netherupdatebackport;
 
+import com.exiledradio.backportcore.worldgen.BiomeWeights;
 import com.exiledradio.netherupdatebackport.common.Content;
 import com.exiledradio.netherupdatebackport.network.NetworkHandler;
 
@@ -48,6 +49,18 @@ public final class NetherUpdateBackport {
     public static final String VERSION = "@VERSION@";
 
     public static final Logger LOGGER = LogManager.getLogger(MOD_NAME);
+
+    /**
+     * How much room each nether biome takes: this mod's lines in Backport Core's one {@code biomes.weights} list (Core
+     * 1.6.0), in the Nether tab of Core's Biome Weights page. Core read this mod's own list, from before, across once.
+     * The 1.16 nether reads them as before ({@code BiomeContent.weights}).
+     */
+    public static final BiomeWeights BIOME_WEIGHTS = BiomeWeights.of(MOD_ID)
+            .register("nether_wastes", 1.0D, "minecraft:netherrack", BiomeWeights.Dimension.NETHER)
+            .register("crimson_forest", 1.0D, "netherupdatebackport:crimson_nylium", BiomeWeights.Dimension.NETHER)
+            .register("warped_forest", 1.0D, "netherupdatebackport:warped_nylium", BiomeWeights.Dimension.NETHER)
+            .register("soul_sand_valley", 1.0D, "minecraft:soul_sand", BiomeWeights.Dimension.NETHER)
+            .register("basalt_deltas", 1.0D, "netherupdatebackport:basalt", BiomeWeights.Dimension.NETHER);
 
     @Mod.Instance(MOD_ID)
     public static NetherUpdateBackport instance;

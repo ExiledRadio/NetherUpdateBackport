@@ -419,8 +419,6 @@ config.netherupdatebackport.changes.parrotNetherMobs=Papağanlar Nether yaratık
 config.netherupdatebackport.changes.parrotNetherMobs.tooltip=Papağanlar hoglinleri, piglinleri, piglin vahşilerini ve zoglinleri taklit eder.
 config.netherupdatebackport.biomes.enabled=Etkin
 config.netherupdatebackport.biomes.enabled.tooltip=Kızıl orman, çarpık orman, ruh kumu vadisi ve bazalt deltaları; bundan sonra oluşturulan Nether yığınlarında, dünyanın oluşturucu koduna göre 1.16'daki gibi yerleştirilir. Daha önce oluşturulan yığınlar Nether atıkları olarak kalır. Kapalıyken hiçbir şey kaydedilmez.
-config.netherupdatebackport.biomes.weights=Ağırlıklar
-config.netherupdatebackport.biomes.weights.tooltip=Her Nether biyomunun ne kadar yer kapladığı; 'biome=number' biçiminde: 1, 1.16'nın değeridir (ve haritayı o kod için 1.16'dakiyle aynı tutar), daha fazlası biyomu büyütür, daha azı küçültür, 0 kaldırır. Biyomlar: nether_wastes, crimson_forest, warped_forest, soul_sand_valley ve basalt_deltas.
 config.netherupdatebackport.biomes.otherMods=Diğer modların Nether biyomları
 config.netherupdatebackport.biomes.otherMods.tooltip=Başka bir mod Nether'ı zaten değiştirdiyse (Biomes O' Plenty bunu yapar): BOTH onun Nether biyomlarını 1.16 Nether'ına, Biomes O' Plenty'nin yeni sürümlerde yerleştirdiği gibi kendi bölgelerine koyar. OURS yalnızca 1.16 biyomlarını, THEIRS yalnızca diğer modun Nether'ını tutar. Her dünya oluşturulduğu seçimi korur (1.2.1 öncesinden bir dünya sahip olduğu Nether'ı korur); bu ayar yeni dünyalar içindir. /netherbiomes bir dünyanınkini değiştirir.
 config.netherupdatebackport.structures.enabled=Etkin
