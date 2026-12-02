@@ -29,8 +29,6 @@ Biomes only appear in nether chunks you haven't explored yet.
 
 Piglins love gold. Throw them a gold ingot and they barter it for something. They attack you if you wear no gold armor, open their chests or break gold nearby.
 
-![A piglin admiring a gold ingot](https://media.forgecdn.net/attachments/2315/517/nu-piglin-bartering-jpg.jpg)
-
 ![A piglin bartering a gold ingot](https://media.forgecdn.net/attachments/description/1790727/description_00319dcf-d202-4ec7-9fe8-de47392345fe.gif)
 
 Piglin brutes guard bastions and attack everyone. Hoglins charge and toss you into the air. Taken out of the nether, piglins and hoglins turn into zombified piglins and zoglins.
@@ -40,8 +38,6 @@ Piglin brutes guard bastions and attack everyone. Hoglins charge and toss you in
 Striders walk on lava. Saddle one and steer it with a warped fungus on a stick.
 
 Zombie pigmen are now zombified piglins, with 1.16's look and anger rules. Existing farms keep working.
-
-![A strider jockey and saddled striders on the lava sea](https://media.forgecdn.net/attachments/2315/511/nu-strider-lava-jpg.jpg)
 
 ![A saddled strider walking across the lava sea](https://media.forgecdn.net/attachments/description/1790727/description_dd632b1b-8256-42c7-ba75-3941fd1e9c16.gif)
 
@@ -68,8 +64,6 @@ Without Village & Pillage Backport, this mod brings its own smithing table.
 ## Blocks
 
 Blackstone and its polished and brick forms, basalt, crimson and warped wood in every shape, nylium, fungi, roots, vines, shroomlight, soul soil, soul fire, soul torches, lanterns and campfires, chain, crying obsidian, the respawn anchor, the lodestone, the target block, nether gold ore and quartz bricks.
-
-![A respawn anchor with two charges](https://media.forgecdn.net/attachments/2315/513/nu-respawn-anchor-jpg.jpg)
 
 ![A respawn anchor charging with glowstone](https://media.forgecdn.net/attachments/description/1790727/description_21e65baa-d9a7-435c-8f6c-0cf67df81d45.gif)
 
