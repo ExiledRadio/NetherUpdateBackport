@@ -494,14 +494,6 @@ public final class ModConfig {
         public boolean enabled = true;
 
         @Config.RequiresWorldRestart
-        @Config.Comment({"How much room each nether biome takes, as 'biome=number': 1 is 1.16's (and keeps the map the same as",
-                "1.16's for the seed), more grows a biome, less shrinks it, 0 removes it. Biomes are nether_wastes,",
-                "crimson_forest, warped_forest, soul_sand_valley and basalt_deltas."})
-        @Setting.NewChunks
-        @Config.LangKey("config.netherupdatebackport.biomes.weights")
-        public String[] weights = {"nether_wastes=1", "crimson_forest=1", "warped_forest=1", "soul_sand_valley=1", "basalt_deltas=1"};
-
-        @Config.RequiresWorldRestart
         @Config.Comment({"When another mod has already replaced the nether (Biomes O' Plenty does): BOTH puts its nether biomes in",
                 "the 1.16 nether, in regions of their own as Biomes O' Plenty places them in newer versions. OURS keeps only the 1.16",
                 "biomes, THEIRS only the other mod's nether. Each world keeps the choice it was made with (a world from before",

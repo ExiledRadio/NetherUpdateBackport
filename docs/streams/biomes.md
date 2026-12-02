@@ -50,7 +50,7 @@ entity or packet ids. Proposal A of *Decided* item 1.
     one biome per column, so a column takes the fuzzed biome at y 64 (`COLUMN_Y`).
     `NetherBiomeSource.dump(seed, qx0, qz0, n, out)` writes the 4-block grid as 1.16 numeric ids (8, 170-173) for
     the seed check.
-*   `biomes.weights`: a weight divides a point's fitness (bigger grows the biome), 0 removes it; all 1 (the default)
+*   `biomes.weights` (Backport Core's one list since NU 1.3.0 / Core 1.6.0, lines `netherupdatebackport:<biome>=<n>`): a weight divides a point's fitness (bigger grows the biome), 0 removes it; all 1 (the default)
     is exactly vanilla.
 *   **Surfaces** (`NetherSurfaces`, on `ChunkGeneratorEvent.ReplaceBiomeBlocks`, answered DENY when a chunk has any
     new biome): 1.12.2's own `buildSurfaces` algorithm, run per column with the generator's own noise and random

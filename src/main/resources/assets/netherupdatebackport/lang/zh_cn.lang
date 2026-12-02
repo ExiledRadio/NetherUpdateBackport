@@ -419,8 +419,6 @@ config.netherupdatebackport.changes.parrotNetherMobs=鹦鹉模仿下界生物
 config.netherupdatebackport.changes.parrotNetherMobs.tooltip=鹦鹉会模仿疣猪兽、猪灵、猪灵蛮兵和僵尸疣猪兽。
 config.netherupdatebackport.biomes.enabled=启用
 config.netherupdatebackport.biomes.enabled.tooltip=绯红森林、诡异森林、灵魂沙峡谷和玄武岩三角洲，出现在从现在起生成的下界区块中，并按照世界种子以1.16的方式分布。之前生成的区块仍是下界荒地。关闭时，不注册任何内容。
-config.netherupdatebackport.biomes.weights=权重
-config.netherupdatebackport.biomes.weights.tooltip=每个下界生物群系所占的空间，格式为'biome=number'：1即1.16的值（并让该种子的地图与1.16保持一致），更大会让生物群系扩大，更小会让它缩小，0则移除它。生物群系有nether_wastes、crimson_forest、warped_forest、soul_sand_valley和basalt_deltas。
 config.netherupdatebackport.biomes.otherMods=其他模组的下界生物群系
 config.netherupdatebackport.biomes.otherMods.tooltip=当其他模组已替换下界时（Biomes O' Plenty 会这样做）：BOTH 将其下界生物群系放入 1.16 的下界，作为独立的区域，与新版本 Biomes O' Plenty 的放置方式相同。OURS 只保留 1.16 的生物群系，THEIRS 只保留其他模组的下界。每个世界保留其创建时的选择（1.2.1 之前的世界保留原有的下界）；此设置用于新世界。/netherbiomes 可更改某个世界的选择。
 config.netherupdatebackport.structures.enabled=启用

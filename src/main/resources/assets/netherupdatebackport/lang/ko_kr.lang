@@ -419,8 +419,6 @@ config.netherupdatebackport.changes.parrotNetherMobs=앵무새가 네더 몹을 
 config.netherupdatebackport.changes.parrotNetherMobs.tooltip=앵무새가 호글린, 피글린, 피글린 야수, 조글린을 흉내 냅니다.
 config.netherupdatebackport.biomes.enabled=활성화
 config.netherupdatebackport.biomes.enabled.tooltip=진홍빛 숲, 뒤틀린 숲, 영혼 모래 골짜기, 현무암 삼각주가 지금부터 생성되는 네더 청크에 세계 시드에 따라 1.16과 같은 배치로 나타납니다. 그 전에 생성된 청크는 네더 황무지로 남습니다. 끄면 아무것도 등록되지 않습니다.
-config.netherupdatebackport.biomes.weights=가중치
-config.netherupdatebackport.biomes.weights.tooltip=네더 생물 군계마다 차지하는 넓이. 'biome=number' 형식이며, 1은 1.16의 값(해당 시드에서 1.16과 같은 지도를 유지함)이고, 더 크면 생물 군계가 넓어지고, 더 작으면 좁아지며, 0이면 없어집니다. 생물 군계는 nether_wastes, crimson_forest, warped_forest, soul_sand_valley, basalt_deltas입니다.
 config.netherupdatebackport.biomes.otherMods=다른 모드의 네더 생물 군계
 config.netherupdatebackport.biomes.otherMods.tooltip=다른 모드가 이미 네더를 바꿨을 때(Biomes O' Plenty가 그렇습니다): BOTH는 그 모드의 네더 생물 군계를 1.16 네더에, 최신 버전의 Biomes O' Plenty처럼 자체 지역으로 배치합니다. OURS는 1.16 생물 군계만, THEIRS는 다른 모드의 네더만 남깁니다. 각 월드는 생성될 때의 선택을 유지합니다(1.2.1 이전 월드는 기존 네더를 유지합니다). 이 설정은 새 월드에 적용됩니다. /netherbiomes로 월드별로 바꿀 수 있습니다.
 config.netherupdatebackport.structures.enabled=활성화

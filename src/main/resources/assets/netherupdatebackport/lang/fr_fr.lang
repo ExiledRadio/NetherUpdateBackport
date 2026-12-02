@@ -419,8 +419,6 @@ config.netherupdatebackport.changes.parrotNetherMobs=Les perroquets imitent les 
 config.netherupdatebackport.changes.parrotNetherMobs.tooltip=Les perroquets imitent les hoglins, les piglins, les piglins barbares et les zoglins.
 config.netherupdatebackport.biomes.enabled=Activé
 config.netherupdatebackport.biomes.enabled.tooltip=La forêt carmin, la forêt biscornue, la vallée des âmes et les deltas de basalte, dans les chunks du Nether générés à partir de maintenant, disposés comme dans la 1.16 selon la graine du monde. Les chunks générés auparavant restent des terres désolées du Nether. Désactivé, rien n'est enregistré.
-config.netherupdatebackport.biomes.weights=Poids
-config.netherupdatebackport.biomes.weights.tooltip=La place que prend chaque biome du Nether, sous la forme 'biome=number' : 1 correspond à la 1.16 (et garde la même carte que la 1.16 pour la graine), plus agrandit un biome, moins le réduit, 0 le supprime. Les biomes sont nether_wastes, crimson_forest, warped_forest, soul_sand_valley et basalt_deltas.
 config.netherupdatebackport.biomes.otherMods=Biomes du Nether des autres mods
 config.netherupdatebackport.biomes.otherMods.tooltip=Quand un autre mod a déjà remplacé le Nether (Biomes O' Plenty le fait) : BOTH place ses biomes du Nether dans le Nether de la 1.16, dans leurs propres régions, comme Biomes O' Plenty les place dans les versions récentes. OURS ne garde que les biomes de la 1.16, THEIRS que le Nether de l'autre mod. Chaque monde garde le choix avec lequel il a été créé (un monde d'avant la 1.2.1 garde le Nether qu'il avait) ; ce réglage vaut pour les nouveaux mondes. /netherbiomes le change pour un monde.
 config.netherupdatebackport.structures.enabled=Activé

@@ -89,8 +89,6 @@ config.netherupdatebackport.changes.blockSounds=Звуки блоков
 config.netherupdatebackport.changes.blockSounds.tooltip=Незерак, незерские кирпичи, незерский нарост и его блок, костные блоки, руда незерского кварца и песок душ звучат как в 1.16.
 config.netherupdatebackport.biomes.enabled=Включено
 config.netherupdatebackport.biomes.enabled.tooltip=Багровый лес, искажённый лес, долина песка душ и базальтовые дельты в чанках Незера, сгенерированных с этого момента, расположенные как в 1.16 для ключа генератора мира. Чанки, сгенерированные раньше, остаются пустошами Незера. Если выключено, ничего из этого не регистрируется.
-config.netherupdatebackport.biomes.weights=Веса
-config.netherupdatebackport.biomes.weights.tooltip=Сколько места занимает каждый биом Незера, в виде 'biome=number': 1 — как в 1.16 (и карта остаётся такой же, как в 1.16 для этого ключа), больше — биом растёт, меньше — сжимается, 0 — убирает его. Биомы: nether_wastes, crimson_forest, warped_forest, soul_sand_valley и basalt_deltas.
 config.netherupdatebackport.biomes.otherMods=Биомы Незера других модов
 config.netherupdatebackport.biomes.otherMods.tooltip=Если другой мод уже заменил Незер (так делает Biomes O' Plenty): BOTH помещает его биомы Незера в Незер 1.16, в собственные регионы, как Biomes O' Plenty размещает их в новых версиях. OURS оставляет только биомы 1.16, THEIRS — только Незер другого мода. Каждый мир сохраняет выбор, с которым он был создан (мир до 1.2.1 сохраняет свой прежний Незер); эта настройка задаёт выбор для новых миров. /netherbiomes меняет его для мира.
 config.netherupdatebackport.structures.enabled=Включено

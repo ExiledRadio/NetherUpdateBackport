@@ -235,6 +235,47 @@ public final class BiomeSelfTest implements SelfTest {
         }
         c.eq(0, crimson, "weight 0 removes crimson forests");
         c.ok(warped > warpedBefore * 3 / 2, "weight 3 grows warped forests: " + warpedBefore + " -> " + warped);
+        coreWeights(c, a);
+    }
+
+    /** The weights come from Backport Core's one list (Core 1.6.0): its Nether tab, read as this mod always read them. */
+    private static void coreWeights(Check c, NetherBiomeSource vanilla) {
+        for (NetherBiomes.Kind k : NetherBiomes.Kind.values()) {
+            com.exiledradio.backportcore.worldgen.BiomeWeights.Registered r =
+                    com.exiledradio.backportcore.worldgen.BiomeWeights.registered(com.exiledradio.netherupdatebackport.NetherUpdateBackport.MOD_ID, k.id);
+            c.ok(r != null && r.dimension() == com.exiledradio.backportcore.worldgen.BiomeWeights.Dimension.NETHER,
+                    k.id + " is in the Nether tab of Core's Biome Weights page");
+        }
+        String[] saved = com.exiledradio.backportcore.CoreConfig.biomes.weights;
+        try {
+            // Core's defaults: every weight 1, the same nether as no weights (1.16's map for the seed).
+            com.exiledradio.backportcore.CoreConfig.biomes.weights = new com.exiledradio.backportcore.CoreConfig.BiomeSettings().weights;
+            NetherBiomeSource byDefault = new NetherBiomeSource(12345L, BiomeContent.weights(), true);
+            int differ = 0;
+            for (int qx = -150; qx < 150; qx++) {
+                for (int qz = -150; qz < 150; qz++) {
+                    differ += byDefault.noiseKind(qx * 4, 0, qz * 4) != vanilla.noiseKind(qx * 4, 0, qz * 4) ? 1 : 0;
+                }
+            }
+            c.eq(0, differ, "Core's default weights give 1.16's nether for the seed at 90000 cells");
+            com.exiledradio.backportcore.CoreConfig.biomes.weights = new String[] {"netherupdatebackport:crimson_forest=0",
+                    "warped_forest=3", "othermod:basalt_deltas=0", "soul_sand_valley=oops"};
+            Map<NetherBiomes.Kind, Float> w = BiomeContent.weights();
+            c.ok(Float.valueOf(0.0F).equals(w.get(NetherBiomes.Kind.CRIMSON_FOREST)) && Float.valueOf(3.0F).equals(w.get(NetherBiomes.Kind.WARPED_FOREST)),
+                    "Core's lines are read: " + w);
+            c.ok(!w.containsKey(NetherBiomes.Kind.BASALT_DELTAS) && !w.containsKey(NetherBiomes.Kind.SOUL_SAND_VALLEY),
+                    "another mod's line and an unreadable number are left out (1)");
+            NetherBiomeSource fromCore = new NetherBiomeSource(12345L, w);
+            int crimson = 0;
+            for (int qx = 0; qx < 200; qx++) {
+                for (int qz = 0; qz < 200; qz++) {
+                    crimson += fromCore.noiseKind(qx * 4, 0, qz * 4) == NetherBiomes.Kind.CRIMSON_FOREST ? 1 : 0;
+                }
+            }
+            c.eq(0, crimson, "Core's crimson_forest=0 removes crimson forests");
+        } finally {
+            com.exiledradio.backportcore.CoreConfig.biomes.weights = saved;
+        }
     }
 
     /** The oracle's letter for a biome (tools/structure/oracle, StructureOracle.letter). */

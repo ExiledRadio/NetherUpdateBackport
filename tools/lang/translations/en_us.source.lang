@@ -89,8 +89,6 @@ config.netherupdatebackport.changes.blockSounds=Block sounds
 config.netherupdatebackport.changes.blockSounds.tooltip=Netherrack, nether bricks, nether wart and its block, bone blocks, quartz ore and soul sand sound as in 1.16.
 config.netherupdatebackport.biomes.enabled=Enabled
 config.netherupdatebackport.biomes.enabled.tooltip=The crimson forest, warped forest, soul sand valley and basalt deltas, in nether chunks generated from now on, laid out as in 1.16 for the world's seed. Chunks generated before stay nether wastes. Off, nothing is registered.
-config.netherupdatebackport.biomes.weights=Weights
-config.netherupdatebackport.biomes.weights.tooltip=How much room each nether biome takes, as 'biome=number': 1 is 1.16's (and keeps the map the same as 1.16's for the seed), more grows a biome, less shrinks it, 0 removes it. Biomes are nether_wastes, crimson_forest, warped_forest, soul_sand_valley and basalt_deltas.
 config.netherupdatebackport.biomes.otherMods=Other mods' nether biomes
 config.netherupdatebackport.biomes.otherMods.tooltip=When another mod has already replaced the nether (Biomes O' Plenty does): BOTH puts its nether biomes in the 1.16 nether, in regions of their own as Biomes O' Plenty places them in newer versions. OURS keeps only the 1.16 biomes, THEIRS only the other mod's nether. Each world keeps the choice it was made with (a world from before 1.2.1 keeps the nether it had); this sets it for new worlds. /netherbiomes changes a world's.
 config.netherupdatebackport.structures.enabled=Enabled
