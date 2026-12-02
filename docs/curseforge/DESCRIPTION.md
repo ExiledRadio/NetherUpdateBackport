@@ -31,7 +31,7 @@ Piglins love gold. Throw them a gold ingot and they barter it for something. The
 
 ![A piglin admiring a gold ingot](https://media.forgecdn.net/attachments/2315/517/nu-piglin-bartering-jpg.jpg)
 
-![A piglin bartering a gold ingot](https://raw.githubusercontent.com/ExiledRadio/BackportCore/media/gifs/nether-update/nu-piglin-bartering.gif)
+![A piglin bartering a gold ingot](https://media.forgecdn.net/attachments/description/1790727/description_00319dcf-d202-4ec7-9fe8-de47392345fe.gif)
 
 Piglin brutes guard bastions and attack everyone. Hoglins charge and toss you into the air. Taken out of the nether, piglins and hoglins turn into zombified piglins and zoglins.
 
@@ -43,7 +43,7 @@ Zombie pigmen are now zombified piglins, with 1.16's look and anger rules. Exist
 
 ![A strider jockey and saddled striders on the lava sea](https://media.forgecdn.net/attachments/2315/511/nu-strider-lava-jpg.jpg)
 
-![A saddled strider walking across the lava sea](https://raw.githubusercontent.com/ExiledRadio/BackportCore/media/gifs/nether-update/nu-strider-lava.gif)
+![A saddled strider walking across the lava sea](https://media.forgecdn.net/attachments/description/1790727/description_dd632b1b-8256-42c7-ba75-3941fd1e9c16.gif)
 
 ## Structures
 
@@ -71,7 +71,7 @@ Blackstone and its polished and brick forms, basalt, crimson and warped wood in 
 
 ![A respawn anchor with two charges](https://media.forgecdn.net/attachments/2315/513/nu-respawn-anchor-jpg.jpg)
 
-![A respawn anchor charging with glowstone](https://raw.githubusercontent.com/ExiledRadio/BackportCore/media/gifs/nether-update/nu-respawn-anchor.gif)
+![A respawn anchor charging with glowstone](https://media.forgecdn.net/attachments/description/1790727/description_21e65baa-d9a7-435c-8f6c-0cf67df81d45.gif)
 
 ![Soul lanterns and lanterns hanging on chains](https://media.forgecdn.net/attachments/2315/514/nu-chains-lanterns-jpg.jpg)
 
