@@ -1,10 +1,9 @@
 # 1.3.0
 
-*   **Dynamic Trees**: with Dynamic Trees - Backport 1.2.0, the huge crimson and warped fungi in the forests and from bone meal are dynamic fungi, the same fungi in the same places. Without it they stay as they were.
-*   **Biome weights moved to Backport Core 1.6.0**: how much room each nether biome takes is now set under Biome Weights: Nether on the settings screen's Family page, or in `config/backportcore.cfg` under `biomes.weights` as `netherupdatebackport:crimson_forest` and so on. The numbers mean the same: 1 is 1.16's nether for the seed, more grows a biome, less shrinks it, 0 removes it. This mod's own `biomes.weights` is gone: the first start with this version copies your values across, then removes the old key. `biomes.enabled` and `biomes.otherMods` stay here.
-*   The coremod's shared helpers now come from Backport Core 1.6.0 (`AsmUtil`) instead of a copy in this mod. No change in game.
-*   For mod authors: the composter hand-over now uses Backport Core's shared code instead of a copy of it. Nothing changes in game.
-*   Baby mob models now use Backport Core's shared model code. Nothing changes in game.
+*   **Dynamic fungi**: with Dynamic Trees - Backport 1.2.0, huge crimson and warped fungi in the forests and from bone meal are dynamic fungi, in the same places.
+*   **Nether biome weights moved to Backport Core**: set them under the Nether heading in the Biome Weights section at the bottom of Backport Core's Family page, or `biomes.weights` in `config/backportcore.cfg` (`netherupdatebackport:crimson_forest`). Your old `biomes.weights` values are copied over on first start. `biomes.enabled` and `biomes.otherMods` stay here.
+*   The jar is now named `Backport-NetherUpdate-1.3.0.jar`. If you install by hand, delete the old `NetherUpdateBackport-*.jar` first, or Forge stops with a duplicate mod error.
+*   For mod authors: the coremod helpers, baby models and the composter hand-over use Backport Core's shared code.
 
 Needs Backport Core 1.6.0 or newer.
 
