@@ -1,54 +1,54 @@
 {
   "block.basalt.break": {
     "sounds": [
-      "netherupdatebackport:block/basalt/break1",
-      "netherupdatebackport:block/basalt/break2",
-      "netherupdatebackport:block/basalt/break3",
-      "netherupdatebackport:block/basalt/break4",
-      "netherupdatebackport:block/basalt/break5"
+      "backportcore:shared/block/basalt/break1",
+      "backportcore:shared/block/basalt/break2",
+      "backportcore:shared/block/basalt/break3",
+      "backportcore:shared/block/basalt/break4",
+      "backportcore:shared/block/basalt/break5"
     ],
     "subtitle": "subtitles.block.generic.break"
   },
   "block.basalt.step": {
     "sounds": [
-      "netherupdatebackport:block/basalt/step1",
-      "netherupdatebackport:block/basalt/step2",
-      "netherupdatebackport:block/basalt/step3",
-      "netherupdatebackport:block/basalt/step4",
-      "netherupdatebackport:block/basalt/step5",
-      "netherupdatebackport:block/basalt/step6"
+      "backportcore:shared/block/basalt/step1",
+      "backportcore:shared/block/basalt/step2",
+      "backportcore:shared/block/basalt/step3",
+      "backportcore:shared/block/basalt/step4",
+      "backportcore:shared/block/basalt/step5",
+      "backportcore:shared/block/basalt/step6"
     ],
     "subtitle": "subtitles.block.generic.footsteps"
   },
   "block.basalt.place": {
     "sounds": [
-      "netherupdatebackport:block/basalt/break1",
-      "netherupdatebackport:block/basalt/break2",
-      "netherupdatebackport:block/basalt/break3",
-      "netherupdatebackport:block/basalt/break4",
-      "netherupdatebackport:block/basalt/break5"
+      "backportcore:shared/block/basalt/break1",
+      "backportcore:shared/block/basalt/break2",
+      "backportcore:shared/block/basalt/break3",
+      "backportcore:shared/block/basalt/break4",
+      "backportcore:shared/block/basalt/break5"
     ],
     "subtitle": "subtitles.block.generic.place"
   },
   "block.basalt.hit": {
     "sounds": [
-      "netherupdatebackport:block/basalt/step1",
-      "netherupdatebackport:block/basalt/step2",
-      "netherupdatebackport:block/basalt/step3",
-      "netherupdatebackport:block/basalt/step4",
-      "netherupdatebackport:block/basalt/step5",
-      "netherupdatebackport:block/basalt/step6"
+      "backportcore:shared/block/basalt/step1",
+      "backportcore:shared/block/basalt/step2",
+      "backportcore:shared/block/basalt/step3",
+      "backportcore:shared/block/basalt/step4",
+      "backportcore:shared/block/basalt/step5",
+      "backportcore:shared/block/basalt/step6"
     ],
     "subtitle": "subtitles.block.generic.hit"
   },
   "block.basalt.fall": {
     "sounds": [
-      "netherupdatebackport:block/basalt/step1",
-      "netherupdatebackport:block/basalt/step2",
-      "netherupdatebackport:block/basalt/step3",
-      "netherupdatebackport:block/basalt/step4",
-      "netherupdatebackport:block/basalt/step5",
-      "netherupdatebackport:block/basalt/step6"
+      "backportcore:shared/block/basalt/step1",
+      "backportcore:shared/block/basalt/step2",
+      "backportcore:shared/block/basalt/step3",
+      "backportcore:shared/block/basalt/step4",
+      "backportcore:shared/block/basalt/step5",
+      "backportcore:shared/block/basalt/step6"
     ]
   },
   "block.gilded_blackstone.break": {
@@ -101,19 +101,19 @@
   "block.chain.break": {
     "sounds": [
       {
-        "name": "netherupdatebackport:block/chain/break1",
+        "name": "backportcore:shared/block/chain/break1",
         "volume": 0.5
       },
       {
-        "name": "netherupdatebackport:block/chain/break2",
+        "name": "backportcore:shared/block/chain/break2",
         "volume": 0.5
       },
       {
-        "name": "netherupdatebackport:block/chain/break3",
+        "name": "backportcore:shared/block/chain/break3",
         "volume": 0.5
       },
       {
-        "name": "netherupdatebackport:block/chain/break4",
+        "name": "backportcore:shared/block/chain/break4",
         "volume": 0.5
       }
     ],
@@ -121,31 +121,31 @@
   },
   "block.chain.step": {
     "sounds": [
-      "netherupdatebackport:block/chain/step1",
-      "netherupdatebackport:block/chain/step2",
-      "netherupdatebackport:block/chain/step3",
-      "netherupdatebackport:block/chain/step4",
-      "netherupdatebackport:block/chain/step5",
-      "netherupdatebackport:block/chain/step6"
+      "backportcore:shared/block/chain/step1",
+      "backportcore:shared/block/chain/step2",
+      "backportcore:shared/block/chain/step3",
+      "backportcore:shared/block/chain/step4",
+      "backportcore:shared/block/chain/step5",
+      "backportcore:shared/block/chain/step6"
     ],
     "subtitle": "subtitles.block.generic.footsteps"
   },
   "block.chain.place": {
     "sounds": [
       {
-        "name": "netherupdatebackport:block/chain/break1",
+        "name": "backportcore:shared/block/chain/break1",
         "volume": 0.5
       },
       {
-        "name": "netherupdatebackport:block/chain/break2",
+        "name": "backportcore:shared/block/chain/break2",
         "volume": 0.5
       },
       {
-        "name": "netherupdatebackport:block/chain/break3",
+        "name": "backportcore:shared/block/chain/break3",
         "volume": 0.5
       },
       {
-        "name": "netherupdatebackport:block/chain/break4",
+        "name": "backportcore:shared/block/chain/break4",
         "volume": 0.5
       }
     ],
@@ -154,27 +154,27 @@
   "block.chain.hit": {
     "sounds": [
       {
-        "name": "netherupdatebackport:block/chain/step1",
+        "name": "backportcore:shared/block/chain/step1",
         "volume": 0.8
       },
       {
-        "name": "netherupdatebackport:block/chain/step2",
+        "name": "backportcore:shared/block/chain/step2",
         "volume": 0.8
       },
       {
-        "name": "netherupdatebackport:block/chain/step3",
+        "name": "backportcore:shared/block/chain/step3",
         "volume": 0.8
       },
       {
-        "name": "netherupdatebackport:block/chain/step4",
+        "name": "backportcore:shared/block/chain/step4",
         "volume": 0.8
       },
       {
-        "name": "netherupdatebackport:block/chain/step5",
+        "name": "backportcore:shared/block/chain/step5",
         "volume": 0.8
       },
       {
-        "name": "netherupdatebackport:block/chain/step6",
+        "name": "backportcore:shared/block/chain/step6",
         "volume": 0.8
       }
     ],
@@ -182,12 +182,12 @@
   },
   "block.chain.fall": {
     "sounds": [
-      "netherupdatebackport:block/chain/step1",
-      "netherupdatebackport:block/chain/step2",
-      "netherupdatebackport:block/chain/step3",
-      "netherupdatebackport:block/chain/step4",
-      "netherupdatebackport:block/chain/step5",
-      "netherupdatebackport:block/chain/step6"
+      "backportcore:shared/block/chain/step1",
+      "backportcore:shared/block/chain/step2",
+      "backportcore:shared/block/chain/step3",
+      "backportcore:shared/block/chain/step4",
+      "backportcore:shared/block/chain/step5",
+      "backportcore:shared/block/chain/step6"
     ]
   },
   "block.nether_bricks.break": {
@@ -541,62 +541,62 @@
   "block.fungus.step": {
     "sounds": [
       {
-        "name": "netherupdatebackport:item/plant/netherwart1",
+        "name": "backportcore:shared/item/plant/netherwart1",
         "pitch": 0.9,
         "volume": 0.9
       },
       {
-        "name": "netherupdatebackport:item/plant/netherwart1",
+        "name": "backportcore:shared/item/plant/netherwart1",
         "pitch": 1.12,
         "volume": 0.9
       },
       {
-        "name": "netherupdatebackport:item/plant/netherwart2",
+        "name": "backportcore:shared/item/plant/netherwart2",
         "pitch": 0.9,
         "volume": 0.9
       },
       {
-        "name": "netherupdatebackport:item/plant/netherwart2",
+        "name": "backportcore:shared/item/plant/netherwart2",
         "pitch": 1.12,
         "volume": 0.9
       },
       {
-        "name": "netherupdatebackport:item/plant/netherwart3",
+        "name": "backportcore:shared/item/plant/netherwart3",
         "pitch": 0.9,
         "volume": 0.9
       },
       {
-        "name": "netherupdatebackport:item/plant/netherwart3",
+        "name": "backportcore:shared/item/plant/netherwart3",
         "pitch": 1.12,
         "volume": 0.9
       },
       {
-        "name": "netherupdatebackport:item/plant/netherwart4",
+        "name": "backportcore:shared/item/plant/netherwart4",
         "pitch": 0.9,
         "volume": 0.9
       },
       {
-        "name": "netherupdatebackport:item/plant/netherwart4",
+        "name": "backportcore:shared/item/plant/netherwart4",
         "pitch": 1.12,
         "volume": 0.9
       },
       {
-        "name": "netherupdatebackport:item/plant/netherwart5",
+        "name": "backportcore:shared/item/plant/netherwart5",
         "pitch": 0.9,
         "volume": 0.9
       },
       {
-        "name": "netherupdatebackport:item/plant/netherwart5",
+        "name": "backportcore:shared/item/plant/netherwart5",
         "pitch": 1.12,
         "volume": 0.9
       },
       {
-        "name": "netherupdatebackport:item/plant/netherwart6",
+        "name": "backportcore:shared/item/plant/netherwart6",
         "pitch": 0.9,
         "volume": 0.9
       },
       {
-        "name": "netherupdatebackport:item/plant/netherwart6",
+        "name": "backportcore:shared/item/plant/netherwart6",
         "pitch": 1.12,
         "volume": 0.9
       }
@@ -1046,38 +1046,38 @@
   "item.axe.strip": {
     "sounds": [
       {
-        "name": "netherupdatebackport:item/axe/strip1",
+        "name": "backportcore:item/axe/strip1",
         "volume": 0.9
       },
       {
-        "name": "netherupdatebackport:item/axe/strip1",
+        "name": "backportcore:item/axe/strip1",
         "pitch": 0.85,
         "volume": 0.9
       },
       {
-        "name": "netherupdatebackport:item/axe/strip2",
+        "name": "backportcore:item/axe/strip2",
         "volume": 0.9
       },
       {
-        "name": "netherupdatebackport:item/axe/strip2",
+        "name": "backportcore:item/axe/strip2",
         "pitch": 0.85,
         "volume": 0.9
       },
       {
-        "name": "netherupdatebackport:item/axe/strip3",
+        "name": "backportcore:item/axe/strip3",
         "volume": 0.9
       },
       {
-        "name": "netherupdatebackport:item/axe/strip3",
+        "name": "backportcore:item/axe/strip3",
         "pitch": 0.85,
         "volume": 0.9
       },
       {
-        "name": "netherupdatebackport:item/axe/strip4",
+        "name": "backportcore:item/axe/strip4",
         "volume": 0.9
       },
       {
-        "name": "netherupdatebackport:item/axe/strip4",
+        "name": "backportcore:item/axe/strip4",
         "pitch": 0.85,
         "volume": 0.9
       }
@@ -1086,7 +1086,7 @@
   },
   "block.growing_plant.crop": {
     "sounds": [
-      "netherupdatebackport:mob/sheep/shear"
+      "backportcore:shared/mob/sheep/shear"
     ],
     "subtitle": "subtitles.netherupdatebackport.block.growing_plant.crop"
   },
@@ -1266,12 +1266,12 @@
   },
   "block.campfire.crackle": {
     "sounds": [
-      "netherupdatebackport:block/campfire/crackle1",
-      "netherupdatebackport:block/campfire/crackle2",
-      "netherupdatebackport:block/campfire/crackle3",
-      "netherupdatebackport:block/campfire/crackle4",
-      "netherupdatebackport:block/campfire/crackle5",
-      "netherupdatebackport:block/campfire/crackle6"
+      "backportcore:block/campfire/crackle1",
+      "backportcore:block/campfire/crackle2",
+      "backportcore:block/campfire/crackle3",
+      "backportcore:block/campfire/crackle4",
+      "backportcore:block/campfire/crackle5",
+      "backportcore:block/campfire/crackle6"
     ],
     "subtitle": "subtitles.netherupdatebackport.block.campfire.crackle"
   },
@@ -1279,67 +1279,67 @@
     "sounds": [
       {
         "attenuation_distance": 12,
-        "name": "netherupdatebackport:enchant/soulspeed/soulspeed1",
+        "name": "backportcore:shared/enchant/soulspeed/soulspeed1",
         "volume": 0.25
       },
       {
         "attenuation_distance": 12,
-        "name": "netherupdatebackport:enchant/soulspeed/soulspeed2",
+        "name": "backportcore:shared/enchant/soulspeed/soulspeed2",
         "volume": 0.25
       },
       {
         "attenuation_distance": 12,
-        "name": "netherupdatebackport:enchant/soulspeed/soulspeed3",
+        "name": "backportcore:shared/enchant/soulspeed/soulspeed3",
         "volume": 0.25
       },
       {
         "attenuation_distance": 12,
-        "name": "netherupdatebackport:enchant/soulspeed/soulspeed4",
+        "name": "backportcore:shared/enchant/soulspeed/soulspeed4",
         "volume": 0.25
       },
       {
         "attenuation_distance": 12,
-        "name": "netherupdatebackport:enchant/soulspeed/soulspeed5",
+        "name": "backportcore:shared/enchant/soulspeed/soulspeed5",
         "volume": 0.25
       },
       {
         "attenuation_distance": 12,
-        "name": "netherupdatebackport:enchant/soulspeed/soulspeed6",
+        "name": "backportcore:shared/enchant/soulspeed/soulspeed6",
         "volume": 0.25
       },
       {
         "attenuation_distance": 12,
-        "name": "netherupdatebackport:enchant/soulspeed/soulspeed7",
+        "name": "backportcore:shared/enchant/soulspeed/soulspeed7",
         "volume": 0.25
       },
       {
         "attenuation_distance": 12,
-        "name": "netherupdatebackport:enchant/soulspeed/soulspeed8",
+        "name": "backportcore:shared/enchant/soulspeed/soulspeed8",
         "volume": 0.25
       },
       {
         "attenuation_distance": 12,
-        "name": "netherupdatebackport:enchant/soulspeed/soulspeed9",
+        "name": "backportcore:shared/enchant/soulspeed/soulspeed9",
         "volume": 0.25
       },
       {
         "attenuation_distance": 12,
-        "name": "netherupdatebackport:enchant/soulspeed/soulspeed10",
+        "name": "backportcore:shared/enchant/soulspeed/soulspeed10",
         "volume": 0.25
       },
       {
         "attenuation_distance": 12,
-        "name": "netherupdatebackport:enchant/soulspeed/soulspeed11",
+        "name": "backportcore:shared/enchant/soulspeed/soulspeed11",
         "volume": 0.25
       },
       {
         "attenuation_distance": 12,
-        "name": "netherupdatebackport:enchant/soulspeed/soulspeed12",
+        "name": "backportcore:shared/enchant/soulspeed/soulspeed12",
         "volume": 0.25
       },
       {
         "attenuation_distance": 12,
-        "name": "netherupdatebackport:enchant/soulspeed/soulspeed13",
+        "name": "backportcore:shared/enchant/soulspeed/soulspeed13",
         "volume": 0.25
       }
     ],
@@ -1357,12 +1357,12 @@
   },
   "block.ancient_debris.step": {
     "sounds": [
-      "netherupdatebackport:block/basalt/step1",
-      "netherupdatebackport:block/basalt/step2",
-      "netherupdatebackport:block/basalt/step3",
-      "netherupdatebackport:block/basalt/step4",
-      "netherupdatebackport:block/basalt/step5",
-      "netherupdatebackport:block/basalt/step6"
+      "backportcore:shared/block/basalt/step1",
+      "backportcore:shared/block/basalt/step2",
+      "backportcore:shared/block/basalt/step3",
+      "backportcore:shared/block/basalt/step4",
+      "backportcore:shared/block/basalt/step5",
+      "backportcore:shared/block/basalt/step6"
     ],
     "subtitle": "subtitles.block.generic.footsteps"
   },
@@ -1378,23 +1378,23 @@
   },
   "block.ancient_debris.hit": {
     "sounds": [
-      "netherupdatebackport:block/basalt/step1",
-      "netherupdatebackport:block/basalt/step2",
-      "netherupdatebackport:block/basalt/step3",
-      "netherupdatebackport:block/basalt/step4",
-      "netherupdatebackport:block/basalt/step5",
-      "netherupdatebackport:block/basalt/step6"
+      "backportcore:shared/block/basalt/step1",
+      "backportcore:shared/block/basalt/step2",
+      "backportcore:shared/block/basalt/step3",
+      "backportcore:shared/block/basalt/step4",
+      "backportcore:shared/block/basalt/step5",
+      "backportcore:shared/block/basalt/step6"
     ],
     "subtitle": "subtitles.block.generic.hit"
   },
   "block.ancient_debris.fall": {
     "sounds": [
-      "netherupdatebackport:block/basalt/step1",
-      "netherupdatebackport:block/basalt/step2",
-      "netherupdatebackport:block/basalt/step3",
-      "netherupdatebackport:block/basalt/step4",
-      "netherupdatebackport:block/basalt/step5",
-      "netherupdatebackport:block/basalt/step6"
+      "backportcore:shared/block/basalt/step1",
+      "backportcore:shared/block/basalt/step2",
+      "backportcore:shared/block/basalt/step3",
+      "backportcore:shared/block/basalt/step4",
+      "backportcore:shared/block/basalt/step5",
+      "backportcore:shared/block/basalt/step6"
     ]
   },
   "block.netherite_block.break": {
@@ -1974,15 +1974,15 @@
     "category": "block",
     "sounds": [
       {
-        "name": "netherupdatebackport:block/smithing_table/smithing_table1",
+        "name": "backportcore:shared/block/smithing_table/smithing_table1",
         "stream": false
       },
       {
-        "name": "netherupdatebackport:block/smithing_table/smithing_table2",
+        "name": "backportcore:shared/block/smithing_table/smithing_table2",
         "stream": false
       },
       {
-        "name": "netherupdatebackport:block/smithing_table/smithing_table3",
+        "name": "backportcore:shared/block/smithing_table/smithing_table3",
         "stream": false
       }
     ]
@@ -2022,49 +2022,49 @@
     "category": "player",
     "sounds": [
       {
-        "name": "netherupdatebackport:item/crossbow/shoot1",
+        "name": "backportcore:shared/item/crossbow/shoot1",
         "volume": 0.8,
         "stream": false
       },
       {
-        "name": "netherupdatebackport:item/crossbow/shoot1",
+        "name": "backportcore:shared/item/crossbow/shoot1",
         "volume": 0.9,
         "stream": false
       },
       {
-        "name": "netherupdatebackport:item/crossbow/shoot1",
+        "name": "backportcore:shared/item/crossbow/shoot1",
         "pitch": 0.9,
         "volume": 0.9,
         "stream": false
       },
       {
-        "name": "netherupdatebackport:item/crossbow/shoot2",
+        "name": "backportcore:shared/item/crossbow/shoot2",
         "volume": 0.8,
         "stream": false
       },
       {
-        "name": "netherupdatebackport:item/crossbow/shoot2",
+        "name": "backportcore:shared/item/crossbow/shoot2",
         "volume": 0.9,
         "stream": false
       },
       {
-        "name": "netherupdatebackport:item/crossbow/shoot2",
+        "name": "backportcore:shared/item/crossbow/shoot2",
         "pitch": 0.9,
         "volume": 0.9,
         "stream": false
       },
       {
-        "name": "netherupdatebackport:item/crossbow/shoot3",
+        "name": "backportcore:shared/item/crossbow/shoot3",
         "volume": 0.8,
         "stream": false
       },
       {
-        "name": "netherupdatebackport:item/crossbow/shoot3",
+        "name": "backportcore:shared/item/crossbow/shoot3",
         "volume": 0.9,
         "stream": false
       },
       {
-        "name": "netherupdatebackport:item/crossbow/shoot3",
+        "name": "backportcore:shared/item/crossbow/shoot3",
         "pitch": 0.9,
         "volume": 0.9,
         "stream": false
@@ -2076,7 +2076,7 @@
     "category": "player",
     "sounds": [
       {
-        "name": "netherupdatebackport:item/crossbow/loading_start",
+        "name": "backportcore:shared/item/crossbow/loading_start",
         "volume": 0.3,
         "stream": false
       }
@@ -2087,58 +2087,58 @@
     "category": "player",
     "sounds": [
       {
-        "name": "netherupdatebackport:item/crossbow/loading_middle1",
+        "name": "backportcore:shared/item/crossbow/loading_middle1",
         "volume": 0.65,
         "stream": false
       },
       {
-        "name": "netherupdatebackport:item/crossbow/loading_middle1",
+        "name": "backportcore:shared/item/crossbow/loading_middle1",
         "pitch": 0.95,
         "volume": 0.65,
         "stream": false
       },
       {
-        "name": "netherupdatebackport:item/crossbow/loading_middle1",
+        "name": "backportcore:shared/item/crossbow/loading_middle1",
         "pitch": 1.2,
         "volume": 0.65,
         "stream": false
       },
       {
-        "name": "netherupdatebackport:item/crossbow/loading_middle2",
+        "name": "backportcore:shared/item/crossbow/loading_middle2",
         "volume": 0.65,
         "stream": false
       },
       {
-        "name": "netherupdatebackport:item/crossbow/loading_middle2",
+        "name": "backportcore:shared/item/crossbow/loading_middle2",
         "pitch": 0.9,
         "volume": 0.65,
         "stream": false
       },
       {
-        "name": "netherupdatebackport:item/crossbow/loading_middle2",
+        "name": "backportcore:shared/item/crossbow/loading_middle2",
         "pitch": 1.05,
         "volume": 0.65,
         "stream": false
       },
       {
-        "name": "netherupdatebackport:item/crossbow/loading_middle3",
+        "name": "backportcore:shared/item/crossbow/loading_middle3",
         "volume": 0.65,
         "stream": false
       },
       {
-        "name": "netherupdatebackport:item/crossbow/loading_middle3",
+        "name": "backportcore:shared/item/crossbow/loading_middle3",
         "pitch": 0.9,
         "volume": 0.65,
         "stream": false
       },
       {
-        "name": "netherupdatebackport:item/crossbow/loading_middle3",
+        "name": "backportcore:shared/item/crossbow/loading_middle3",
         "pitch": 1.05,
         "volume": 0.65,
         "stream": false
       },
       {
-        "name": "netherupdatebackport:item/crossbow/loading_middle4",
+        "name": "backportcore:shared/item/crossbow/loading_middle4",
         "volume": 0.65,
         "stream": false
       }
@@ -2148,7 +2148,7 @@
     "category": "player",
     "sounds": [
       {
-        "name": "netherupdatebackport:item/crossbow/loading_end",
+        "name": "backportcore:shared/item/crossbow/loading_end",
         "stream": false
       }
     ],
@@ -2158,29 +2158,29 @@
     "category": "player",
     "sounds": [
       {
-        "name": "netherupdatebackport:item/crossbow/quick_charge/quick1_1",
+        "name": "backportcore:shared/item/crossbow/quick_charge/quick1_1",
         "volume": 0.65,
         "stream": false
       },
       {
-        "name": "netherupdatebackport:item/crossbow/quick_charge/quick1_1",
+        "name": "backportcore:shared/item/crossbow/quick_charge/quick1_1",
         "pitch": 0.9,
         "volume": 0.5,
         "stream": false
       },
       {
-        "name": "netherupdatebackport:item/crossbow/quick_charge/quick1_2",
+        "name": "backportcore:shared/item/crossbow/quick_charge/quick1_2",
         "volume": 0.65,
         "stream": false
       },
       {
-        "name": "netherupdatebackport:item/crossbow/quick_charge/quick1_2",
+        "name": "backportcore:shared/item/crossbow/quick_charge/quick1_2",
         "pitch": 0.95,
         "volume": 0.65,
         "stream": false
       },
       {
-        "name": "netherupdatebackport:item/crossbow/quick_charge/quick1_3",
+        "name": "backportcore:shared/item/crossbow/quick_charge/quick1_3",
         "volume": 0.65,
         "stream": false
       }
@@ -2191,46 +2191,46 @@
     "category": "player",
     "sounds": [
       {
-        "name": "netherupdatebackport:item/crossbow/quick_charge/quick2_1",
+        "name": "backportcore:shared/item/crossbow/quick_charge/quick2_1",
         "volume": 0.65,
         "stream": false
       },
       {
-        "name": "netherupdatebackport:item/crossbow/quick_charge/quick2_1",
+        "name": "backportcore:shared/item/crossbow/quick_charge/quick2_1",
         "pitch": 0.95,
         "volume": 0.5,
         "stream": false
       },
       {
-        "name": "netherupdatebackport:item/crossbow/quick_charge/quick2_2",
+        "name": "backportcore:shared/item/crossbow/quick_charge/quick2_2",
         "volume": 0.65,
         "stream": false
       },
       {
-        "name": "netherupdatebackport:item/crossbow/quick_charge/quick2_2",
+        "name": "backportcore:shared/item/crossbow/quick_charge/quick2_2",
         "pitch": 0.95,
         "volume": 0.65,
         "stream": false
       },
       {
-        "name": "netherupdatebackport:item/crossbow/quick_charge/quick2_2",
+        "name": "backportcore:shared/item/crossbow/quick_charge/quick2_2",
         "pitch": 1.05,
         "volume": 0.65,
         "stream": false
       },
       {
-        "name": "netherupdatebackport:item/crossbow/quick_charge/quick2_3",
+        "name": "backportcore:shared/item/crossbow/quick_charge/quick2_3",
         "volume": 0.65,
         "stream": false
       },
       {
-        "name": "netherupdatebackport:item/crossbow/quick_charge/quick2_3",
+        "name": "backportcore:shared/item/crossbow/quick_charge/quick2_3",
         "pitch": 0.9,
         "volume": 0.65,
         "stream": false
       },
       {
-        "name": "netherupdatebackport:item/crossbow/quick_charge/quick2_3",
+        "name": "backportcore:shared/item/crossbow/quick_charge/quick2_3",
         "pitch": 1.05,
         "volume": 0.65,
         "stream": false
@@ -2242,46 +2242,46 @@
     "category": "player",
     "sounds": [
       {
-        "name": "netherupdatebackport:item/crossbow/quick_charge/quick3_1",
+        "name": "backportcore:shared/item/crossbow/quick_charge/quick3_1",
         "volume": 0.65,
         "stream": false
       },
       {
-        "name": "netherupdatebackport:item/crossbow/quick_charge/quick3_1",
+        "name": "backportcore:shared/item/crossbow/quick_charge/quick3_1",
         "pitch": 0.95,
         "volume": 0.5,
         "stream": false
       },
       {
-        "name": "netherupdatebackport:item/crossbow/quick_charge/quick3_2",
+        "name": "backportcore:shared/item/crossbow/quick_charge/quick3_2",
         "volume": 0.65,
         "stream": false
       },
       {
-        "name": "netherupdatebackport:item/crossbow/quick_charge/quick3_2",
+        "name": "backportcore:shared/item/crossbow/quick_charge/quick3_2",
         "pitch": 0.95,
         "volume": 0.65,
         "stream": false
       },
       {
-        "name": "netherupdatebackport:item/crossbow/quick_charge/quick3_2",
+        "name": "backportcore:shared/item/crossbow/quick_charge/quick3_2",
         "pitch": 1.05,
         "volume": 0.65,
         "stream": false
       },
       {
-        "name": "netherupdatebackport:item/crossbow/quick_charge/quick3_3",
+        "name": "backportcore:shared/item/crossbow/quick_charge/quick3_3",
         "volume": 0.65,
         "stream": false
       },
       {
-        "name": "netherupdatebackport:item/crossbow/quick_charge/quick3_3",
+        "name": "backportcore:shared/item/crossbow/quick_charge/quick3_3",
         "pitch": 0.9,
         "volume": 0.65,
         "stream": false
       },
       {
-        "name": "netherupdatebackport:item/crossbow/quick_charge/quick3_3",
+        "name": "backportcore:shared/item/crossbow/quick_charge/quick3_3",
         "pitch": 1.05,
         "volume": 0.65,
         "stream": false
@@ -2313,23 +2313,23 @@
   "entity.piglin.ambient": {
     "sounds": [
       {
-        "name": "netherupdatebackport:mob/piglin/idle1",
+        "name": "backportcore:shared/mob/piglin/idle1",
         "volume": 0.66
       },
       {
-        "name": "netherupdatebackport:mob/piglin/idle2",
+        "name": "backportcore:shared/mob/piglin/idle2",
         "volume": 0.66
       },
       {
-        "name": "netherupdatebackport:mob/piglin/idle3",
+        "name": "backportcore:shared/mob/piglin/idle3",
         "volume": 0.66
       },
       {
-        "name": "netherupdatebackport:mob/piglin/idle4",
+        "name": "backportcore:shared/mob/piglin/idle4",
         "volume": 0.66
       },
       {
-        "name": "netherupdatebackport:mob/piglin/idle5",
+        "name": "backportcore:shared/mob/piglin/idle5",
         "volume": 0.66
       }
     ],
@@ -2652,12 +2652,6 @@
       {
         "name": "minecraft:music/game/nether/nether4",
         "stream": true
-      },
-      {
-        "name": "netherupdatebackport:music/game/nether/nether_wastes/rubedo",
-        "stream": true,
-        "volume": 0.5,
-        "weight": 6
       }
     ]
   },
@@ -2746,12 +2740,6 @@
   },
   "music.nether.crimson_forest": {
     "sounds": [
-      {
-        "name": "netherupdatebackport:music/game/nether/crimson_forest/chrysopoeia",
-        "stream": true,
-        "volume": 0.5,
-        "weight": 7
-      },
       {
         "name": "minecraft:music/game/nether/nether1",
         "stream": true
@@ -3037,12 +3025,6 @@
       {
         "name": "minecraft:music/game/nether/nether4",
         "stream": true
-      },
-      {
-        "name": "netherupdatebackport:music/game/nether/soulsand_valley/so_below",
-        "stream": true,
-        "volume": 0.5,
-        "weight": 7
       }
     ]
   },
@@ -3218,12 +3200,6 @@
       {
         "name": "minecraft:music/game/nether/nether4",
         "stream": true
-      },
-      {
-        "name": "netherupdatebackport:music/game/nether/soulsand_valley/so_below",
-        "stream": true,
-        "volume": 0.5,
-        "weight": 7
       }
     ]
   },
@@ -3391,12 +3367,7 @@
     ]
   },
   "music_disc.pigstep": {
-    "sounds": [
-      {
-        "name": "netherupdatebackport:records/pigstep",
-        "stream": true
-      }
-    ]
+    "sounds": []
   },
   "block.netherrack.break": {
     "sounds": [
@@ -3671,32 +3642,32 @@
   "block.nether_wart.break": {
     "sounds": [
       {
-        "name": "netherupdatebackport:item/plant/netherwart1",
+        "name": "backportcore:shared/item/plant/netherwart1",
         "pitch": 0.9,
         "volume": 0.9
       },
       {
-        "name": "netherupdatebackport:item/plant/netherwart2",
+        "name": "backportcore:shared/item/plant/netherwart2",
         "pitch": 0.9,
         "volume": 0.9
       },
       {
-        "name": "netherupdatebackport:item/plant/netherwart3",
+        "name": "backportcore:shared/item/plant/netherwart3",
         "pitch": 0.9,
         "volume": 0.9
       },
       {
-        "name": "netherupdatebackport:item/plant/netherwart4",
+        "name": "backportcore:shared/item/plant/netherwart4",
         "pitch": 0.9,
         "volume": 0.9
       },
       {
-        "name": "netherupdatebackport:item/plant/netherwart5",
+        "name": "backportcore:shared/item/plant/netherwart5",
         "pitch": 0.9,
         "volume": 0.9
       },
       {
-        "name": "netherupdatebackport:item/plant/netherwart6",
+        "name": "backportcore:shared/item/plant/netherwart6",
         "pitch": 0.9,
         "volume": 0.9
       }
@@ -3706,56 +3677,56 @@
   "item.nether_wart.plant": {
     "sounds": [
       {
-        "name": "netherupdatebackport:item/plant/netherwart1",
+        "name": "backportcore:shared/item/plant/netherwart1",
         "volume": 0.9
       },
       {
-        "name": "netherupdatebackport:item/plant/netherwart1",
+        "name": "backportcore:shared/item/plant/netherwart1",
         "pitch": 1.12,
         "volume": 0.9
       },
       {
-        "name": "netherupdatebackport:item/plant/netherwart2",
+        "name": "backportcore:shared/item/plant/netherwart2",
         "volume": 0.9
       },
       {
-        "name": "netherupdatebackport:item/plant/netherwart2",
+        "name": "backportcore:shared/item/plant/netherwart2",
         "pitch": 1.12,
         "volume": 0.9
       },
       {
-        "name": "netherupdatebackport:item/plant/netherwart3",
+        "name": "backportcore:shared/item/plant/netherwart3",
         "volume": 0.9
       },
       {
-        "name": "netherupdatebackport:item/plant/netherwart3",
+        "name": "backportcore:shared/item/plant/netherwart3",
         "pitch": 1.12,
         "volume": 0.9
       },
       {
-        "name": "netherupdatebackport:item/plant/netherwart4",
+        "name": "backportcore:shared/item/plant/netherwart4",
         "volume": 0.9
       },
       {
-        "name": "netherupdatebackport:item/plant/netherwart4",
+        "name": "backportcore:shared/item/plant/netherwart4",
         "pitch": 1.12,
         "volume": 0.9
       },
       {
-        "name": "netherupdatebackport:item/plant/netherwart5",
+        "name": "backportcore:shared/item/plant/netherwart5",
         "volume": 0.9
       },
       {
-        "name": "netherupdatebackport:item/plant/netherwart5",
+        "name": "backportcore:shared/item/plant/netherwart5",
         "pitch": 1.12,
         "volume": 0.9
       },
       {
-        "name": "netherupdatebackport:item/plant/netherwart6",
+        "name": "backportcore:shared/item/plant/netherwart6",
         "volume": 0.9
       },
       {
-        "name": "netherupdatebackport:item/plant/netherwart6",
+        "name": "backportcore:shared/item/plant/netherwart6",
         "pitch": 1.12,
         "volume": 0.9
       }
@@ -3764,11 +3735,11 @@
   },
   "block.vine.step": {
     "sounds": [
-      "netherupdatebackport:block/vine/climb1",
-      "netherupdatebackport:block/vine/climb2",
-      "netherupdatebackport:block/vine/climb3",
-      "netherupdatebackport:block/vine/climb4",
-      "netherupdatebackport:block/vine/climb5"
+      "backportcore:shared/block/vine/climb1",
+      "backportcore:shared/block/vine/climb2",
+      "backportcore:shared/block/vine/climb3",
+      "backportcore:shared/block/vine/climb4",
+      "backportcore:shared/block/vine/climb5"
     ],
     "subtitle": "subtitles.block.generic.footsteps"
   },
