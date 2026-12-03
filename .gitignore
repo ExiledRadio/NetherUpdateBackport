@@ -20,3 +20,12 @@ __pycache__/
 # Local logs and Backport Core dev jar (copied in, never committed)
 *.log
 /deps/
+
+# Plans and internal docs stay local (2026-12-02)
+/ARCHITECTURE.md
+/docs/CORE_REQUESTS.md
+/docs/CREATIVE_TABS.md
+/docs/IN_GAME_CHECKLIST.md
+/docs/PATCHES.md
+/docs/PLAN.md
+/docs/streams/
