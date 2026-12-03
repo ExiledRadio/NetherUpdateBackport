@@ -2652,6 +2652,12 @@
       {
         "name": "minecraft:music/game/nether/nether4",
         "stream": true
+      },
+      {
+        "name": "netherupdatebackport:music/game/nether/nether_wastes/rubedo",
+        "stream": true,
+        "volume": 0.5,
+        "weight": 6
       }
     ]
   },
@@ -2740,6 +2746,12 @@
   },
   "music.nether.crimson_forest": {
     "sounds": [
+      {
+        "name": "netherupdatebackport:music/game/nether/crimson_forest/chrysopoeia",
+        "stream": true,
+        "volume": 0.5,
+        "weight": 7
+      },
       {
         "name": "minecraft:music/game/nether/nether1",
         "stream": true
@@ -3025,6 +3037,12 @@
       {
         "name": "minecraft:music/game/nether/nether4",
         "stream": true
+      },
+      {
+        "name": "netherupdatebackport:music/game/nether/soulsand_valley/so_below",
+        "stream": true,
+        "volume": 0.5,
+        "weight": 7
       }
     ]
   },
@@ -3200,6 +3218,12 @@
       {
         "name": "minecraft:music/game/nether/nether4",
         "stream": true
+      },
+      {
+        "name": "netherupdatebackport:music/game/nether/soulsand_valley/so_below",
+        "stream": true,
+        "volume": 0.5,
+        "weight": 7
       }
     ]
   },
@@ -3367,7 +3391,12 @@
     ]
   },
   "music_disc.pigstep": {
-    "sounds": []
+    "sounds": [
+      {
+        "name": "netherupdatebackport:records/pigstep",
+        "stream": true
+      }
+    ]
   },
   "block.netherrack.break": {
     "sounds": [
