@@ -1,3 +1,9 @@
+# 1.4.0
+
+*   **Music moved to Backport Music**, a separate optional download. Without it this mod works the same, but its music and music discs are silent. The jar is much smaller.
+*   Sound effects and title panoramas shared with other backports now come from Backport Core, so the jar is smaller. Nothing sounds or looks different.
+*   Needs Backport Core 1.7.0 or later.
+
 # 1.3.0
 
 *   **Nether biome weights moved to Backport Core**: set them under the Nether heading in the Biome Weights section at the bottom of Backport Core's Family page, or `biomes.weights` in `config/backportcore.cfg` (`netherupdatebackport:crimson_forest`). Your old `biomes.weights` values are copied over on first start. `biomes.enabled` and `biomes.otherMods` stay here.
