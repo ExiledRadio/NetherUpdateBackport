@@ -192,7 +192,7 @@
             {
               "function": "netherupdatebackport:enchant_randomly",
               "enchantments": [
-                "netherupdatebackport:soul_speed"
+                "minecraft:soul_speed"
               ]
             }
           ]
@@ -236,7 +236,7 @@
             {
               "function": "netherupdatebackport:enchant_randomly",
               "enchantments": [
-                "netherupdatebackport:soul_speed"
+                "minecraft:soul_speed"
               ]
             }
           ]
