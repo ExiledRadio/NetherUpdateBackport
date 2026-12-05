@@ -268,7 +268,10 @@ public final class BiomeContent {
     public static NetherBiomes.Kind decorationKind(net.minecraft.world.World world, int chunkX, int chunkZ) {
         Biome biome = world.getBiome(new BlockPos((chunkX << 4) + 16, 0, (chunkZ << 4) + 16));
         NetherBiomes.Kind kind = NetherBiomes.of(biome);
-        return kind == null && !OtherNethers.isForeign(biome) ? NetherBiomes.Kind.NETHER_WASTES : kind;
+        if (kind != null || NetherApiCompat.hosts(world)) {
+            return kind; // Nether API's nether: other mods' biomes are its own, and only vanilla's hell is the wastes
+        }
+        return OtherNethers.isForeign(biome) ? null : NetherBiomes.Kind.NETHER_WASTES;
     }
 
     /** Turns off what 1.16 leaves out. Registered on the terrain-generation bus, where these events are posted. */
