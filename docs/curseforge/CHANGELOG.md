@@ -1,5 +1,7 @@
 # 1.4.0
 
+*   **Nether API support**: with Nether API (and NetherEx or BetterNether on it), the crimson forest, warped forest, soul sand valley and basalt deltas now generate in its Nether, with their surfaces, plants, fog and particles. Nether API keeps the terrain and height, 256-tall included. Before, these biomes silently never generated there. Other mods' biomes no longer get the nether wastes' decoration.
+*   Enchantments use current Java's `minecraft:` ids. Items in existing worlds keep their enchantments.
 *   Music now uses Mojang's current vanilla audio files, about half the size, same tracks.
 *   Sound effects and title panoramas shared with other backports now come from Backport Core, so the jar is smaller. Nothing sounds or looks different.
 *   Needs Backport Core 1.7.0 or later.
