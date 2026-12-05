@@ -67,6 +67,8 @@ Without Village & Pillage Backport, this mod brings its own smithing table.
 
 Blackstone and its polished and brick forms, basalt, crimson and warped wood in every shape, nylium, fungi, roots, vines, shroomlight, soul soil, soul fire, soul torches, lanterns and campfires, chain, crying obsidian, the respawn anchor, the lodestone, the target block, nether gold ore and quartz bricks.
 
+Chains, soul lanterns, soul campfires and the new stairs, slabs, fences, walls, trapdoors and signs hold water.
+
 ![A respawn anchor charging with glowstone](https://media.forgecdn.net/attachments/description/1790727/description_21e65baa-d9a7-435c-8f6c-0cf67df81d45.gif)
 
 ![Soul lanterns and lanterns hanging on chains](https://media.forgecdn.net/attachments/2315/514/nu-chains-lanterns-jpg.jpg)
@@ -101,6 +103,8 @@ Every feature can be turned off in Backport Core's settings screen, under Mod Op
 
 **[Game Drops Backport](https://www.curseforge.com/minecraft/mc-mods/game-drops-backport)**: baby hoglins, zoglins, striders, piglins and zombified piglins get 26.1's baby models, and piglins love its golden dandelion.
 
+**Nether API**: with Nether API (and NetherEx or BetterNether on it), the four 1.16 biomes generate in its nether with their surfaces, plants, fog and particles. Nether API keeps its own terrain and height.
+
 **[Biomes O' Plenty](https://www.curseforge.com/minecraft/mc-mods/biomes-o-plenty)**: its nether biomes generate alongside the 1.16 ones, in regions of their own, as in its newer versions. The `otherMods` setting can keep only one mod's. Worlds from before 1.2.1 keep the nether they had; `/netherbiomes` changes a world's choice.
 
 Worlds that had another mod's 1.16 blocks keep them, converted to this mod's.
@@ -109,7 +113,7 @@ Mods tested with the backports, with versions: [COMPATIBILITY.md](https://github
 
 ## Requirements
 
-Minecraft 1.12.2 with Forge 14.23.5.2847 or newer, and [Backport Core](https://www.curseforge.com/minecraft/mc-mods/backport-core) 1.5.1 or newer. The CurseForge app installs Backport Core and Fluidlogged API with it.
+Minecraft 1.12.2 with Forge 14.23.5.2847 or newer, and [Backport Core](https://www.curseforge.com/minecraft/mc-mods/backport-core) 1.7.0 or newer. The CurseForge app installs Backport Core with it. [Fluidlogged API](https://www.curseforge.com/minecraft/mc-mods/fluidlogged-api) is optional and takes over waterlogging when installed.
 
 ***
 
