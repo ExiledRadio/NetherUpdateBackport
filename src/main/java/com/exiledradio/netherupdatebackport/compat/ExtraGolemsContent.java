@@ -39,8 +39,8 @@ final class ExtraGolemsContent {
         Configuration config = new Configuration(new File(Loader.instance().getConfigDir(),
                 NetherUpdateBackport.MOD_ID + "_extragolems.cfg"));
         config.load();
-        // Modern Extra Golems' netherite golem: 298 health, 28 attack.
-        GolemLookup.addConfig(EntityNetheriteGolem.class, new GolemConfigSet(config, "Netherite Golem", 298.0D, 28.0F));
+        // Modern Extra Golems' netherite golem: 290 health, 28 attack.
+        GolemLookup.addConfig(EntityNetheriteGolem.class, new GolemConfigSet(config, "Netherite Golem", 290.0D, 28.0F));
         if (config.hasChanged()) {
             config.save();
         }
