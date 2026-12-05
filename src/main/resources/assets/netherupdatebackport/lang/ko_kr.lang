@@ -135,6 +135,8 @@ item.netherupdatebackport.netherite_sword.name=네더라이트 검
 subtitles.netherupdatebackport.item.armor.equip_netherite=네더라이트 갑옷이 철커덕거림
 tile.netherupdatebackport.ancient_debris.name=고대 잔해
 tile.netherupdatebackport.netherite_block.name=네더라이트 블록
+entity.netherupdatebackport.netherite_golem.name=네더라이트 골렘
+entitytip.netherupdatebackport.fireproof=내화성
 
 # --- hoglin ---
 entity.netherupdatebackport.hoglin.name=호글린

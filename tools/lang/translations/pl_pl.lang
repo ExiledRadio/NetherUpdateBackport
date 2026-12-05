@@ -109,3 +109,5 @@ commands.netherbiomes.show.vanilla=Biomy Netheru tego świata przy Netherze inne
 commands.netherbiomes.pending=To uruchomienie nadal używa %s; zapisany wybór obowiązuje od następnego uruchomienia
 commands.netherbiomes.set=Biomy Netheru tego świata to teraz %s, od następnego uruchomienia
 commands.netherbiomes.set.now=Biomy Netheru tego świata to teraz %s
+entity.netherupdatebackport.netherite_golem.name=Netherytowy golem
+entitytip.netherupdatebackport.fireproof=Ognioodporny

@@ -135,6 +135,8 @@ item.netherupdatebackport.netherite_sword.name=Netheritschwert
 subtitles.netherupdatebackport.item.armor.equip_netherite=Netheritrüstung scheppert
 tile.netherupdatebackport.ancient_debris.name=Antiker Schrott
 tile.netherupdatebackport.netherite_block.name=Netheritblock
+entity.netherupdatebackport.netherite_golem.name=Netheritgolem
+entitytip.netherupdatebackport.fireproof=Feuerfest
 
 # --- hoglin ---
 entity.netherupdatebackport.hoglin.name=Hoglin

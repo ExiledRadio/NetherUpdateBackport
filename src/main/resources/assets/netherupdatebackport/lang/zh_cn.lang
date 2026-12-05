@@ -135,6 +135,8 @@ item.netherupdatebackport.netherite_sword.name=下界合金剑
 subtitles.netherupdatebackport.item.armor.equip_netherite=下界合金盔甲：铿锵
 tile.netherupdatebackport.ancient_debris.name=远古残骸
 tile.netherupdatebackport.netherite_block.name=下界合金块
+entity.netherupdatebackport.netherite_golem.name=下界合金傀儡
+entitytip.netherupdatebackport.fireproof=防火
 
 # --- hoglin ---
 entity.netherupdatebackport.hoglin.name=疣猪兽

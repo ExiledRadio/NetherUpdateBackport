@@ -109,3 +109,5 @@ commands.netherbiomes.show.vanilla=Biomes du Nether de ce monde avec le Nether d
 commands.netherbiomes.pending=Ce démarrage utilise encore %s ; le choix enregistré s'applique au prochain démarrage
 commands.netherbiomes.set=Les biomes du Nether de ce monde sont maintenant %s, au prochain démarrage
 commands.netherbiomes.set.now=Les biomes du Nether de ce monde sont maintenant %s
+entity.netherupdatebackport.netherite_golem.name=Golem de Netherite
+entitytip.netherupdatebackport.fireproof=Ignifugé

@@ -135,6 +135,8 @@ item.netherupdatebackport.netherite_sword.name=Netherieten zwaard
 subtitles.netherupdatebackport.item.armor.equip_netherite=Netherieten harnas klettert
 tile.netherupdatebackport.ancient_debris.name=Oud puin
 tile.netherupdatebackport.netherite_block.name=Netherietblok
+entity.netherupdatebackport.netherite_golem.name=Netherietgolem
+entitytip.netherupdatebackport.fireproof=Vuurbestendig
 
 # --- hoglin ---
 entity.netherupdatebackport.hoglin.name=Hoglin

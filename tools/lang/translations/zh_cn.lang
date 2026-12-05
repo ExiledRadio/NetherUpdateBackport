@@ -109,3 +109,5 @@ commands.netherbiomes.show.vanilla=有其他模组的下界时，此世界的下
 commands.netherbiomes.pending=本次启动仍使用 %s；保存的选择从下次启动起生效
 commands.netherbiomes.set=此世界的下界生物群系从下次启动起为 %s
 commands.netherbiomes.set.now=此世界的下界生物群系现在为 %s
+entity.netherupdatebackport.netherite_golem.name=下界合金傀儡
+entitytip.netherupdatebackport.fireproof=防火

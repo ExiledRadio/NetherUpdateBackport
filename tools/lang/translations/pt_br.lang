@@ -109,3 +109,5 @@ commands.netherbiomes.show.vanilla=Biomas do Nether deste mundo com o Nether de 
 commands.netherbiomes.pending=Esta inicialização ainda usa %s; a escolha salva vale a partir da próxima inicialização
 commands.netherbiomes.set=Os biomas do Nether deste mundo agora são %s, a partir da próxima inicialização
 commands.netherbiomes.set.now=Os biomas do Nether deste mundo agora são %s
+entity.netherupdatebackport.netherite_golem.name=Golem de Netherita
+entitytip.netherupdatebackport.fireproof=À prova de fogo

@@ -135,6 +135,8 @@ item.netherupdatebackport.netherite_sword.name=Незеритовый меч
 subtitles.netherupdatebackport.item.armor.equip_netherite=Лязг незеритовой брони
 tile.netherupdatebackport.ancient_debris.name=Древние обломки
 tile.netherupdatebackport.netherite_block.name=Незеритовый блок
+entity.netherupdatebackport.netherite_golem.name=Незеритовый голем
+entitytip.netherupdatebackport.fireproof=Огнестойкий
 
 # --- hoglin ---
 entity.netherupdatebackport.hoglin.name=Хоглин

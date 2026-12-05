@@ -109,3 +109,5 @@ commands.netherbiomes.show.vanilla=有其他模組的地獄時，此世界的地
 commands.netherbiomes.pending=本次啟動仍使用 %s；儲存的選擇從下次啟動起生效
 commands.netherbiomes.set=此世界的地獄生態域從下次啟動起為 %s
 commands.netherbiomes.set.now=此世界的地獄生態域現在為 %s
+entity.netherupdatebackport.netherite_golem.name=獄髓傀儡
+entitytip.netherupdatebackport.fireproof=防火

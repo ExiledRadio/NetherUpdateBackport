@@ -135,6 +135,8 @@ item.netherupdatebackport.netherite_sword.name=獄髓劍
 subtitles.netherupdatebackport.item.armor.equip_netherite=獄髓盔甲鏗噹聲
 tile.netherupdatebackport.ancient_debris.name=遠古遺骸
 tile.netherupdatebackport.netherite_block.name=獄髓方塊
+entity.netherupdatebackport.netherite_golem.name=獄髓傀儡
+entitytip.netherupdatebackport.fireproof=防火
 
 # --- hoglin ---
 entity.netherupdatebackport.hoglin.name=豬布獸

@@ -109,3 +109,5 @@ commands.netherbiomes.show.vanilla=Netherbiomen van deze wereld bij de Nether va
 commands.netherbiomes.pending=Deze start gebruikt nog %s; de opgeslagen keuze geldt vanaf de volgende start
 commands.netherbiomes.set=De netherbiomen van deze wereld zijn nu %s, vanaf de volgende start
 commands.netherbiomes.set.now=De netherbiomen van deze wereld zijn nu %s
+entity.netherupdatebackport.netherite_golem.name=Netherietgolem
+entitytip.netherupdatebackport.fireproof=Vuurbestendig

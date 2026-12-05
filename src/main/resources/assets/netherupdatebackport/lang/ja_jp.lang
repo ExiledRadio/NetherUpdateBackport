@@ -135,6 +135,8 @@ item.netherupdatebackport.netherite_sword.name=ネザライトの剣
 subtitles.netherupdatebackport.item.armor.equip_netherite=ネザライトの防具が装着される
 tile.netherupdatebackport.ancient_debris.name=古代の残骸
 tile.netherupdatebackport.netherite_block.name=ネザライトブロック
+entity.netherupdatebackport.netherite_golem.name=ネザライトゴーレム
+entitytip.netherupdatebackport.fireproof=耐火性
 
 # --- hoglin ---
 entity.netherupdatebackport.hoglin.name=ホグリン
