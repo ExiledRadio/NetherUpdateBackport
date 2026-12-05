@@ -99,6 +99,7 @@ public final class BiomeContent {
         });
         spawns();
         replaceProvider();
+        NetherApiCompat.postInit();
     }
 
     // ------------------------------------------------------------------------------------------
@@ -274,7 +275,7 @@ public final class BiomeContent {
     public static final class TerrainEvents {
         @SubscribeEvent
         public void populate(PopulateChunkEvent.Populate event) {
-            if (event.getType() == PopulateChunkEvent.Populate.EventType.NETHER_LAVA && NetherBiomes.active(event.getWorld())
+            if (event.getType() == PopulateChunkEvent.Populate.EventType.NETHER_LAVA && NetherBiomes.decorates(event.getWorld())
                     && decorationKind(event.getWorld(), event.getChunkX(), event.getChunkZ()) == NetherBiomes.Kind.BASALT_DELTAS) {
                 event.setResult(Event.Result.DENY);
             }
@@ -282,7 +283,7 @@ public final class BiomeContent {
 
         @SubscribeEvent
         public void decorate(DecorateBiomeEvent.Decorate event) {
-            if (event.getType() != DecorateBiomeEvent.Decorate.EventType.SHROOM || !NetherBiomes.active(event.getWorld())) {
+            if (event.getType() != DecorateBiomeEvent.Decorate.EventType.SHROOM || !NetherBiomes.decorates(event.getWorld())) {
                 return;
             }
             NetherBiomes.Kind kind = decorationKind(event.getWorld(), event.getChunkPos().x, event.getChunkPos().z);
@@ -296,7 +297,7 @@ public final class BiomeContent {
     public static final class WastesEvents {
         @SubscribeEvent
         public void decorated(DecorateBiomeEvent.Post event) {
-            if (!NetherBiomes.active(event.getWorld())) {
+            if (!NetherBiomes.decorates(event.getWorld())) {
                 return;
             }
             int cx = event.getChunkPos().x;

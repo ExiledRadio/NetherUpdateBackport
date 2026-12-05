@@ -31,7 +31,7 @@ final class BlackstoneGeneration implements IWorldGenerator {
         if (!ModConfig.stone.generate || world.provider.getDimensionType() != DimensionType.NETHER) {
             return;
         }
-        if (NetherBiomes.active(world) && BiomeContent.decorationKind(world, chunkX, chunkZ) == NetherBiomes.Kind.BASALT_DELTAS) {
+        if (NetherBiomes.decorates(world) && BiomeContent.decorationKind(world, chunkX, chunkZ) == NetherBiomes.Kind.BASALT_DELTAS) {
             return;
         }
         WorldGenMinable blob = new WorldGenMinable(StoneContent.blackstone.getDefaultState(), 33, BlockMatcher.forBlock(Blocks.NETHERRACK));

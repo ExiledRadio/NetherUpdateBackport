@@ -35,6 +35,9 @@ dependencies {
     // through Backport Core. On the dev classpath for runs and self-tests (which need it). deobfCompile maps
     // it to dev names, and FG2's GradleStart finds its coremod on the classpath. Never shade it.
     deobfCompile 'curse.maven:fluidlogged-api-485654:8445863'
+    // Nether API 1.5.4 (CurseForge 1306115, file 9271331): optional compat (biome/NetherApiCompat). Compile only: its
+    // coremod must stay off the dev runtime, and only its API event and registry are used.
+    compileOnly 'curse.maven:nether-api-1306115:9271331'
 }
 
 version = mod_version

@@ -1,6 +1,7 @@
 package com.exiledradio.netherupdatebackport.biome.client;
 
 import com.exiledradio.netherupdatebackport.biome.BiomeContent;
+import com.exiledradio.netherupdatebackport.biome.NetherApiCompat;
 import com.exiledradio.netherupdatebackport.biome.NetherBiomes;
 import com.exiledradio.netherupdatebackport.biome.WorldProviderNether;
 
@@ -40,6 +41,9 @@ public final class BiomeClient {
         }
         MinecraftForge.EVENT_BUS.register(new BiomeClient());
         WorldProviderNether.setFogSource(BiomeClient::fog);
+        if (net.minecraftforge.fml.common.Loader.isModLoaded(NetherApiCompat.MOD_ID)) {
+            MinecraftForge.EVENT_BUS.register(NetherApiFog.class);
+        }
         if (Minecraft.getMinecraft().getResourceManager() instanceof IReloadableResourceManager) {
             ((IReloadableResourceManager) Minecraft.getMinecraft().getResourceManager()).registerReloadListener(new IResourceManagerReloadListener() {
                 @Override
@@ -114,7 +118,7 @@ public final class BiomeClient {
     public void tick(TickEvent.ClientTickEvent event) {
         Minecraft mc = Minecraft.getMinecraft();
         if (event.phase != TickEvent.Phase.END || mc.world == null || mc.player == null || mc.isGamePaused()
-                || !(mc.world.provider instanceof WorldProviderNether)) {
+                || !(mc.world.provider instanceof WorldProviderNether || NetherApiCompat.hosts(mc.world))) {
             return;
         }
         WorldClient world = mc.world;

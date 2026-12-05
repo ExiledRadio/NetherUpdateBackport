@@ -112,7 +112,7 @@ public final class NetherDecorator {
 
     /** Decorates the populated area of chunk (chunkX, chunkZ) as the given biome. */
     public static void decorate(NetherBiomes.Kind kind, World world, Random rand, int chunkX, int chunkZ) {
-        if (!NetherBiomes.active(world)) {
+        if (!NetherBiomes.decorates(world)) {
             return;
         }
         Region r = new Region(world, chunkX, chunkZ);

@@ -113,4 +113,12 @@ public final class NetherBiomes {
     public static boolean active(World world) {
         return world.getBiomeProvider() instanceof NetherBiomeSource;
     }
+
+    /**
+     * @return true if this mod's 1.16 decoration runs in this world: its own nether, or Nether API's nether, which this
+     * mod's biomes join ({@link NetherApiCompat})
+     */
+    public static boolean decorates(World world) {
+        return active(world) || NetherApiCompat.hosts(world);
+    }
 }
