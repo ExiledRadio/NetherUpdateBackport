@@ -26,7 +26,8 @@ import java.util.List;
  *
  * <ul>
  *   <li><b>P12</b>, {@code BlockSkull}: the wither patterns' soul sand matcher also takes soul soil.</li>
- *   <li><b>P13</b>, {@code WalkNodeProcessor.checkNeighborBlocks}: magma next to a walkable node is a fire danger.</li>
+ *   <li><b>P13</b>, {@code WalkNodeProcessor.getPathNodeType} (the answer of {@code checkNeighborBlocks}): magma next
+ *       to a walkable node is a fire danger.</li>
  *   <li><b>P14</b>, {@code EnumEnchantmentType.DIGGER}: hoes take Efficiency, Fortune and Silk Touch; and
  *       {@code ItemHoe} gets a {@code getItemEnchantability} (its material's), so the table enchants it.</li>
  *   <li><b>P15</b>, {@code Enchantment.canApply}: Curse of Vanishing goes on compasses.</li>
@@ -173,26 +174,76 @@ public final class SmallChangesTransformer implements IClassTransformer {
 
     // P13 ---------------------------------------------------------------------------------------------------
 
+    private static final String PATH_TYPE = "Lnet/minecraft/pathfinding/PathNodeType;";
+    private static final String NEIGHBORS_DESC = "(" + D_ACCESS + "III" + PATH_TYPE + ")" + PATH_TYPE;
+
+    /**
+     * The hook goes where {@code checkNeighborBlocks}' answer is used ({@code getPathNodeType}'s
+     * {@code return this.checkNeighborBlocks(world, x, y, z, type)}), so a patch that answers early inside it (Buzzy
+     * Bees' 1.15 lava check returns at its head) can't skip it, in whichever order the two transformers run. The hook
+     * only turns WALKABLE into DANGER_FIRE. If the call site is not the plain one, every return of
+     * {@code checkNeighborBlocks} goes through the hook instead.
+     */
     private static byte[] walkNodes(byte[] bytes) {
         ClassNode node = AsmUtil.read(bytes);
-        MethodNode m = AsmUtil.method(node, "checkNeighborBlocks", "func_193578_a",
-                "(" + D_ACCESS + "IIILnet/minecraft/pathfinding/PathNodeType;)Lnet/minecraft/pathfinding/PathNodeType;");
+        List<MethodInsnNode> sites = new ArrayList<MethodInsnNode>();
+        MethodNode caller = null;
+        boolean plain = true;
+        for (MethodNode mn : node.methods) {
+            for (AbstractInsnNode i = mn.instructions.getFirst(); i != null; i = i.getNext()) {
+                if (i.getOpcode() == Opcodes.INVOKEVIRTUAL && "net/minecraft/pathfinding/WalkNodeProcessor".equals(((MethodInsnNode) i).owner)
+                        && AsmUtil.named(((MethodInsnNode) i).name, "checkNeighborBlocks", "func_193578_a")
+                        && NEIGHBORS_DESC.equals(((MethodInsnNode) i).desc)) {
+                    sites.add((MethodInsnNode) i);
+                    caller = mn;
+                    plain &= (mn.access & Opcodes.ACC_STATIC) == 0 && mn.desc.startsWith("(" + D_ACCESS + "III") && loadsArgs(i);
+                }
+            }
+        }
+        if (sites.size() == 1 && plain) {
+            caller.instructions.insert(sites.get(0), hookCall());
+            appliedP13 = true;
+            NetherUpdateCore.LOG.info("P13 mobs avoid magma: patched WalkNodeProcessor.getPathNodeType.");
+            return AsmUtil.write(node);
+        }
+        MethodNode m = AsmUtil.method(node, "checkNeighborBlocks", "func_193578_a", NEIGHBORS_DESC);
         List<AbstractInsnNode> returns = m == null ? new ArrayList<AbstractInsnNode>() : opcodes(m, Opcodes.ARETURN);
-        if (returns.size() != 1) {
+        if (returns.isEmpty()) {
             NetherUpdateCore.LOG.warn("P13 mobs avoid magma: WalkNodeProcessor.checkNeighborBlocks not of the expected shape; patch skipped.");
             return bytes;
         }
+        for (AbstractInsnNode ret : returns) {
+            m.instructions.insertBefore(ret, hookCall());
+        }
+        appliedP13 = true;
+        NetherUpdateCore.LOG.info("P13 mobs avoid magma: patched WalkNodeProcessor.checkNeighborBlocks ({} returns).", returns.size());
+        return AsmUtil.write(node);
+    }
+
+    /** {@code type -> SmallHooks.neighbors(type, world, x, y, z)} with the world and position in locals 1-4. */
+    private static InsnList hookCall() {
         InsnList call = new InsnList();
         call.add(new VarInsnNode(Opcodes.ALOAD, 1));
         call.add(new VarInsnNode(Opcodes.ILOAD, 2));
         call.add(new VarInsnNode(Opcodes.ILOAD, 3));
         call.add(new VarInsnNode(Opcodes.ILOAD, 4));
         call.add(new MethodInsnNode(Opcodes.INVOKESTATIC, HOOKS, "neighbors",
-                "(Lnet/minecraft/pathfinding/PathNodeType;" + D_ACCESS + "III)Lnet/minecraft/pathfinding/PathNodeType;", false));
-        m.instructions.insertBefore(returns.get(0), call);
-        appliedP13 = true;
-        NetherUpdateCore.LOG.info("P13 mobs avoid magma: patched WalkNodeProcessor.checkNeighborBlocks.");
-        return AsmUtil.write(node);
+                "(" + PATH_TYPE + D_ACCESS + "III)" + PATH_TYPE, false));
+        return call;
+    }
+
+    /** @return whether the call's world and position arguments are the method's locals 1-4, unchanged */
+    private static boolean loadsArgs(AbstractInsnNode call) {
+        AbstractInsnNode type = AsmUtil.previous(call);
+        AbstractInsnNode z = type == null ? null : AsmUtil.previous(type);
+        AbstractInsnNode y = z == null ? null : AsmUtil.previous(z);
+        AbstractInsnNode x = y == null ? null : AsmUtil.previous(y);
+        AbstractInsnNode world = x == null ? null : AsmUtil.previous(x);
+        return isLoad(world, Opcodes.ALOAD, 1) && isLoad(x, Opcodes.ILOAD, 2) && isLoad(y, Opcodes.ILOAD, 3) && isLoad(z, Opcodes.ILOAD, 4);
+    }
+
+    private static boolean isLoad(AbstractInsnNode insn, int opcode, int var) {
+        return insn instanceof VarInsnNode && insn.getOpcode() == opcode && ((VarInsnNode) insn).var == var;
     }
 
     // P14 ---------------------------------------------------------------------------------------------------
