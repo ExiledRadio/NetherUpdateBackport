@@ -135,6 +135,8 @@ item.netherupdatebackport.netherite_sword.name=Netherytowy miecz
 subtitles.netherupdatebackport.item.armor.equip_netherite=Netherytowa zbroja brzęczy
 tile.netherupdatebackport.ancient_debris.name=Pradawne zgliszcza
 tile.netherupdatebackport.netherite_block.name=Blok netherytu
+entity.netherupdatebackport.netherite_golem.name=Netherytowy golem
+entitytip.netherupdatebackport.fireproof=Ognioodporny
 
 # --- hoglin ---
 entity.netherupdatebackport.hoglin.name=Hoglin

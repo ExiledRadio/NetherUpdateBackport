@@ -109,3 +109,5 @@ commands.netherbiomes.show.vanilla=다른 모드의 네더가 있을 때 이 월
 commands.netherbiomes.pending=이번 실행은 아직 %s 설정을 사용합니다. 저장된 선택은 다음 실행부터 적용됩니다
 commands.netherbiomes.set=이 월드의 네더 생물 군계는 다음 실행부터 %s입니다
 commands.netherbiomes.set.now=이 월드의 네더 생물 군계는 이제 %s입니다
+entity.netherupdatebackport.netherite_golem.name=네더라이트 골렘
+entitytip.netherupdatebackport.fireproof=내화성

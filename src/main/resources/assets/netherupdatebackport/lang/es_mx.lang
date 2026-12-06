@@ -135,6 +135,8 @@ item.netherupdatebackport.netherite_sword.name=Espada de netherita
 subtitles.netherupdatebackport.item.armor.equip_netherite=Tintineo de armadura de netherita
 tile.netherupdatebackport.ancient_debris.name=Escombros ancestrales
 tile.netherupdatebackport.netherite_block.name=Bloque de netherita
+entity.netherupdatebackport.netherite_golem.name=Gólem de netherita
+entitytip.netherupdatebackport.fireproof=Ignífugo
 
 # --- hoglin ---
 entity.netherupdatebackport.hoglin.name=Hoglin

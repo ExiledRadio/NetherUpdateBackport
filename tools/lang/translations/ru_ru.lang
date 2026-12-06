@@ -109,3 +109,5 @@ commands.netherbiomes.show.vanilla=Биомы Незера в этом мире 
 commands.netherbiomes.pending=Этот запуск ещё использует %s; сохранённый выбор действует со следующего запуска
 commands.netherbiomes.set=Биомы Незера в этом мире теперь %s, со следующего запуска
 commands.netherbiomes.set.now=Биомы Незера в этом мире теперь %s
+entity.netherupdatebackport.netherite_golem.name=Незеритовый голем
+entitytip.netherupdatebackport.fireproof=Огнестойкий

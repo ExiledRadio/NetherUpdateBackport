@@ -135,6 +135,8 @@ item.netherupdatebackport.netherite_sword.name=Netherit Kılıç
 subtitles.netherupdatebackport.item.armor.equip_netherite=Netherit zırh tangırdadı
 tile.netherupdatebackport.ancient_debris.name=Antik Kalıntı
 tile.netherupdatebackport.netherite_block.name=Netherit Bloğu
+entity.netherupdatebackport.netherite_golem.name=Netherit Golem
+entitytip.netherupdatebackport.fireproof=Ateşe dayanıklı
 
 # --- hoglin ---
 entity.netherupdatebackport.hoglin.name=Hoglin

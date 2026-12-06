@@ -109,3 +109,5 @@ commands.netherbiomes.show.vanilla=Başka bir modun Nether'ı varken bu dünyan�
 commands.netherbiomes.pending=Bu başlatma hâlâ %s kullanıyor; kaydedilen seçim bir sonraki başlatmadan itibaren geçerli
 commands.netherbiomes.set=Bu dünyanın Nether biyomları artık %s, bir sonraki başlatmadan itibaren
 commands.netherbiomes.set.now=Bu dünyanın Nether biyomları artık %s
+entity.netherupdatebackport.netherite_golem.name=Netherit Golem
+entitytip.netherupdatebackport.fireproof=Ateşe dayanıklı

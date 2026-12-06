@@ -109,3 +109,5 @@ commands.netherbiomes.show.vanilla=他のModのネザーがあるときのこの
 commands.netherbiomes.pending=今回の起動ではまだ %s を使用しています。保存された選択は次回の起動から適用されます
 commands.netherbiomes.set=このワールドのネザーバイオームは次回の起動から %s になります
 commands.netherbiomes.set.now=このワールドのネザーバイオームは %s になりました
+entity.netherupdatebackport.netherite_golem.name=ネザライトゴーレム
+entitytip.netherupdatebackport.fireproof=耐火性

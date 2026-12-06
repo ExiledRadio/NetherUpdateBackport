@@ -134,6 +134,8 @@ item.netherupdatebackport.netherite_sword.name=Netherite Sword
 subtitles.netherupdatebackport.item.armor.equip_netherite=Netherite armor clanks
 tile.netherupdatebackport.ancient_debris.name=Ancient Debris
 tile.netherupdatebackport.netherite_block.name=Block of Netherite
+entity.netherupdatebackport.netherite_golem.name=Netherite Golem
+entitytip.netherupdatebackport.fireproof=Fireproof
 
 # --- hoglin ---
 entity.netherupdatebackport.hoglin.name=Hoglin

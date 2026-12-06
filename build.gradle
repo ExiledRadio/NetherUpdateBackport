@@ -38,6 +38,9 @@ dependencies {
     // Nether API 1.5.4 (CurseForge 1306115, file 9271331): optional compat (biome/NetherApiCompat). Compile only: its
     // coremod must stay off the dev runtime, and only its API event and registry are used.
     compileOnly 'curse.maven:nether-api-1306115:9271331'
+    // Extra Golems 7.1.9 (CurseForge 233300, file 2887694): optional compat (compat/ExtraGolemsCompat), the netherite
+    // golem. Compile only; nothing of it is shaded.
+    compileOnly 'curse.maven:extra-golems-233300:2887694'
 }
 
 version = mod_version
