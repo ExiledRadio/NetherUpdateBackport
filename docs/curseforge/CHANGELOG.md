@@ -1,5 +1,6 @@
-# 1.4.2
+# 1.4.1
 
+*   **Nether's Delight Legacy support**: it now runs on this mod's crimson and warped plants, soul soil, blackstone, hoglins, striders and piglin bartering. Before, it stopped the game at startup unless Netherized, Unseen's Nether Backport or Farmer's Future Delight was installed. The netherite machete upgrades on the smithing table, and the campfire works in its blackstone stove recipe.
 *   Fixed a server crash (ConcurrentModificationException in PlayerAdvancements) when a world loaded or after `/reload` in large packs. Adding 1.16's animals to Two by Two and blackstone to Stone Age no longer reloads every player's advancements.
 
 # 1.4.0
