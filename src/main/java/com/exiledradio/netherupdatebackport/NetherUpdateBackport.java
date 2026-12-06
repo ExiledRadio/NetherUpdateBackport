@@ -125,6 +125,7 @@ public final class NetherUpdateBackport {
         com.exiledradio.netherupdatebackport.strider.StriderContent.postInit();
         com.exiledradio.netherupdatebackport.biome.BiomeContent.postInit();
         com.exiledradio.netherupdatebackport.common.FutureMcPairs.postInit();
+        com.exiledradio.netherupdatebackport.compat.NethersDelightCompat.postInit();
     }
 
     @Mod.EventHandler
