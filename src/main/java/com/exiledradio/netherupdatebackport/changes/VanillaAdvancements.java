@@ -30,7 +30,7 @@ import java.util.Map;
  * 1.16's edits to vanilla advancements, made on the loaded advancements as Trails &amp; Tales Backport adds the camel to
  * Two by Two: 1.12.2 cannot replace another namespace's advancement file, so after each load (the server's start,
  * {@code /reload}) the loaded advancement objects get the criteria (their two final fields, by reflection), and the
- * online players' progress is read again. Criteria other backports add the same way are kept.
+ * players listen for them ({@link AdvancementListeners}). Criteria other backports add the same way are kept.
  *
  * <ul>
  *   <li><i>Two by Two</i> ({@code husbandry/bred_all_animals}): 1.16's donkey and mule (1.16-pre1), hoglin (20w12a) and
@@ -78,24 +78,26 @@ public final class VanillaAdvancements {
             return;
         }
         try {
-            boolean changed = false;
             Advancement two = server.getAdvancementManager().getAdvancement(TWO_BY_TWO);
             if (two != null && two != this.twoByTwo) {
-                changed |= twoByTwo(two);
+                Map<String, Criterion> before = AdvancementListeners.criteria(two);
+                if (twoByTwo(two)) {
+                    AdvancementListeners.changed(server, two, before);
+                }
                 this.twoByTwo = two;
             }
             Advancement stone = server.getAdvancementManager().getAdvancement(STONE_AGE);
             if (stone != null && stone != this.stoneAge) {
-                changed |= stoneAge(stone);
+                Map<String, Criterion> before = AdvancementListeners.criteria(stone);
+                if (stoneAge(stone)) {
+                    AdvancementListeners.changed(server, stone, before);
+                }
                 this.stoneAge = stone;
             }
             Advancement hoe = server.getAdvancementManager().getAdvancement(DIAMOND_HOE);
             if (hoe != null && server.getAdvancementManager().getAdvancement(Content.id("husbandry/obtain_netherite_hoe")) != null) {
+                AdvancementListeners.removed(server, hoe);
                 remove((AdvancementList) LIST.get(null), hoe);
-                changed = true;
-            }
-            if (changed) {
-                server.getPlayerList().reloadResources();
             }
         } catch (RuntimeException | IllegalAccessException | LinkageError e) {
             this.failed = true;
