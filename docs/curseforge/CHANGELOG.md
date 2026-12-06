@@ -1,3 +1,7 @@
+# 1.4.1
+
+*   Fixed a server crash (ConcurrentModificationException in PlayerAdvancements) when a world loaded or after `/reload` in large packs. Adding 1.16's animals to Two by Two and blackstone to Stone Age no longer reloads every player's advancements.
+
 # 1.4.0
 
 *   **Nether API support**: with Nether API (and NetherEx or BetterNether on it), the crimson forest, warped forest, soul sand valley and basalt deltas now generate in its Nether, with their surfaces, plants, fog and particles. Nether API keeps the terrain and height, 256-tall included. Before, these biomes silently never generated there. Other mods' biomes no longer get the nether wastes' decoration.
