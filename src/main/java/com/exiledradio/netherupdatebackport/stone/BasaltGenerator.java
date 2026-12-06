@@ -60,16 +60,25 @@ public final class BasaltGenerator {
         if (world.isRemote || StoneContent.basalt == null || !ModConfig.stone.basaltGenerator) {
             return;
         }
+        // Only lava turns to basalt: a change with no lava at it or beside it (most of them, and every block a
+        // generator places with updates) queues nothing.
+        BlockPos pos = event.getPos();
+        queueIfLava(world, pos);
+        for (EnumFacing side : EnumFacing.values()) {
+            queueIfLava(world, pos.offset(side));
+        }
+    }
+
+    private static void queueIfLava(World world, BlockPos pos) {
+        if (world.getBlockState(pos).getMaterial() != Material.LAVA) {
+            return;
+        }
         Set<BlockPos> set = PENDING.get(world);
         if (set == null) {
             set = new LinkedHashSet<BlockPos>();
             PENDING.put(world, set);
         }
-        BlockPos pos = event.getPos().toImmutable();
-        set.add(pos);
-        for (EnumFacing side : EnumFacing.values()) {
-            set.add(pos.offset(side));
-        }
+        set.add(pos.toImmutable());
     }
 
     @SubscribeEvent
