@@ -1,4 +1,4 @@
-# 1.4.1
+# 1.4.2
 
 *   Fixed a server crash (ConcurrentModificationException in PlayerAdvancements) when a world loaded or after `/reload` in large packs. Adding 1.16's animals to Two by Two and blackstone to Stone Age no longer reloads every player's advancements.
 
