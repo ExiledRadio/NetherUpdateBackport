@@ -7,6 +7,7 @@ import com.exiledradio.netherupdatebackport.common.Owners;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.init.SoundEvents;
+import net.minecraft.block.state.IBlockState;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.EnumParticleTypes;
 import net.minecraft.util.SoundCategory;
@@ -63,14 +64,26 @@ public final class BasaltGenerator {
         // Only lava turns to basalt: a change with no lava at it or beside it (most of them, and every block a
         // generator places with updates) queues nothing.
         BlockPos pos = event.getPos();
-        queueIfLava(world, pos);
+        net.minecraft.world.chunk.Chunk chunk = world.getChunk(pos);
+        queueIfLava(world, chunk, pos);
         for (EnumFacing side : EnumFacing.values()) {
-            queueIfLava(world, pos.offset(side));
+            queueIfLava(world, chunk, pos.offset(side));
         }
     }
 
-    private static void queueIfLava(World world, BlockPos pos) {
-        if (world.getBlockState(pos).getMaterial() != Material.LAVA) {
+    /**
+     * The block at a position next to a change: read from the changed block's chunk when it is in it (no second
+     * chunk lookup; the same state {@code World.getBlockState} gives after its height check).
+     */
+    private static IBlockState near(World world, net.minecraft.world.chunk.Chunk chunk, BlockPos pos) {
+        if (pos.getX() >> 4 == chunk.x && pos.getZ() >> 4 == chunk.z && !world.isOutsideBuildHeight(pos)) {
+            return chunk.getBlockState(pos);
+        }
+        return world.getBlockState(pos);
+    }
+
+    private static void queueIfLava(World world, net.minecraft.world.chunk.Chunk chunk, BlockPos pos) {
+        if (near(world, chunk, pos).getMaterial() != Material.LAVA) {
             return;
         }
         Set<BlockPos> set = PENDING.get(world);
