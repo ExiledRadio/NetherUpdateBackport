@@ -1,7 +1,13 @@
-# 1.4.1
+# 1.4.2
 
 *   **Nether's Delight Legacy support**: it now runs on this mod's crimson and warped plants, soul soil, blackstone, hoglins, striders and piglin bartering. Before, it stopped the game at startup unless Netherized, Unseen's Nether Backport or Farmer's Future Delight was installed. The netherite machete upgrades on the smithing table, and the campfire works in its blackstone stove recipe.
 *   Fixed a server crash (ConcurrentModificationException in PlayerAdvancements) when a world loaded or after `/reload` in large packs. Adding 1.16's animals to Two by Two and blackstone to Stone Age no longer reloads every player's advancements.
+*   **Extra Golems**: a netherite golem, built from four netherite blocks and a golem head or pumpkin, as in modern Extra Golems.
+*   Fixed: with Future MC installed, the 1.14 crossbow was missing, since this mod stepped aside for Future MC's, which Future MC 0.2.x never adds. It now steps aside only when Future MC's crossbow is on.
+*   Fixed: on Cleanroom, or with Buzzy Bees Backport installed, mobs could walk onto magma blocks.
+*   Less lag when world generation places blocks next to this mod's blocks.
+*   The mod list shows the mod's icon.
+*   Needs Backport Core 1.8.0 or later.
 
 # 1.4.0
 
