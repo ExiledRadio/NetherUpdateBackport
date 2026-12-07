@@ -328,14 +328,14 @@ public final class SmallChangesSelfTest implements SelfTest {
     private static void magma(Check c) {
         BlockPos a = c.area().add(8, 0, 8);
         WalkNodeProcessor nodes = new WalkNodeProcessor();
-        c.eq(PathNodeType.WALKABLE, nodes.checkNeighborBlocks(c.world, a.getX(), a.getY(), a.getZ(), PathNodeType.WALKABLE),
+        c.eq(PathNodeType.WALKABLE, nodes.getPathNodeType(c.world, a.getX(), a.getY(), a.getZ()),
                 "a node on stone is walkable");
         c.world.setBlockState(a.add(1, -1, 1), Blocks.MAGMA.getDefaultState(), 2 | 16);
-        c.eq(PathNodeType.DANGER_FIRE, nodes.checkNeighborBlocks(c.world, a.getX(), a.getY(), a.getZ(), PathNodeType.WALKABLE),
+        c.eq(PathNodeType.DANGER_FIRE, nodes.getPathNodeType(c.world, a.getX(), a.getY(), a.getZ()),
                 "one beside a magma block underfoot is a fire danger");
         ModConfig.changes.magmaPathing = false;
         try {
-            c.eq(PathNodeType.WALKABLE, nodes.checkNeighborBlocks(c.world, a.getX(), a.getY(), a.getZ(), PathNodeType.WALKABLE),
+            c.eq(PathNodeType.WALKABLE, nodes.getPathNodeType(c.world, a.getX(), a.getY(), a.getZ()),
                     "with the setting off, walkable");
         } finally {
             ModConfig.changes.magmaPathing = true;
