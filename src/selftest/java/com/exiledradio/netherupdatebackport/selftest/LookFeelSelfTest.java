@@ -108,7 +108,8 @@ public final class LookFeelSelfTest implements SelfTest {
         }
         for (int i = 0; i < 6; i++) {
             ResourceLocation face = last.faces[i];
-            c.eq(new ResourceLocation(ID, "textures/gui/title/background/panorama_" + i + ".png"), face, "panorama face " + i);
+            // Core's 1.16 look ships the faces.
+            c.eq(new ResourceLocation("backportcore", "look/1.16/textures/gui/title/background/panorama_" + i + ".png"), face, "panorama face " + i);
             int[] size = pngSize(face);
             c.ok(size != null && size[0] == 1024 && size[1] == 1024, "face " + i + " is 1.16.5's 1024x1024 image: " + Arrays.toString(size));
         }

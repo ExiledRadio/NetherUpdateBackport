@@ -106,7 +106,7 @@ public final class PiglinSelfTest implements SelfTest {
             c.eq(465, new ItemStack(OwnedContent.crossbow).getMaxDamage(), "465 durability, as the owner's");
         }
         for (String e : new String[]{"quick_charge", "multishot", "piercing"}) {
-            c.ok(ForgeRegistries.ENCHANTMENTS.getValue(Content.id(e)) != null, "enchantment " + e + " is registered");
+            c.ok(ForgeRegistries.ENCHANTMENTS.getValue(new ResourceLocation("minecraft", e)) != null, "enchantment " + e + " is registered");
         }
         c.ok(net.minecraft.entity.EntityList.isRegistered(Content.id("crossbow_arrow"))
                 && net.minecraft.entity.EntityList.isRegistered(Content.id("crossbow_spectral_arrow"))
