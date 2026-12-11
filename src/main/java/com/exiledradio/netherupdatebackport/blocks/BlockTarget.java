@@ -127,6 +127,10 @@ public final class BlockTarget extends Shapes.Plain {
         }
         int power = hit(projectile.world, result.getBlockPos(), result.sideHit, result.hitVec, projectile);
         Entity shooter = shooter(projectile);
+        if (shooter instanceof EntityPlayerMP) {
+            // Today's TargetBlock: the strength of the hit, also while the target still counts down.
+            com.exiledradio.backportcore.advancement.ModernTriggers.targetHit((EntityPlayerMP) shooter, projectile, strength(result.sideHit, result.hitVec));
+        }
         if (power == 15 && shooter instanceof EntityPlayerMP && shooter.getDistance(projectile.posX, projectile.posY, projectile.posZ) >= 30.0) {
             Triggers.fire((EntityPlayerMP) shooter, "target_bullseye");
         }

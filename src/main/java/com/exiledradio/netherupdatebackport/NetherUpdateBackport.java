@@ -40,7 +40,7 @@ import org.apache.logging.log4j.Logger;
         // ahead of this mod's it turned this mod's planks into oak trapdoors instead of their own.
         // Newer releases, read by Forge's update check and Backport Core's settings screen.
         updateJSON = "https://raw.githubusercontent.com/ExiledRadio/BackportCore/main/updates/netherupdatebackport.json",
-        dependencies = "required-after:backportcore@[1.8.0,);after:golems;before:quark"
+        dependencies = "required-after:backportcore@[1.9.0,);after:golems;before:quark"
 )
 public final class NetherUpdateBackport {
 
@@ -82,6 +82,8 @@ public final class NetherUpdateBackport {
         com.exiledradio.netherupdatebackport.worldgen.Placement116.register();
         NetworkHandler.init();
         com.exiledradio.netherupdatebackport.lookfeel.LookAndFeel.preInit();
+        // Today's triggers pack advancements may use; Backport Core tests their conditions.
+        com.exiledradio.backportcore.advancement.ModernTrigger.handles("minecraft:shot_crossbow", "minecraft:target_hit");
         com.exiledradio.netherupdatebackport.common.Triggers.init();
         // Family Rule 1: this mod's blocks are claimed here, before any registry event. Claimed only inside the
         // block registry event, a mod that copies one (Trails & Tales' chain) and happened to load first saw no
