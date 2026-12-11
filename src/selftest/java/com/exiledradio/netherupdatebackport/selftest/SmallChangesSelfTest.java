@@ -536,7 +536,15 @@ public final class SmallChangesSelfTest implements SelfTest {
         ChangesContent.spawnCosts.forget(nether);
         c.ok(Math.abs(ChangesContent.spawnCosts.energyChange(nether, found.east(), 0.7D) - 0.49D) < 1.0E-9,
                 "a skeleton next to a soul sand valley skeleton adds 0.7 x 0.7 / 1 = 0.49");
-        c.eq(Event.Result.DENY, checkSpawn(nether, new EntitySkeleton(nether), found.east()), "over the 0.15 budget: refused");
+        // A neighbor inside the valley: the column east of the one found can be another biome on some seeds.
+        BlockPos next = found.east();
+        for (BlockPos n : new BlockPos[] {found.east(), found.west(), found.north(), found.south()}) {
+            if (valley.equals(nether.getBiome(n).getRegistryName())) {
+                next = n;
+                break;
+            }
+        }
+        c.eq(Event.Result.DENY, checkSpawn(nether, new EntitySkeleton(nether), next), "over the 0.15 budget: refused");
         c.eq(Event.Result.DEFAULT, checkSpawn(nether, new EntitySkeleton(nether), found.east(10)), "10 blocks off (0.049): allowed");
         c.eq(Event.Result.DEFAULT, checkSpawn(nether, new EntityPigZombie(nether), found.east()), "a zombified piglin has no cost");
         ModConfig.changes.spawnCosts = false;
