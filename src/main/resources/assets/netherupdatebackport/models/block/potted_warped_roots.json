@@ -1,0 +1,6 @@
+{
+  "parent": "netherupdatebackport:block/flower_pot_cross",
+  "textures": {
+    "plant": "netherupdatebackport:block/warped_roots_pot"
+  }
+}

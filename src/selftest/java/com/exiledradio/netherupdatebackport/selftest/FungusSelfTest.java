@@ -1,8 +1,11 @@
 package com.exiledradio.netherupdatebackport.selftest;
 
+import com.exiledradio.backportcore.ownership.BlockOwnership;
+import com.exiledradio.backportcore.structure.ModernPalette;
 import com.exiledradio.netherupdatebackport.common.Owners;
 import com.exiledradio.netherupdatebackport.fungus.BlockNetherPlant;
 import com.exiledradio.netherupdatebackport.fungus.BlockNetherVines;
+import com.exiledradio.netherupdatebackport.fungus.BlockPottedPlant;
 import com.exiledradio.netherupdatebackport.fungus.FungusContent;
 import com.exiledradio.netherupdatebackport.fungus.HugeFungus;
 import com.exiledradio.netherupdatebackport.fungus.NetherSigns;
@@ -36,6 +39,11 @@ import java.util.Random;
 
 /** Stream F: crimson and warped. */
 public final class FungusSelfTest implements SelfTest {
+
+    private static final org.apache.logging.log4j.Logger LOG = com.exiledradio.netherupdatebackport.NetherUpdateBackport.LOGGER;
+    private static final String MOD_ID = com.exiledradio.netherupdatebackport.NetherUpdateBackport.MOD_ID;
+    private static final BlockPos PACK_AT = new BlockPos(-24000, 120, 24000);
+
 
     @Override
     public String name() {
@@ -150,6 +158,12 @@ public final class FungusSelfTest implements SelfTest {
         c.eq(EnumFacing.Axis.X, world.getBlockState(log).getValue(BlockRotatedPillar.AXIS), "keeping its axis");
         c.eq(1, player.getHeldItem(EnumHand.MAIN_HAND).getItemDamage(), "and wears the axe");
 
+        // Potted plants -------------------------------------------------------------------------------
+        for (String plant : new String[] {"crimson_fungus", "crimson_roots", "warped_fungus", "warped_roots"}) {
+            pot(c, world, player, plant);
+        }
+        potPack(c, world, "potted_crimson_fungus", "potted_crimson_roots", "potted_warped_fungus", "potted_warped_roots");
+
         // Wood set ------------------------------------------------------------------------------------
         c.eq(0, TileEntityFurnace.getItemBurnTime(new ItemStack(Owners.ours("crimson_planks"))), "crimson planks are not fuel");
         c.eq(0, TileEntityFurnace.getItemBurnTime(new ItemStack(Owners.ours("warped_slab"))), "nor warped slabs");
@@ -206,6 +220,99 @@ public final class FungusSelfTest implements SelfTest {
         ItemStack oakPlanks = new ItemStack(Blocks.PLANKS);
         Crafting.expect(c, Crafting.grid(3, 3, oakPlanks, oakPlanks, oakPlanks, oakPlanks, oakPlanks, oakPlanks, none, stick, none),
                 new ItemStack(Items.SIGN, 3), "oak planks still make oak signs");
+    }
+
+    /**
+     * The potted plants test pack (pottest:potted_plants, a row of stone under today's potted bamboo, crimson fungus,
+     * crimson roots, warped fungus, warped roots and poppy) placed with Core's {@code /place template}: each of this
+     * mod's pots comes out as its own block, the rest as a real pot, never air. Skipped when the pack is not in
+     * config/backportcore/datapacks (it lives outside the repo, as the real-pack tests do).
+     */
+    private static void potPack(Check c, WorldServer world, String... ours) {
+        java.util.List<String> names = java.util.Arrays.asList("potted_bamboo", "potted_crimson_fungus", "potted_crimson_roots",
+                "potted_warped_fungus", "potted_warped_roots", "potted_poppy");
+        com.exiledradio.backportcore.mcfunction.Engine engine = com.exiledradio.backportcore.mcfunction.Engine.get();
+        java.io.InputStream pack = com.exiledradio.backportcore.structure.DataPacks.open("data/pottest/structures/potted_plants.nbt");
+        if (pack != null) {
+            try {
+                pack.close();
+            } catch (java.io.IOException ignored) {
+                // only looking
+            }
+        }
+        if (engine == null || pack == null) {
+            LOG.warn("SELFTEST potpack skipped: the potted plants test pack is not installed");
+            return;
+        }
+        BlockPos at = PACK_AT;
+        world.getChunkProvider().provideChunk(at.getX() >> 4, at.getZ() >> 4);
+        int placed = engine.run(com.exiledradio.backportcore.mcfunction.Source.server(world.getMinecraftServer()),
+                "place template pottest:potted_plants " + at.getX() + " " + at.getY() + " " + at.getZ());
+        if (!c.ok(placed == 1, "/place template pottest:potted_plants places the test pack's structure")) {
+            return;
+        }
+        java.util.List<String> mine = java.util.Arrays.asList(ours);
+        for (int x = 0; x < names.size(); x++) {
+            String name = names.get(x);
+            Block got = world.getBlockState(at.add(x, 1, 0)).getBlock();
+            if (mine.contains(name)) {
+                c.eq(MOD_ID + ":" + name, String.valueOf(got.getRegistryName()), "the pack's minecraft:" + name + " is ours");
+            } else {
+                c.ok(got != Blocks.AIR && String.valueOf(got.getRegistryName()).matches(".*:(flower_pot|" + name + ")"),
+                        "the pack's minecraft:" + name + " is a pot (got " + got.getRegistryName() + ")");
+            }
+        }
+        net.minecraft.tileentity.TileEntity poppy = world.getTileEntity(at.add(5, 1, 0));
+        c.ok(poppy instanceof net.minecraft.tileentity.TileEntityFlowerPot
+                && ((net.minecraft.tileentity.TileEntityFlowerPot) poppy).getFlowerItemStack().getItem() == Item.getItemFromBlock(Blocks.RED_FLOWER),
+                "and its minecraft:potted_poppy is 1.12.2's pot with a poppy");
+    }
+
+    /** 1.16's {@code potted_<plant>}: filled from an empty pot, emptied by hand, its drops and its pick block. */
+    private static void pot(Check c, WorldServer world, EntityPlayerMP player, String plant) {
+        Block potted = Owners.ourBlock("potted_" + plant);
+        Item item = Owners.ours(plant);
+        if (!c.ok(potted instanceof BlockPottedPlant && item != null, "potted_" + plant + " is registered")) {
+            return;
+        }
+        c.ok(Item.getItemFromBlock(potted) == Items.AIR, "potted_" + plant + " has no item, as in 1.16");
+        c.eq(potted, BlockOwnership.block("potted_" + plant), "Core's owner lookup finds potted_" + plant);
+        net.minecraft.block.state.IBlockState fromPack = ModernPalette.resolve("minecraft:potted_" + plant).state;
+        c.eq(potted, fromPack == null ? null : fromPack.getBlock(),
+                "a structure's minecraft:potted_" + plant + " is ours, not an empty pot");
+
+        BlockPos at = c.area();
+        world.setBlockState(at, Blocks.FLOWER_POT.getDefaultState());
+        player.setHeldItem(EnumHand.MAIN_HAND, new ItemStack(item, 2));
+        PlayerInteractEvent.RightClickBlock click = new PlayerInteractEvent.RightClickBlock(player, EnumHand.MAIN_HAND, at, EnumFacing.UP, new Vec3d(0.5, 0.4, 0.5));
+        MinecraftForge.EVENT_BUS.post(click);
+        c.eq(potted, world.getBlockState(at).getBlock(), "right-clicking an empty pot with " + plant + " pots it");
+        c.ok(click.isCanceled(), "and the click stops there");
+        c.eq(1, player.getHeldItem(EnumHand.MAIN_HAND).getCount(), "using up one " + plant);
+
+        // A full pot ignores a plant that could go in a pot, then gives its plant to an empty hand.
+        c.ok(!potted.onBlockActivated(world, at, world.getBlockState(at), player, EnumHand.MAIN_HAND, EnumFacing.UP, 0.5F, 0.4F, 0.5F),
+                "a full pot ignores another " + plant);
+        c.eq(potted, world.getBlockState(at).getBlock(), "and keeps its own");
+        player.setHeldItem(EnumHand.MAIN_HAND, ItemStack.EMPTY);
+        c.ok(potted.onBlockActivated(world, at, world.getBlockState(at), player, EnumHand.MAIN_HAND, EnumFacing.UP, 0.5F, 0.4F, 0.5F),
+                "an empty hand takes the " + plant + " out");
+        c.eq(item, player.getHeldItem(EnumHand.MAIN_HAND).getItem(), "into the hand");
+        c.eq(Blocks.FLOWER_POT, world.getBlockState(at).getBlock(), "leaving an empty pot");
+
+        world.setBlockState(at, potted.getDefaultState());
+        c.eq(item, potted.getPickBlock(world.getBlockState(at), null, world, at, player).getItem(), "pick block on potted_" + plant + " gives the " + plant);
+        world.destroyBlock(at, true);
+        int pots = 0;
+        int plants = 0;
+        for (net.minecraft.entity.item.EntityItem e : world.getEntitiesWithinAABB(net.minecraft.entity.item.EntityItem.class,
+                new net.minecraft.util.math.AxisAlignedBB(at).grow(2))) {
+            pots += e.getItem().getItem() == Items.FLOWER_POT ? e.getItem().getCount() : 0;
+            plants += e.getItem().getItem() == item ? e.getItem().getCount() : 0;
+            e.setDead();
+        }
+        c.eq(1, pots, "potted_" + plant + " drops the pot");
+        c.eq(1, plants, "and the " + plant);
     }
 
     /** Stems and hyphae are logs: 1.16's {@code #logs}, but not {@code #logs_that_burn}. */
