@@ -129,6 +129,8 @@ Also by me: [Village & Pillage Backport](https://www.curseforge.com/minecraft/mc
 
 **How this mod differs from the original:** Minecraft's newer versions don't run on 1.12.2. This mod is a Forge mod for Minecraft 1.12.2 that reimplements those features on the older game, matching the newer versions as closely as it can. It is not a copy or port of another mod. Where 1.12.2 can't do something the same way, the description above says so.
 
+**Netherite golem texture** (with Extra Golems installed): from [Extra Golems](https://www.curseforge.com/minecraft/mc-mods/extra-golems) for 1.16 by Skyler James and MinecraftModDevelopment, used unchanged under its zlib license. The license text ships in the jar as `licenses/ExtraGolems-LICENSE.txt`.
+
 This is an unofficial fan project, made under Mojang's [Minecraft Usage Guidelines](https://www.minecraft.net/en-us/usage-guidelines). Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.
 
 Source: [github.com/ExiledRadio/NetherUpdateBackport](https://github.com/ExiledRadio/NetherUpdateBackport)
