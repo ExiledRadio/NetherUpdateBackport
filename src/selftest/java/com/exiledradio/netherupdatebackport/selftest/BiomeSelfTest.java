@@ -665,7 +665,8 @@ public final class BiomeSelfTest implements SelfTest {
                 c.eq(0, crimsonNylium + warpedNylium, k + ": no nylium");
                 break;
             case NETHER_WASTES:
-                c.eq(0, crimsonNylium + warpedNylium + basalt + n(count, "soul_soil"), k + ": no nylium, basalt or soul soil");
+                // A bastion's own basalt (its bricks, even a corner of one) is not the biome's.
+                c.eq(0, crimsonNylium + warpedNylium + (bastionPart(count) ? 0 : basalt) + n(count, "soul_soil"), k + ": no nylium, basalt or soul soil");
                 c.ok(n(count, Blocks.NETHERRACK) > 10000, k + ": netherrack");
                 break;
             default:
@@ -684,6 +685,11 @@ public final class BiomeSelfTest implements SelfTest {
     /** A bastion in the sample covers the floor and brings its own blocks (any seed may put one there). */
     private static boolean bastion(Map<Block, Integer> count) {
         return n(count, "polished_blackstone_bricks") > 1000;
+    }
+
+    /** Any of a bastion's bricks in the sample: the edge of one also brings its basalt. */
+    private static boolean bastionPart(Map<Block, Integer> count) {
+        return n(count, "polished_blackstone_bricks") + n(count, "cracked_polished_blackstone_bricks") > 0;
     }
 
     private static int n(Map<Block, Integer> count, String ours) {
