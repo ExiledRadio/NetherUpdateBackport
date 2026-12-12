@@ -136,6 +136,8 @@ public final class PiglinFightSelfTest implements SelfTest {
             w.spawnEntity(z);
         }
         StringBuilder trace = new StringBuilder();
+        // Ticks the piglin was alive: in the group, the others' bolts can kill it before the 400 are up.
+        int lived = 0;
         int fought = 0;
         int avoided = 0;
         int arrows = 0;
@@ -177,6 +179,7 @@ public final class PiglinFightSelfTest implements SelfTest {
                 player.setHealth(player.getMaxHealth());
             }
             String a = p.activity().name();
+            lived++;
             fought += "FIGHT".equals(a) ? 1 : 0;
             avoided += "AVOID".equals(a) ? 1 : 0;
             if (t == 50) {
@@ -217,7 +220,7 @@ public final class PiglinFightSelfTest implements SelfTest {
             w.removeEntity(player);
             return;
         }
-        c.ok(fought > 200, kind + " piglin fights the player most of the time: " + fought + "/400 (" + trace + ")");
+        c.ok(fought * 2 > lived, kind + " piglin fights the player most of the time: " + fought + "/" + lived + " (" + trace + ")");
         c.eq(0, avoided, kind + " piglin never retreats from the player");
         if (crossbow) {
             c.ok(arrows >= 2, "the crossbow piglin shoots: " + arrows + " arrows");
