@@ -1,3 +1,7 @@
+# Next version
+
+*   Fixed: an iron golem (or wolf, polar bear, enderman, zombified piglin) hit in the moment after its kill did not fight back.
+
 # 1.4.2
 
 *   **Nether's Delight Legacy support**: it now runs on this mod's crimson and warped plants, soul soil, blackstone, hoglins, striders and piglin bartering. Before, it stopped the game at startup unless Netherized, Unseen's Nether Backport or Farmer's Future Delight was installed. The netherite machete upgrades on the smithing table, and the campfire works in its blackstone stove recipe.

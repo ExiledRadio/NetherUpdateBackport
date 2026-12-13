@@ -537,6 +537,23 @@ public final class MechanicsSelfTest implements SelfTest {
             c.ok(an.isAngryAt(player), kind.getSimpleName() + " is angry at the player it targets");
             NeutralMobs.forgive(player);
             c.ok(!an.isAngry() && mob.getAttackTarget() == null, kind.getSimpleName() + " forgives a player who dies");
+            // Its target is killed; a player hits it before its next tick, or did so some ticks ago.
+            for (boolean fresh : new boolean[]{true, false}) {
+                net.minecraft.entity.monster.EntityZombie prey = new net.minecraft.entity.monster.EntityZombie(w);
+                prey.setPosition(a.getX() + 14.5, a.getY(), a.getZ() + 12.5);
+                w.spawnEntity(prey);
+                mob.ticksExisted = 50;
+                mob.setAttackTarget(prey);
+                NeutralMobs.updatePersistentAnger(mob, an);
+                prey.setHealth(0.0F);
+                mob.setRevengeTarget(player);
+                mob.ticksExisted += fresh ? 1 : 5;
+                NeutralMobs.updatePersistentAnger(mob, an);
+                c.ok(an.target() == null && mob.getAttackTarget() == null, kind.getSimpleName() + " is done with a mob it killed");
+                c.eq(fresh ? player : null, mob.getRevengeTarget(), kind.getSimpleName() + (fresh ? " keeps the hit it took since its last tick"
+                        : " forgets older hits with it, as in 1.16"));
+                prey.setDead();
+            }
             mob.setDead();
         }
         wolf.setDead();

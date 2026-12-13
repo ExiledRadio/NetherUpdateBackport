@@ -131,7 +131,7 @@ public final class NeutralMobs {
         UUID id = anger.target;
         if ((target == null || target.getHealth() <= 0.0F) && id != null
                 && ((WorldServer) mob.world).getEntityFromUuid(id) instanceof EntityLiving) {
-            stopBeingAngry(mob, anger);
+            calmDown(mob, anger);
             return;
         }
         if (target != null && !Objects.equals(id, target.getUniqueID())) {
@@ -140,9 +140,27 @@ public final class NeutralMobs {
         }
         if (anger.remaining > 0 && !(target instanceof EntityPlayer)) {
             if (--anger.remaining == 0) {
-                stopBeingAngry(mob, anger);
+                calmDown(mob, anger);
             }
         }
+    }
+
+    /**
+     * {@link #stopBeingAngry} from the tick. 1.16 does this at the end of the mob's tick, we at the start of the next: a
+     * hit in between (a player's always is) is kept, or a golem hit right after its kill would never fight back.
+     */
+    private static void calmDown(EntityLiving mob, Anger anger) {
+        EntityLivingBase hit = freshHit(mob);
+        stopBeingAngry(mob, anger);
+        if (hit != null) {
+            mob.setRevengeTarget(hit);
+        }
+    }
+
+    /** @return who hit the mob since its last tick, if still alive */
+    static EntityLivingBase freshHit(EntityLiving mob) {
+        EntityLivingBase by = mob.getRevengeTarget();
+        return by != null && by.isEntityAlive() && mob.getRevengeTimer() >= mob.ticksExisted - 1 ? by : null;
     }
 
     /** 1.16.5's {@code IAngerable.stopBeingAngry}. */
