@@ -26,7 +26,7 @@ import net.minecraftforge.fml.relauncher.SideOnly;
  * Placed against the underside of a block it hangs; anywhere else it stands. Like 1.14's, it drops
  * when whatever holds it up goes away.
  */
-public class BlockLantern extends Block {
+public class BlockLantern extends Block implements com.exiledradio.backportcore.waterlog.Waterloggable {
 
     public static final PropertyBool HANGING = PropertyBool.create("hanging");
 
