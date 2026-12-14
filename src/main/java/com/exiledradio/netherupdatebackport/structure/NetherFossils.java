@@ -13,11 +13,15 @@ import net.minecraft.util.Mirror;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.Rotation;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.ChunkPos;
 import net.minecraft.world.World;
 import net.minecraft.world.gen.structure.StructureStart;
 
 import javax.annotation.Nullable;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.Random;
+import java.util.function.Consumer;
 
 /**
  * 1.16.5's nether fossils ({@code NetherFossilStructure}): in soul sand valleys, a candidate every two chunks (salt
@@ -99,6 +103,30 @@ public final class NetherFossils extends ScatteredStructure {
         l.template = random.nextInt(14) + 1;
         l.position = new BlockPos(i, y, j);
         return l;
+    }
+
+    private final Map<Long, StructureStart> near = new LinkedHashMap<Long, StructureStart>(64, 0.75F, true) {
+        @Override
+        protected boolean removeEldestEntry(Map.Entry<Long, StructureStart> eldest) {
+            return size() > 512;
+        }
+    };
+
+    /** The fossils whose ground reaches a chunk of a data pack's world, for its terrain (today's beard_thin). */
+    synchronized void startsNear(World world, int chunkX, int chunkZ, Consumer<StructureStart> out) {
+        for (int x = chunkX - 2; x <= chunkX + 2; x++) {
+            for (int z = chunkZ - 2; z <= chunkZ + 2; z++) {
+                if (!startsAt(world, x, z)) {
+                    continue;
+                }
+                long key = ChunkPos.asLong(x, z);
+                StructureStart start = this.near.get(key);
+                if (start == null) {
+                    this.near.put(key, start = new Start(world, x, z));
+                }
+                out.accept(start);
+            }
+        }
     }
 
     /** The start in a data pack's world, whose own terrain says where it lies ({@code null}: nowhere). */

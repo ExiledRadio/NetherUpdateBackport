@@ -6,6 +6,7 @@ import com.exiledradio.backportcore.structure.ModernPalette;
 import com.exiledradio.backportcore.structure.NetherStructureSlots;
 import com.exiledradio.backportcore.structure.ScatteredStructure;
 import com.exiledradio.backportcore.structure.Structures;
+import com.exiledradio.backportcore.structure.TerrainAdaptation;
 import com.exiledradio.backportcore.worldgen.FlatWorlds;
 import com.exiledradio.netherupdatebackport.ModConfig;
 import com.exiledradio.netherupdatebackport.NetherUpdateBackport;
@@ -94,6 +95,13 @@ public final class StructureContent {
                 : null);
         ScatteredStructure.register(Structures.NETHER_FOSSIL,
                 world -> netherFossils() && (world.provider.getDimension() == -1 || com.exiledradio.backportcore.worldgen.pack.host.PackWorlds.makes(world)) ? new NetherFossils() : null);
+        // The other generators' nether has its floor when a fossil comes.
+        TerrainAdaptation.register(Structures.NETHER_FOSSIL, TerrainAdaptation.Kind.BEARD_THIN, (world, x, z, out) -> {
+            ScatteredStructure s = com.exiledradio.backportcore.worldgen.pack.host.PackWorlds.makes(world) ? ScatteredStructure.of(world, Structures.NETHER_FOSSIL) : null;
+            if (s instanceof NetherFossils) {
+                ((NetherFossils) s).startsNear(world, x, z, out);
+            }
+        });
         StructureEvents.init();
         registerLocate();
     }
