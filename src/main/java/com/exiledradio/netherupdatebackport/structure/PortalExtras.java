@@ -264,6 +264,10 @@ final class PortalExtras {
     }
 
     private void placeNetherrackOrMagma(BlockPos pos) {
+        if (this.live != null && !canBeReplacedByNetherrackOrMagma(pos)) {
+            // Today's looks first and draws nothing; 1.16's drew and placed always.
+            return;
+        }
         if (!this.piece.cold && this.random.nextFloat() < 0.07F) {
             write(pos, "minecraft:magma_block");
         } else {
@@ -315,7 +319,7 @@ final class PortalExtras {
         if (this.live != null) {
             IBlockState s = this.live.getBlockState(pos);
             net.minecraft.block.Block b = s.getBlock();
-            return new Cell(b == Blocks.AIR ? "minecraft:air" : b == Blocks.FLOWING_LAVA ? "minecraft:lava" : String.valueOf(b.getRegistryName()), s);
+            return new Cell(b == Blocks.AIR ? this.live.caveAir(pos) ? "minecraft:cave_air" : "minecraft:air" : b == Blocks.FLOWING_LAVA ? "minecraft:lava" : String.valueOf(b.getRegistryName()), s);
         }
         Cell c = this.overlay.get(pos);
         return c != null ? c : terrainCell(pos.getX(), pos.getY(), pos.getZ());
