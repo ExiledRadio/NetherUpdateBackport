@@ -1,9 +1,13 @@
-# Next version
+# 1.5.0
 
-*   Fixed: the lantern (added when Village & Pillage Backport is not installed) can be waterlogged.
-*   Fixed: an iron golem (or wolf, polar bear, enderman, zombified piglin) hit in the moment after its kill did not fight back.
-*   Fixed: with Village & Pillage or Buzzy Bees Backport installed, the soul campfire ignored their campfire's extra and excluded foods.
-*   Fixed: with Soul Fire switched off, the game crashed as a world opened.
+*   Crimson and warped fungus and roots can be planted in flower pots.
+*   Data pack advancements can test for target blocks and crossbow shots.
+*   With Extra Golems, the netherite golem has Extra Golems' own 1.16 texture.
+*   Fixed: an iron golem, wolf, polar bear, enderman or zombified piglin hit right after its kill did not fight back.
+*   Fixed: the lantern this mod adds when Village & Pillage Backport is not installed could not be waterlogged.
+*   Fixed: the game crashed when a world opened with Soul Fire switched off.
+*   Fixed: with Village & Pillage or Buzzy Bees Backport, the soul campfire ignored the campfire's extra and excluded foods.
+*   Needs Backport Core 1.9.0 or later.
 
 # 1.4.2
 
