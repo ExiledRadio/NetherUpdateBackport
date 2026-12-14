@@ -3,7 +3,10 @@ package com.exiledradio.netherupdatebackport.structure;
 import com.exiledradio.backportcore.structure.Jigsaw;
 import com.exiledradio.backportcore.structure.NetherStructureSlots;
 import com.exiledradio.backportcore.structure.ScatteredStructure;
+import com.exiledradio.backportcore.structure.StartRule;
+import com.exiledradio.backportcore.structure.StartRules;
 import com.exiledradio.backportcore.structure.StructureRandoms;
+import com.exiledradio.backportcore.structure.Structures;
 import com.exiledradio.backportcore.structure.VanillaPlacements;
 
 import net.minecraft.util.ResourceLocation;
@@ -28,6 +31,11 @@ public final class BastionStructure extends ScatteredStructure {
 
     @Override
     protected boolean canStartAt(World world, int chunkX, int chunkZ) {
+        // Where packs make the world, their sets and biomes decide, as in 26.4.
+        StartRule rule = StartRules.of(world, Structures.BASTION_REMNANT);
+        if (rule != null) {
+            return rule.startAt(chunkX, chunkZ) != null;
+        }
         return NetherStructureSlots.startAt(world, chunkX, chunkZ) == NetherStructureSlots.Slot.BASTION;
     }
 
