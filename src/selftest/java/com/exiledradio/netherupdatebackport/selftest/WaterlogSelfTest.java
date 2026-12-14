@@ -49,7 +49,7 @@ public final class WaterlogSelfTest implements SelfTest {
         if (path.endsWith("_double_slab")) {
             return false;
         }
-        return path.equals("chain") || path.equals("soul_lantern") || path.equals("soul_campfire")
+        return path.equals("chain") || path.equals("lantern") || path.equals("soul_lantern") || path.equals("soul_campfire")
                 || path.endsWith("_slab") || path.endsWith("_stairs") || path.endsWith("_wall")
                 || path.equals("crimson_fence") || path.equals("warped_fence")
                 || path.endsWith("_trapdoor") || path.endsWith("_sign");
