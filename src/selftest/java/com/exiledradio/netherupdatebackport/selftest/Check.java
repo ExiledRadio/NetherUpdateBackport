@@ -77,6 +77,13 @@ public final class Check {
         int x = 20000 + 48 * this.nextArea++;
         int z = 20000;
         BlockPos corner = new BlockPos(x, 100, z);
+        // A chunk is decorated once its neighbors exist: load one more each way first, or trees and farms grow back into
+        // the cleared area (seed 2162852645146594412 put a tree in the fishing test's water).
+        for (int cx = (x >> 4) - 1; cx <= (x + 31 >> 4) + 1; cx++) {
+            for (int cz = (z >> 4) - 1; cz <= (z + 31 >> 4) + 1; cz++) {
+                this.world.getChunkProvider().provideChunk(cx, cz);
+            }
+        }
         for (int dx = 0; dx < 32; dx++) {
             for (int dz = 0; dz < 32; dz++) {
                 for (int y = 60; y < 160; y++) {
