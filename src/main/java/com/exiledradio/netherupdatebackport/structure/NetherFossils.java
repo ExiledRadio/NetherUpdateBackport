@@ -51,7 +51,8 @@ public final class NetherFossils extends ScatteredStructure {
 
         Start(World world, int chunkX, int chunkZ) {
             super(chunkX, chunkZ);
-            Layout l = layout(world.getSeed(), chunkX, chunkZ, NetherHeights.baseForWorld(world));
+            Layout l = com.exiledradio.backportcore.worldgen.pack.host.PackWorlds.makes(world) ? layoutAt(world.getSeed(), chunkX, chunkZ, com.exiledradio.backportcore.worldgen.pack.host.PackWorlds.fossil(world, chunkX, chunkZ))
+                    : layout(world.getSeed(), chunkX, chunkZ, NetherHeights.baseForWorld(world));
             if (l != null) {
                 this.components.add(new Piece(l));
             }
@@ -97,6 +98,27 @@ public final class NetherFossils extends ScatteredStructure {
         l.rotation = Rotation.values()[random.nextInt(Rotation.values().length)];
         l.template = random.nextInt(14) + 1;
         l.position = new BlockPos(i, y, j);
+        return l;
+    }
+
+    /** The start in a data pack's world, whose own terrain says where it lies ({@code null}: nowhere). */
+    @Nullable
+    static Layout layoutAt(long seed, int chunkX, int chunkZ, @Nullable BlockPos position) {
+        if (position == null) {
+            return null;
+        }
+        Random random = StructureRandoms.start(seed, chunkX, chunkZ);
+        // the column's x and z and the height the search began at
+        random.nextInt(16);
+        random.nextInt(16);
+        random.nextInt(GEN_DEPTH - 2 - SEA_LEVEL);
+        Layout l = new Layout();
+        l.x = position.getX();
+        l.z = position.getZ();
+        l.startY = position.getY();
+        l.rotation = Rotation.values()[random.nextInt(Rotation.values().length)];
+        l.template = random.nextInt(14) + 1;
+        l.position = position;
         return l;
     }
 
