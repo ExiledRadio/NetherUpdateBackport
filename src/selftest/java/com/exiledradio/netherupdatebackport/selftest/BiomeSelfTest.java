@@ -679,7 +679,7 @@ public final class BiomeSelfTest implements SelfTest {
      * blackstone bricks and carry basalt, in any biome but basalt deltas, so they say nothing of the biome.
      */
     private static int natural(Map<Block, Integer> count, int blocks) {
-        return bastion(count) ? 0 : blocks;
+        return bastionPart(count) ? 0 : blocks;
     }
 
     /** A bastion in the sample covers the floor and brings its own blocks (any seed may put one there). */

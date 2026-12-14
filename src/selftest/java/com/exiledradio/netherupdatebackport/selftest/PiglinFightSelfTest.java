@@ -282,7 +282,15 @@ public final class PiglinFightSelfTest implements SelfTest {
             return false;
         }
         BlockPos to = (BlockPos) target.get(p);
-        return (to.getX() + 0.5 - p.posX) * (danger.x - p.posX) + (to.getZ() + 0.5 - p.posZ) * (danger.z - p.posZ) <= 1.0E-4;
+        double dx = danger.x - p.posX;
+        double dz = danger.z - p.posZ;
+        // How far the block's middle lies on the danger's side. The game picks a point away or square to it and takes that
+        // point's block, whose middle is up to 0.71 off.
+        double toward = ((to.getX() + 0.5 - p.posX) * dx + (to.getZ() + 0.5 - p.posZ) * dz) / Math.sqrt(dx * dx + dz * dz);
+        if (toward > 1.0E-4) {
+            NetherUpdateBackport.LOGGER.info("SELFTEST piglinfight a walk to a block {} on the danger's side", toward);
+        }
+        return toward <= 0.7072;
     }
 
     private static void repellentCheck(Check c, WorldServer w, BlockPos at) throws Exception {
