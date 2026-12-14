@@ -11,6 +11,7 @@ import com.exiledradio.backportcore.structure.Structures;
 import com.exiledradio.backportcore.structure.TemplatePlacement;
 import com.exiledradio.backportcore.structure.VanillaPlacements;
 import com.exiledradio.backportcore.terrain.NetherHeights;
+import com.exiledradio.backportcore.worldgen.pack.host.PackWorlds;
 import com.exiledradio.backportcore.terrain.WorldHeights;
 
 import net.minecraft.init.Biomes;
@@ -276,6 +277,8 @@ public final class RuinedPortals extends ScatteredStructure {
      */
     public static Layout layout(World world, long seed, int chunkX, int chunkZ, Type type, @Nullable NetherHeights base) {
         Random random = StructureRandoms.start(seed, chunkX, chunkZ);
+        // Today's portals have an air pocket only underground and in mountains, and draw nothing for it.
+        boolean today = PackWorlds.makes(world);
         Layout l;
         switch (type) {
             case DESERT:
@@ -285,7 +288,7 @@ public final class RuinedPortals extends ScatteredStructure {
                 break;
             case JUNGLE:
                 l = new Layout(type, Placement.ON_LAND_SURFACE, seed);
-                l.airPocket = random.nextFloat() < 0.5F;
+                l.airPocket = !today && random.nextFloat() < 0.5F;
                 l.mossiness = 0.8F;
                 l.overgrown = true;
                 l.vines = true;
@@ -299,7 +302,7 @@ public final class RuinedPortals extends ScatteredStructure {
             case MOUNTAIN: {
                 boolean inMountain = random.nextFloat() < 0.5F;
                 l = new Layout(type, inMountain ? Placement.IN_MOUNTAIN : Placement.ON_LAND_SURFACE, seed);
-                l.airPocket = inMountain || random.nextFloat() < 0.5F;
+                l.airPocket = inMountain || !today && random.nextFloat() < 0.5F;
                 break;
             }
             case OCEAN:
@@ -309,14 +312,14 @@ public final class RuinedPortals extends ScatteredStructure {
                 break;
             case NETHER:
                 l = new Layout(type, Placement.IN_NETHER, seed);
-                l.airPocket = random.nextFloat() < 0.5F;
+                l.airPocket = !today && random.nextFloat() < 0.5F;
                 l.mossiness = 0.0F;
                 l.blackstone = true;
                 break;
             default: {
                 boolean underground = random.nextFloat() < 0.5F;
                 l = new Layout(type, underground ? Placement.UNDERGROUND : Placement.ON_LAND_SURFACE, seed);
-                l.airPocket = underground || random.nextFloat() < 0.5F;
+                l.airPocket = underground || !today && random.nextFloat() < 0.5F;
             }
         }
 
@@ -339,7 +342,7 @@ public final class RuinedPortals extends ScatteredStructure {
         int y = findSuitableY(random, base, l, k, box.getYSize(), box, WorldHeights.minY(world) + 15);
         l.position = new BlockPos(corner.getX(), y, corner.getZ());
         if (type == Type.MOUNTAIN || type == Type.OCEAN || type == Type.STANDARD) {
-            l.cold = quartBiome(world, chunkX, chunkZ).getTemperature(l.position) < 0.15F;
+            l.cold = today ? PackWorlds.cold(world, l.position) : quartBiome(world, chunkX, chunkZ).getTemperature(l.position) < 0.15F;
         }
         l.box = template.boundingBox(l.position, p);
         return l;
