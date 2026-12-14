@@ -126,7 +126,7 @@ public final class BlockRespawnAnchor extends Shapes.Plain {
         if (charge == 0) {
             return false;
         }
-        if (!canSetSpawn(world)) {
+        if (!canSetSpawn(world, pos)) {
             if (!world.isRemote) {
                 explode(world, pos);
             }
@@ -142,8 +142,9 @@ public final class BlockRespawnAnchor extends Shapes.Plain {
     }
 
     /** @return true in a world where an anchor sets the spawn point (the nether, as 1.16's dimension types) */
-    public static boolean canSetSpawn(World world) {
-        return world.provider.getDimensionType() == DimensionType.NETHER;
+    public static boolean canSetSpawn(World world, BlockPos pos) {
+        return com.exiledradio.backportcore.worldgen.pack.host.PackWorlds.allows(world, pos, "gameplay/respawn_anchor_works", "respawn_anchor_works",
+                world.provider.getDimensionType() == DimensionType.NETHER);
     }
 
     public static void charge(World world, BlockPos pos, IBlockState state) {

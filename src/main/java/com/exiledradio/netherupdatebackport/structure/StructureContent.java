@@ -85,14 +85,15 @@ public final class StructureContent {
         MapGenStructureIO.registerStructure(NetherFossils.Start.class, "NUB_NetherFossil");
         MapGenStructureIO.registerStructureComponent(NetherFossils.Piece.class, "NUB_NetherFossilPiece");
         ScatteredStructure.register(Structures.BASTION_REMNANT,
-                world -> bastions() && world.provider.getDimension() == -1 ? new BastionStructure() : null);
+                world -> bastions() && (world.provider.getDimension() == -1 || com.exiledradio.backportcore.worldgen.pack.host.PackWorlds.makes(world)) ? new BastionStructure() : null);
         // None in a superflat Overworld: no preset lists them (Core's ScatteredStructure.of asks as well).
         ScatteredStructure.register(Structures.RUINED_PORTAL, world -> !ruinedPortals() ? null
+                : com.exiledradio.backportcore.worldgen.pack.host.PackWorlds.makes(world) ? new RuinedPortals(false)
                 : world.provider.getDimension() == -1 ? new RuinedPortals(true)
                 : world.provider.getDimension() == 0 && FlatWorlds.structure(world, Structures.RUINED_PORTAL) ? new RuinedPortals(false)
                 : null);
         ScatteredStructure.register(Structures.NETHER_FOSSIL,
-                world -> netherFossils() && world.provider.getDimension() == -1 ? new NetherFossils() : null);
+                world -> netherFossils() && (world.provider.getDimension() == -1 || com.exiledradio.backportcore.worldgen.pack.host.PackWorlds.makes(world)) ? new NetherFossils() : null);
         StructureEvents.init();
         registerLocate();
     }

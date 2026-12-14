@@ -165,7 +165,7 @@ public final class RespawnAnchors {
         world.getChunkProvider().provideChunk(pos.getX() >> 4, pos.getZ() >> 4);
         IBlockState state = world.getBlockState(pos);
         if (state.getBlock() != BlocksContent.respawnAnchor || state.getValue(BlockRespawnAnchor.CHARGE) == 0
-                || !BlockRespawnAnchor.canSetSpawn(world)) {
+                || !BlockRespawnAnchor.canSetSpawn(world, pos)) {
             return null;
         }
         Vec3d spot = standUp(world, pos, true);

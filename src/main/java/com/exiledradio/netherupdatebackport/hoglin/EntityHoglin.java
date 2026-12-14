@@ -282,7 +282,9 @@ public class EntityHoglin extends EntityAnimal implements IMob {
 
     /** @return true outside the nether (1.16's dimension types that are not piglin-safe), unless immune or AI-less */
     public boolean isConverting() {
-        return this.world.provider.getDimensionType() != DimensionType.NETHER && !isImmuneToZombification() && !isAIDisabled();
+        return !isImmuneToZombification() && !isAIDisabled()
+                && com.exiledradio.backportcore.worldgen.pack.host.PackWorlds.allows(this.world, getPosition(), "gameplay/piglins_zombify", "!piglin_safe",
+                        this.world.provider.getDimensionType() != DimensionType.NETHER);
     }
 
     public boolean isImmuneToZombification() {
