@@ -6,6 +6,7 @@ import com.exiledradio.netherupdatebackport.soul.SoulContent;
 import com.exiledradio.netherupdatebackport.soul.SoulSpeed;
 import com.exiledradio.netherupdatebackport.soul.campfire.BlockSoulCampfire;
 import com.exiledradio.netherupdatebackport.soul.campfire.SoulCampfireContent;
+import com.exiledradio.netherupdatebackport.soul.campfire.SoulCampfireRecipes;
 import com.exiledradio.netherupdatebackport.soul.campfire.TileEntitySoulCampfire;
 
 import net.minecraft.block.Block;
@@ -152,6 +153,7 @@ public final class SoulSelfTest implements SelfTest {
         c.ok(tile.items().get(0).isEmpty() || tile.items().get(0).getItem() == Items.COOKED_BEEF, "and cooks");
         c.ok(Drops.count(world, camp.up(), Items.COOKED_BEEF) + (tile.items().get(0).getItem() == Items.COOKED_BEEF ? 1 : 0) == 1,
                 "into one steak");
+        ownersFoods(c);
 
         // Soul Speed -----------------------------------------------------------------------------------
         c.ok(SoulContent.soulSpeed.isTreasureEnchantment(), "Soul Speed is a treasure enchantment");
@@ -192,6 +194,33 @@ public final class SoulSelfTest implements SelfTest {
         ItemStack none = ItemStack.EMPTY;
         Crafting.expect(c, Crafting.grid(3, 3, none, stick, none, stick, new ItemStack(SoulContent.soulSoil), stick, log, log, log),
                 new ItemStack(Owners.ours("soul_campfire")), "a soul campfire from birch logs and soul soil");
+    }
+
+    /** The soul campfire cooks by its own lists, and by the campfire's once Village & Pillage or Buzzy Bees keeps them. */
+    private static void ownersFoods(Check c) throws Exception {
+        ItemStack stick = new ItemStack(Items.STICK);
+        ItemStack beef = new ItemStack(Items.BEEF);
+        java.lang.reflect.Field field = com.exiledradio.backportcore.shared.campfire.CampfireContent.class.getDeclaredField("SETTINGS");
+        field.setAccessible(true);
+        java.util.Map<?, ?> settings = (java.util.Map<?, ?>) field.get(null);
+        if (!settings.isEmpty()) {
+            return;
+        }
+        c.ok(SoulCampfireRecipes.result(stick).isEmpty() && SoulCampfireRecipes.result(beef).getItem() == Items.COOKED_BEEF,
+                "alone, the soul campfire cooks beef and no stick");
+        java.lang.reflect.Field read = com.exiledradio.backportcore.shared.campfire.CampfireRecipes.class.getDeclaredField("extras");
+        read.setAccessible(true);
+        com.exiledradio.backportcore.shared.campfire.CampfireContent.settings("villagerbackport", () -> 600,
+                () -> new String[] {"minecraft:stick=minecraft:coal"}, () -> new String[] {"minecraft:beef"});
+        read.set(null, null);
+        try {
+            c.eq(Items.COAL, SoulCampfireRecipes.result(stick).getItem(), "with Village & Pillage's lists it cooks their extra food");
+            c.ok(SoulCampfireRecipes.result(beef).isEmpty(), "and refuses the food they exclude");
+        } finally {
+            settings.clear();
+            read.set(null, null);
+        }
+        c.ok(SoulCampfireRecipes.result(stick).isEmpty() && SoulCampfireRecipes.cooks(beef), "then as alone again");
     }
 
     private static void place(EntityPlayerMP player, net.minecraft.item.Item item, BlockPos on, EnumFacing face) {

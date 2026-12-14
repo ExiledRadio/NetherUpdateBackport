@@ -241,22 +241,65 @@ public final class PiglinFightSelfTest implements SelfTest {
         w.removeEntity(player);
     }
 
-    private static void repellentCheck(Check c, WorldServer w, BlockPos at) {
+    /**
+     * 40 idle piglins, one after the other, 200 ticks each, 5 blocks from the torch (or from where it would be).
+     *
+     * @return how many ended over 2 blocks further off; walks begun within 7 blocks of it that lead away; and that do not
+     */
+    private static int[] repelled(WorldServer w, BlockPos at, @javax.annotation.Nullable net.minecraft.block.Block torch) throws Exception {
+        BlockPos spot = at.add(5, 0, 0);
+        net.minecraft.util.math.Vec3d danger = new net.minecraft.util.math.Vec3d(spot.getX() + 0.5, spot.getY(), spot.getZ() + 0.5);
+        int[] out = new int[3];
+        for (int n = 0; n < 40; n++) {
+            EntityPiglin p = piglin(w, at, false);
+            w.setBlockState(spot, torch == null ? Blocks.AIR.getDefaultState() : torch.getDefaultState());
+            double start = p.getPositionVector().distanceTo(danger);
+            for (int t = 0; t < 200; t++) {
+                boolean idle = !p.hasWalkTarget() && p.getPositionVector().distanceTo(danger) < 7.0;
+                p.onUpdate();
+                // Asked after the tick: a piglin acts on a torch in the tick it notices it.
+                if (idle && p.hasWalkTarget()
+                        && (torch == null || p.memories.has(com.exiledradio.netherupdatebackport.piglin.Memories.Mem.NEAREST_REPELLENT))) {
+                    out[runsFrom(p, danger) ? 1 : 2]++;
+                }
+            }
+            if (p.getPositionVector().distanceTo(danger) > start + 2.0) {
+                out[0]++;
+            }
+            p.setDead();
+        }
+        w.setBlockToAir(spot);
+        return out;
+    }
+
+    /** @return whether it walks at full speed (a stroll is 0.6), away or at most square to the danger, as the game picks the spot */
+    private static boolean runsFrom(EntityPiglin p, net.minecraft.util.math.Vec3d danger) throws Exception {
+        java.lang.reflect.Field target = com.exiledradio.netherupdatebackport.piglin.AbstractPiglin.class.getDeclaredField("walkTarget");
+        java.lang.reflect.Field speed = com.exiledradio.netherupdatebackport.piglin.AbstractPiglin.class.getDeclaredField("walkSpeed");
+        target.setAccessible(true);
+        speed.setAccessible(true);
+        if (speed.getFloat(p) != 1.0F || !(target.get(p) instanceof BlockPos)) {
+            return false;
+        }
+        BlockPos to = (BlockPos) target.get(p);
+        return (to.getX() + 0.5 - p.posX) * (danger.x - p.posX) + (to.getZ() + 0.5 - p.posZ) * (danger.z - p.posZ) <= 1.0E-4;
+    }
+
+    private static void repellentCheck(Check c, WorldServer w, BlockPos at) throws Exception {
         arena(w, at);
-        EntityPiglin p = piglin(w, at, false);
         net.minecraft.block.Block torch = Owners.ourBlock("soul_torch");
         if (torch == null) {
             return;
         }
-        w.setBlockState(at.add(5, 0, 0), torch.getDefaultState());
-        double start = p.getDistanceSq(at.add(5, 0, 0));
-        for (int t = 0; t < 200; t++) {
-            p.onUpdate();
-        }
-        double end = p.getDistanceSq(at.add(5, 0, 0));
-        c.ok(end > start + 4, "a soul torch 5 blocks off sends an idle piglin away: from " + Math.sqrt(start) + " to " + Math.sqrt(end));
-        p.setDead();
-        w.setBlockToAir(at.add(5, 0, 0));
+        // 1.16's RunAwayTask.pos(NEAREST_REPELLENT, 1.0, 8, false): a piglin within 8 blocks that is not walking anywhere
+        // heads away at full speed. One already on a stroll ends it first, even past the torch, and three in four wander
+        // off with no torch at all, so where a piglin stands after a while proves nothing: the walks are what counts.
+        int[] with = repelled(w, at, torch);
+        int[] without = repelled(w, at, null);
+        NetherUpdateBackport.LOGGER.info("SELFTEST piglinfight soul torch: {} of 40 left it, {} walks begun near it led away, {} did not; without a torch {} of 40, {} and {}",
+                with[0], with[1], with[2], without[0], without[1], without[2]);
+        c.ok(with[1] >= 20 && with[2] == 0, "every walk an idle piglin begins near a soul torch leads away from it: " + with[1] + ", not " + with[2]);
+        c.ok(without[1] == 0 && without[2] >= 20, "without one it only strolls: " + without[2] + ", away at full speed " + without[1]);
 
         // 1.16.5's piglin_repellents tag (soul fire, soul torch and wall torch, soul lantern) and a lit soul
         // campfire, found 8 blocks across and 4 up or down; nothing else.
