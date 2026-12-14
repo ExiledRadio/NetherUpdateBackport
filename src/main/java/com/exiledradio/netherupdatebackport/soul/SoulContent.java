@@ -57,6 +57,9 @@ public final class SoulContent {
     private SoulContent() {
     }
 
+    /** Here, not in {@link SoulSpeed}: with soul blocks off, that class first loads when a mob ticks, after sounds register. */
+    static final net.minecraft.util.SoundEvent SOUL_ESCAPE = Sounds.event("particle.soul_escape");
+
     public static boolean enabled() {
         return ModConfig.soul.enabled;
     }

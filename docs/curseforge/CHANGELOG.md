@@ -2,6 +2,7 @@
 
 *   Fixed: the lantern (added when Village & Pillage Backport is not installed) can be waterlogged.
 *   Fixed: an iron golem (or wolf, polar bear, enderman, zombified piglin) hit in the moment after its kill did not fight back.
+*   Fixed: with Soul Fire switched off, the game crashed as a world opened.
 
 # 1.4.2
 

@@ -40,7 +40,8 @@ public final class Sounds {
         SoundEvent event = EVENTS.get(name);
         if (event == null) {
             if (registered) {
-                throw new IllegalStateException("Sound event " + name + " asked for after sound registration");
+                // A class of a switched-off feature that first loads in a world: its sound is never played.
+                NetherUpdateBackport.LOGGER.error("Sound event {} asked for after sound registration.", name);
             }
             ResourceLocation id = Content.id(name);
             event = new SoundEvent(id).setRegistryName(id);
