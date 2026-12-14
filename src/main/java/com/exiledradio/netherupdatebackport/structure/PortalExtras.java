@@ -1,5 +1,6 @@
 package com.exiledradio.netherupdatebackport.structure;
 
+import com.exiledradio.backportcore.structure.DecorationRegion;
 import com.exiledradio.backportcore.structure.ModernProcessors;
 import com.exiledradio.backportcore.structure.ModernTemplate;
 import com.exiledradio.backportcore.structure.TemplateBlock;
@@ -57,6 +58,32 @@ final class PortalExtras {
     private final RuinedPortalPiece piece;
     private final Random random;
 
+    /** The chunk being decorated, where today's game builds the portal from; null where the world is worked out ahead. */
+    @Nullable
+    private DecorationRegion live;
+
+    private PortalExtras(World world, RuinedPortalPiece piece, Random random) {
+        this.piece = piece;
+        this.nether = piece.verticalPlacement == RuinedPortals.Placement.IN_NETHER;
+        this.terrain = null;
+        this.seaLevel = world.getSeaLevel();
+        this.random = random;
+    }
+
+    /**
+     * Today's {@code postProcess}, after the template is in: straight into the chunk being decorated and the ones beside
+     * it, from that chunk's own random. {@link #lootSeeds} has what the chests drew first.
+     */
+    static PortalExtras build(DecorationRegion region, RuinedPortalPiece piece, Random random) {
+        PortalExtras out = new PortalExtras(region, piece, random);
+        out.template();
+        out.overlay.clear();
+        out.overlayTop.clear();
+        out.live = region;
+        out.steps();
+        return out;
+    }
+
     private PortalExtras(World world, RuinedPortalPiece piece) {
         this.piece = piece;
         this.nether = piece.verticalPlacement == RuinedPortals.Placement.IN_NETHER;
@@ -82,8 +109,14 @@ final class PortalExtras {
     static PortalExtras plan(World world, RuinedPortalPiece piece) {
         PortalExtras out = new PortalExtras(world, piece);
         out.template();
-        out.spreadNetherrack();
-        out.dripColumnsBelowPortal();
+        out.steps();
+        return out;
+    }
+
+    private void steps() {
+        RuinedPortalPiece piece = this.piece;
+        this.spreadNetherrack();
+        this.dripColumnsBelowPortal();
         if (piece.vines || piece.overgrown) {
             StructureBoundingBox b = piece.templateBox();
             for (int z = b.minZ; z <= b.maxZ; z++) {
@@ -91,16 +124,15 @@ final class PortalExtras {
                     for (int x = b.minX; x <= b.maxX; x++) {
                         BlockPos pos = new BlockPos(x, y, z);
                         if (piece.vines) {
-                            out.maybeAddVines(pos);
+                            this.maybeAddVines(pos);
                         }
                         if (piece.overgrown) {
-                            out.maybeAddLeavesAbove(pos);
+                            this.maybeAddLeavesAbove(pos);
                         }
                     }
                 }
             }
         }
-        return out;
     }
 
     // ---- the template, through the piece's processors
@@ -227,7 +259,7 @@ final class PortalExtras {
 
     private boolean canBeReplacedByNetherrackOrMagma(BlockPos pos) {
         Cell c = cell(pos);
-        return !c.is("minecraft:air") && !c.is("minecraft:obsidian") && !c.is("minecraft:chest")
+        return !c.is("minecraft:air") && !c.is("minecraft:obsidian") && !c.is("minecraft:chest") && !c.is("minecraft:bedrock") && !c.is("minecraft:mob_spawner")
                 && (this.piece.verticalPlacement == RuinedPortals.Placement.IN_NETHER || !c.is("minecraft:lava"));
     }
 
@@ -259,6 +291,13 @@ final class PortalExtras {
     // ---- the world as 1.16 would see it
 
     private void write(BlockPos pos, String state) {
+        if (this.live != null) {
+            IBlockState s = com.exiledradio.backportcore.structure.ModernPalette.resolve(state).state;
+            if (s != null) {
+                this.live.place(pos, s, false);
+            }
+            return;
+        }
         this.writes.put(pos, state);
         set(pos, new Cell(state.indexOf('[') > 0 ? state.substring(0, state.indexOf('[')) : state, null));
     }
@@ -273,6 +312,11 @@ final class PortalExtras {
     }
 
     private Cell cell(BlockPos pos) {
+        if (this.live != null) {
+            IBlockState s = this.live.getBlockState(pos);
+            net.minecraft.block.Block b = s.getBlock();
+            return new Cell(b == Blocks.AIR ? "minecraft:air" : b == Blocks.FLOWING_LAVA ? "minecraft:lava" : String.valueOf(b.getRegistryName()), s);
+        }
         Cell c = this.overlay.get(pos);
         return c != null ? c : terrainCell(pos.getX(), pos.getY(), pos.getZ());
     }
@@ -300,6 +344,9 @@ final class PortalExtras {
     /** {@code getHeight(WORLD_SURFACE_WG, x, z)}, or {@code OCEAN_FLOOR_WG} for an ocean floor portal. */
     private int height(int x, int z) {
         boolean floor = this.piece.verticalPlacement == RuinedPortals.Placement.ON_OCEAN_FLOOR;
+        if (this.live != null) {
+            return this.live.ground(floor ? "OCEAN_FLOOR_WG" : "WORLD_SURFACE_WG", x, z);
+        }
         int top = this.terrain == null ? NetherHeights.UNKNOWN : floor ? this.terrain.floor(x, z) : this.terrain.height(x, z);
         if (top == NetherHeights.UNKNOWN) {
             top = this.seaLevel + 1;

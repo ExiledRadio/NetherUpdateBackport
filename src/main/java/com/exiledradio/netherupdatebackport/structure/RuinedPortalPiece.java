@@ -185,6 +185,18 @@ public class RuinedPortalPiece extends TemplatePiece {
 
     @Override
     public boolean addComponentParts(World world, Random random, StructureBoundingBox chunk) {
+        if (world instanceof com.exiledradio.backportcore.structure.DecorationRegion) {
+            // Today's: all of it, from the chunk its middle is in.
+            StructureBoundingBox box = templateBox();
+            BlockPos middle = new BlockPos(box.minX + (box.maxX - box.minX + 1) / 2, box.minY + (box.maxY - box.minY + 1) / 2, box.minZ + (box.maxZ - box.minZ + 1) / 2);
+            if (chunk.isVecInside(middle)) {
+                StructureBoundingBox all = new StructureBoundingBox(chunk);
+                all.expandTo(box);
+                super.addComponentParts(world, random, all);
+                seeds(world, PortalExtras.build((com.exiledradio.backportcore.structure.DecorationRegion) world, this, random), all);
+            }
+            return true;
+        }
         super.addComponentParts(world, random, chunk);
         if (this.extras == null) {
             this.extras = PortalExtras.plan(world, this);
@@ -199,8 +211,13 @@ public class RuinedPortalPiece extends TemplatePiece {
                 world.setBlockState(pos, state, 2);
             }
         }
-        // The chest's loot seed: the start chunk's decoration random, as 1.16's template placement draws it.
-        for (Map.Entry<BlockPos, Long> e : this.extras.lootSeeds.entrySet()) {
+        seeds(world, this.extras, chunk);
+        return true;
+    }
+
+    /** The chest's loot seed: the start chunk's decoration random, as 1.16's template placement draws it. */
+    private static void seeds(World world, PortalExtras extras, StructureBoundingBox chunk) {
+        for (Map.Entry<BlockPos, Long> e : extras.lootSeeds.entrySet()) {
             if (chunk.isVecInside(e.getKey())) {
                 TileEntity te = world.getTileEntity(e.getKey());
                 if (te instanceof TileEntityLockableLoot && ((TileEntityLockableLoot) te).getLootTable() != null) {
@@ -208,7 +225,6 @@ public class RuinedPortalPiece extends TemplatePiece {
                 }
             }
         }
-        return true;
     }
 
     @Override
