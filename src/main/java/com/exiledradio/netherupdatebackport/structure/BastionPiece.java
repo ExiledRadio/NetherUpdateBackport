@@ -3,6 +3,7 @@ package com.exiledradio.netherupdatebackport.structure;
 import com.exiledradio.backportcore.structure.JigsawElement;
 import com.exiledradio.backportcore.structure.JigsawPiece;
 import com.exiledradio.backportcore.structure.JigsawPools;
+import com.exiledradio.backportcore.structure.ModernJigsaw;
 import com.exiledradio.backportcore.structure.ModernTemplate;
 import com.exiledradio.backportcore.structure.TemplatePlacement;
 import com.exiledradio.netherupdatebackport.NetherUpdateBackport;
@@ -39,7 +40,7 @@ import java.util.Random;
  * spawns there. The stables' hoglins spawn as the template has them, through Backport Core's entity mapping, which reads
  * their {@code CannotBeHunted} and gives them 1.16's first-spawn roll (one in five a baby).
  */
-public class BastionPiece extends JigsawPiece {
+public class BastionPiece extends JigsawPiece implements ModernJigsaw.Joined {
 
     private static final String MOBS = "bastion/mobs/";
     private static final Map<ResourceLocation, List<Mob>> MOB_ENTITIES = new HashMap<ResourceLocation, List<Mob>>();
@@ -52,6 +53,11 @@ public class BastionPiece extends JigsawPiece {
 
     public BastionPiece(JigsawElement element, BlockPos position, int groundLevelDelta, Rotation rotation, StructureBoundingBox box) {
         super(element, position, groundLevelDelta, rotation, box);
+    }
+
+    /** Bastions do not shape the ground. */
+    @Override
+    public void addJunction(int x, int groundY, int z) {
     }
 
     /** @return the piglin mob template's name ({@code sword_piglin}), or null for any other piece */
