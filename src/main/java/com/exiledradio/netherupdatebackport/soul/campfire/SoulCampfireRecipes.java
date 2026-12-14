@@ -1,5 +1,7 @@
 package com.exiledradio.netherupdatebackport.soul.campfire;
 
+import com.exiledradio.backportcore.shared.campfire.CampfireContent;
+import com.exiledradio.backportcore.shared.campfire.CampfireRecipes;
 import com.exiledradio.netherupdatebackport.ModConfig;
 import com.exiledradio.netherupdatebackport.NetherUpdateBackport;
 
@@ -29,7 +31,8 @@ import java.util.List;
  * <h2>The config lists</h2>
  * {@code campfire.extraFoods} adds what the rule misses - an input with no furnace recipe, or one
  * whose mod does not use {@code ItemFood} - and {@code campfire.excludedFoods} takes things away. Both
- * are read once, the first time anything asks, by which point every mod's furnace recipes are in.
+ * are read once, the first time anything asks, by which point every mod's furnace recipes are in. With Village &amp;
+ * Pillage or Buzzy Bees installed, their campfire's lists count instead ({@link CampfireContent#hasSettings}).
  */
 public final class SoulCampfireRecipes {
 
@@ -81,6 +84,10 @@ public final class SoulCampfireRecipes {
         if (input.isEmpty()) {
             return ItemStack.EMPTY;
         }
+        // Village & Pillage or Buzzy Bees installed: exactly what their campfire, Backport Core's since 1.5.1, cooks.
+        if (CampfireContent.hasSettings()) {
+            return CampfireRecipes.result(input);
+        }
         // Scripts' changes (mods.backport.Campfire, kept by Backport Core) go over the rule and the config.
         ItemStack out = com.exiledradio.backportcore.tweak.RecipeTweaks.result(
                 com.exiledradio.backportcore.tweak.RecipeTweaks.CAMPFIRE_RECIPES, input, ownResult(input));
@@ -104,11 +111,6 @@ public final class SoulCampfireRecipes {
     }
 
     private static ItemStack ownResult(ItemStack input) {
-        // The campfire's owner installed: cook exactly what its campfire cooks (its list and config).
-        ItemStack owners = fromOwner(input);
-        if (owners != null) {
-            return owners;
-        }
         load();
         for (Key key : excluded) {
             if (key.matches(input)) {
@@ -130,33 +132,6 @@ public final class SoulCampfireRecipes {
             return ItemStack.EMPTY;
         }
         return sized(out);
-    }
-
-    private static java.lang.reflect.Method ownerResult;
-    private static boolean ownerLooked;
-
-    /** @return the owner's campfire result, or null when Village &amp; Pillage is absent or unreachable */
-    @Nullable
-    private static ItemStack fromOwner(ItemStack input) {
-        if (!ownerLooked) {
-            ownerLooked = true;
-            if (net.minecraftforge.fml.common.Loader.isModLoaded("villagerbackport")) {
-                try {
-                    ownerResult = Class.forName("com.exiledradio.villagerbackport.campfire.CampfireRecipes").getMethod("result", ItemStack.class);
-                } catch (ReflectiveOperationException | RuntimeException e) {
-                    NetherUpdateBackport.LOGGER.warn("Could not read the campfire's recipes; the soul campfire uses its own list.", e);
-                }
-            }
-        }
-        if (ownerResult == null) {
-            return null;
-        }
-        try {
-            return (ItemStack) ownerResult.invoke(null, input);
-        } catch (ReflectiveOperationException | RuntimeException e) {
-            ownerResult = null;
-            return null;
-        }
     }
 
     /** @return true if a campfire takes this */
