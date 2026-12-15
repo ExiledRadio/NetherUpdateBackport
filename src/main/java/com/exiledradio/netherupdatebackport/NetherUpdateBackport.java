@@ -81,6 +81,7 @@ public final class NetherUpdateBackport {
         // 1.16's overworld structure placement numbers, for Backport Core's table (seed parity with 1.16.5).
         com.exiledradio.netherupdatebackport.worldgen.Placement116.register();
         NetworkHandler.init();
+        com.exiledradio.netherupdatebackport.changes.VanillaSounds.init();
         com.exiledradio.netherupdatebackport.lookfeel.LookAndFeel.preInit();
         // Today's triggers pack advancements may use; Backport Core tests their conditions.
         com.exiledradio.backportcore.advancement.ModernTrigger.handles("minecraft:shot_crossbow", "minecraft:target_hit");
