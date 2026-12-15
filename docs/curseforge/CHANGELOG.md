@@ -7,6 +7,7 @@
 *   Fixed: the lantern this mod adds when Village & Pillage Backport is not installed could not be waterlogged.
 *   Fixed: the game crashed when a world opened with Soul Fire switched off.
 *   Fixed: with Village & Pillage or Buzzy Bees Backport, the soul campfire ignored the campfire's extra and excluded foods.
+*   1.16's sounds: rain is heard evenly from all around you, also with Minimal particles. The smallest slimes and magma cubes jump at a higher pitch, small slimes have their own sounds, snow golems throw at a lower pitch, nether brick slabs sound like nether bricks, and portal sounds follow the Ambient slider. Setting: Core's Newer Sounds (on).
 *   Needs Backport Core 1.9.0 or later.
 
 # 1.4.2
