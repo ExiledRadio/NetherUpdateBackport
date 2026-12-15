@@ -4,7 +4,6 @@
 *   Fixed: an iron golem (or wolf, polar bear, enderman, zombified piglin) hit in the moment after its kill did not fight back.
 *   Fixed: with Village & Pillage or Buzzy Bees Backport installed, the soul campfire ignored their campfire's extra and excluded foods.
 *   Fixed: with Soul Fire switched off, the game crashed as a world opened.
-*   **1.16's sounds**: rain is heard evenly from 10 blocks around instead of mostly close by, and with Minimal particles too. Small slimes have their own jump and squish sounds, the smallest slimes and magma cubes jump at a higher pitch, snow golems throw at a lower one, nether brick slabs sound like nether bricks, and the portal sounds follow the Ambient slider. Needs Backport Core 1.9.0. Switch: Newer Sounds, in Core's Look and Feel settings (on).
 
 # 1.4.2
 
