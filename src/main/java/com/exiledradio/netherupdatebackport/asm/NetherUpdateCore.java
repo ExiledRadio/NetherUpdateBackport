@@ -41,6 +41,7 @@ public final class NetherUpdateCore implements IFMLLoadingPlugin {
                 JukeboxTransformer.class.getName(),
                 MechanicsTransformer.class.getName(),
                 SmallChangesTransformer.class.getName(),
+                StoneSlabTransformer.class.getName(),
                 NethersDelightTransformer.class.getName(),
         };
     }
