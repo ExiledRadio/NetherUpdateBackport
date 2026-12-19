@@ -1,3 +1,7 @@
+# 1.5.1
+
+*   Fixed: without Village & Pillage Backport, a crossbow's arrow could drop at the shooter's feet instead of flying off. It was only drawn wrong; the real arrow flew on.
+
 # 1.5.0
 
 *   Crimson and warped fungus and roots can be planted in flower pots.
