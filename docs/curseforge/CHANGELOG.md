@@ -1,6 +1,7 @@
 # 1.5.1
 
 *   Fixed: without Village & Pillage Backport, a crossbow's arrow could drop at the shooter's feet instead of flying off. It was only drawn wrong; the real arrow flew on.
+*   Needs Backport Core 1.9.1 or later. The sounds are Mojang's files, so they are no longer in this jar: a chat message offers to download them from Mojang's servers.
 
 # 1.5.0
 
