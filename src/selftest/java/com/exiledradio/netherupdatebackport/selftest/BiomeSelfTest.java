@@ -639,14 +639,18 @@ public final class BiomeSelfTest implements SelfTest {
         switch (kind) {
             case CRIMSON_FOREST:
                 c.ok(crimsonNylium > 500 || bastion(count), k + ": crimson nylium floors: " + crimsonNylium);
-                c.ok(n(count, "crimson_stem") > 0, k + ": huge crimson fungi: " + n(count, "crimson_stem"));
+                // A full forest has about one stem block to four or five of nylium; with 1.12.2's empty height map it was one to 30.
+                c.ok(n(count, "crimson_stem") * 10 > crimsonNylium || bastion(count), k + ": as many huge crimson fungi as 1.16: " + n(count, "crimson_stem")
+                        + " stems on " + crimsonNylium + " nylium");
                 c.ok(n(count, "crimson_roots") + n(count, "crimson_fungus") > 0, k + ": roots and fungi");
                 c.ok(n(count, Blocks.NETHER_WART_BLOCK) > 0, k + ": nether wart blocks");
                 c.eq(0, warpedNylium + natural(count, basalt), k + ": no warped nylium or basalt");
                 break;
             case WARPED_FOREST:
                 c.ok(warpedNylium > 500 || bastion(count), k + ": warped nylium floors: " + warpedNylium);
-                c.ok(n(count, "warped_stem") > 0, k + ": huge warped fungi: " + n(count, "warped_stem"));
+                // A full forest has about one stem block to four or five of nylium; with 1.12.2's empty height map it was one to 30.
+                c.ok(n(count, "warped_stem") * 10 > warpedNylium || bastion(count), k + ": as many huge warped fungi as 1.16: " + n(count, "warped_stem")
+                        + " stems on " + warpedNylium + " nylium");
                 c.ok(n(count, "warped_roots") + n(count, "nether_sprouts") + n(count, "twisting_vines") + n(count, "twisting_vines_plant") > 0,
                         k + ": roots, sprouts and twisting vines");
                 c.ok(n(count, "warped_wart_block") > 0, k + ": warped wart blocks");

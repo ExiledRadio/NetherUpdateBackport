@@ -1,3 +1,10 @@
+# 1.5.2
+
+*   Fixed: crimson and warped forests had only a few huge fungi, and few roots and small fungi. They now grow as thick as in modern Minecraft.
+*   Fixed the same way: basalt deltas had too few lava pools and basalt columns.
+*   Only newly made land changes. Forests you have already visited stay as they are.
+*   Needs Backport Core 1.9.1 or later.
+
 # 1.5.1
 
 *   Fixed: without Village & Pillage Backport, a crossbow's arrow could drop at the shooter's feet instead of flying off. It was only drawn wrong; the real arrow flew on.
