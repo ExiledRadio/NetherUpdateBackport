@@ -1,3 +1,8 @@
+# 1.5.3
+
+*   Fixed: throwing an ender pearl into an End gateway crashed the world, and it crashed again each time it was opened. Such a world opens again with this version.
+*   Needs Backport Core 1.9.1 or later.
+
 # 1.5.2
 
 *   Fixed: crimson and warped forests had only a few huge fungi, and few roots and small fungi. They now grow as thick as in modern Minecraft.

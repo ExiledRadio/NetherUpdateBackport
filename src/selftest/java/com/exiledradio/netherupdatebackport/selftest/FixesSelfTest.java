@@ -409,6 +409,14 @@ public final class FixesSelfTest implements SelfTest {
         BlockPos stone = a.add(6, -1, 4);
         RayTraceResult onStone = new RayTraceResult(new Vec3d(stone.getX() + 0.5, stone.getY() + 1, stone.getZ() + 0.5), EnumFacing.UP, stone);
         c.ok(!MinecraftForge.EVENT_BUS.post(new ProjectileImpactEvent.Throwable(other, onStone)), "a snowball still hits stone");
+        // Issue 12: the re-aimed trace found the same gateway forever, a stack overflow on every tick of the world.
+        BlockPos gate = grass.up(4);
+        c.world.setBlockState(gate, Blocks.END_GATEWAY.getDefaultState(), 2);
+        EntitySnowball third = new EntitySnowball(c.world, gate.getX() + 0.5, gate.getY() + 1.2, gate.getZ() + 0.5);
+        third.motionY = -1.0D;
+        RayTraceResult onGate = new RayTraceResult(new Vec3d(gate.getX() + 0.5, gate.getY() + 1, gate.getZ() + 0.5), EnumFacing.UP, gate);
+        c.ok(!MinecraftForge.EVENT_BUS.post(new ProjectileImpactEvent.Throwable(third, onGate)), "a throwable hits an end gateway, which sends it through");
+        c.world.setBlockToAir(gate);
     }
 
     private static void anvil(Check c) {

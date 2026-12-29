@@ -5,6 +5,7 @@ import com.exiledradio.netherupdatebackport.common.Owners;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.material.MapColor;
+import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
@@ -90,7 +91,9 @@ public final class SmallFixes {
     /**
      * 1.16.2: projectiles collide only with blocks that have a collision box, so snowballs, eggs, ender pearls and
      * potions fly through grass, flowers, string, cobwebs and open gates (arrows already do). The impact is moved to
-     * the first solid block behind on the same path.
+     * the first solid block behind on the same path. Portals stay hit: 1.12.2's trace returns a block of the portal
+     * material even when asked to pass those without a box, so an end gateway was found again and again (a stack
+     * overflow), and hitting the gateway is what sends a pearl's owner through it.
      */
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public void throwable(ProjectileImpactEvent.Throwable event) {
@@ -100,7 +103,7 @@ public final class SmallFixes {
             return;
         }
         IBlockState state = thrown.world.getBlockState(ray.getBlockPos());
-        if (state.getCollisionBoundingBox(thrown.world, ray.getBlockPos()) != Block.NULL_AABB || state.getBlock() == Blocks.PORTAL) {
+        if (state.getCollisionBoundingBox(thrown.world, ray.getBlockPos()) != Block.NULL_AABB || state.getMaterial() == Material.PORTAL) {
             return;
         }
         event.setCanceled(true);
